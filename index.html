@@ -1,0 +1,3328 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>FundedSquad 10K Instant Flex</title>
+  <meta name="description" content="Monochromatic glassmorphic prop trading tracker, journal, 5-step A+ checklist, and fixed 0.5% risk XAUUSD calculator for a FundedSquad $10,000 Instant Flex account." />
+  <meta property="og:title" content="FundedSquad 10K Instant Flex" />
+  <meta property="og:description" content="Monochromatic glassmorphic prop trading tracker, journal, 5-step A+ checklist, and fixed 0.5% risk XAUUSD calculator for a FundedSquad $10,000 Instant Flex account." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#f4f4f5" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="FundedSquad" />
+  <link rel="manifest" id="pwa-manifest-link" href="/manifest.json" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+
+  <!-- Typography: Inter (UI) + JetBrains Mono (Financial Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+          },
+          colors: {
+            obsidian: '#09090b',
+            ink: '#18181b',
+            muted: '#52525b',
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <style>
+    :root {
+      --glass-bg: rgba(255, 255, 255, 0.56);
+      --glass-bg-strong: rgba(255, 255, 255, 0.72);
+      --glass-border: rgba(255, 255, 255, 0.86);
+      --glass-border-outer: rgba(24, 24, 27, 0.08);
+      --glass-shadow: 0 12px 36px -14px rgba(9, 9, 11, 0.09), 0 2px 8px -2px rgba(9, 9, 11, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --ink-primary: #09090b;
+      --ink-secondary: #18181b;
+      --ink-muted: #52525b;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink-primary);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: pan-x pan-y;
+      overscroll-behavior-y: none;
+    }
+
+    /* Animated Waving Light-Monochrome Gradient Background */
+    .monochrome-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -20;
+      background: linear-gradient(125deg, #f8fafc 0%, #e4e4e7 20%, #f4f4f5 40%, #d4d4d8 60%, #ffffff 80%, #e2e8f0 100%);
+      background-size: 320% 320%;
+      animation: monochromeWave 24s ease-in-out infinite;
+    }
+
+    @keyframes monochromeWave {
+      0%   { background-position: 0% 50%; }
+      50%  { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 3 Subtle Floating Blurred Ambient Light Orbs */
+    .ambient-stage {
+      position: fixed;
+      inset: 0;
+      z-index: -10;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .ambient-orb {
+      position: absolute;
+      border-radius: 9999px;
+      filter: blur(88px);
+      will-change: transform;
+      opacity: 0.72;
+    }
+
+    .orb-1 {
+      width: 44vw;
+      height: 44vw;
+      max-width: 560px;
+      max-height: 560px;
+      min-width: 260px;
+      min-height: 260px;
+      top: -12%;
+      left: -8%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.95) 0%, rgba(228, 228, 231, 0.35) 70%, transparent 100%);
+      animation: orbFloat1 26s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 48vw;
+      height: 48vw;
+      max-width: 620px;
+      max-height: 620px;
+      min-width: 280px;
+      min-height: 280px;
+      bottom: -14%;
+      right: -10%;
+      background: radial-gradient(circle, rgba(212, 212, 216, 0.65) 0%, rgba(244, 244, 245, 0.25) 72%, transparent 100%);
+      animation: orbFloat2 31s ease-in-out infinite;
+    }
+
+    .orb-3 {
+      width: 36vw;
+      height: 36vw;
+      max-width: 460px;
+      max-height: 460px;
+      min-width: 220px;
+      min-height: 220px;
+      top: 38%;
+      left: 52%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0%, rgba(226, 232, 240, 0.3) 70%, transparent 100%);
+      animation: orbFloat3 22s ease-in-out infinite;
+    }
+
+    @keyframes orbFloat1 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50%      { transform: translate3d(6vw, 5vh, 0) scale(1.06); }
+    }
+
+    @keyframes orbFloat2 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      50%      { transform: translate3d(-7vw, -6vh, 0) scale(1.08); }
+    }
+
+    @keyframes orbFloat3 {
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+      33%      { transform: translate3d(-5vw, 4vh, 0) scale(0.96); }
+      66%      { transform: translate3d(4vw, -5vh, 0) scale(1.05); }
+    }
+
+    /* High-Blur Frosted White Glass Panels */
+    .glass-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(24px) saturate(175%);
+      -webkit-backdrop-filter: blur(24px) saturate(175%);
+      border: 1px solid var(--glass-border);
+      outline: 1px solid var(--glass-border-outer);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .glass-sub {
+      background: rgba(255, 255, 255, 0.44);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    /* iOS Liquid Glass Navigation Dock */
+    .liquid-dock {
+      position: relative;
+      background: rgba(255, 255, 255, 0.62);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 14px 40px -12px rgba(9, 9, 11, 0.14),
+        0 2px 10px -2px rgba(9, 9, 11, 0.06),
+        inset 0 1px 1px rgba(255, 255, 255, 0.96),
+        inset 0 -1px 0 rgba(24, 24, 27, 0.05);
+      overflow: hidden;
+    }
+
+    /* Periodic Specular Shimmer Sweep across Liquid Glass Bar */
+    .liquid-dock::after {
+      content: '';
+      position: absolute;
+      top: -40%;
+      left: -60%;
+      width: 45%;
+      height: 180%;
+      background: linear-gradient(
+        105deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.0) 35%,
+        rgba(255, 255, 255, 0.72) 50%,
+        rgba(255, 255, 255, 0.0) 65%,
+        transparent 100%
+      );
+      transform: skewX(-22deg) translate3d(-120%, 0, 0);
+      animation: specularSweep 6.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    @keyframes specularSweep {
+      0%, 62% { transform: skewX(-22deg) translate3d(-140%, 0, 0); opacity: 0; }
+      68%     { opacity: 1; }
+      94%     { transform: skewX(-22deg) translate3d(420%, 0, 0); opacity: 0.95; }
+      100%    { transform: skewX(-22deg) translate3d(420%, 0, 0); opacity: 0; }
+    }
+
+    /* Spring-Animated Sliding White Glass Pill Indicator */
+    .dock-pill {
+      position: absolute;
+      top: 5px;
+      bottom: 5px;
+      left: 0;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(255, 255, 255, 1);
+      box-shadow:
+        0 6px 18px -6px rgba(9, 9, 11, 0.14),
+        0 1px 3px rgba(9, 9, 11, 0.06),
+        inset 0 1px 0 rgba(255, 255, 255, 1);
+      transition:
+        transform 420ms cubic-bezier(0.34, 1.42, 0.64, 1),
+        width 360ms cubic-bezier(0.34, 1.32, 0.64, 1);
+      will-change: transform, width;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .dock-tab {
+      position: relative;
+      z-index: 3;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: color 180ms ease, transform 150ms ease;
+    }
+
+    .dock-tab:active {
+      transform: scale(0.97);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Tab Panel Reveal */
+    .view-panel {
+      display: none;
+      animation: viewFade 220ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .view-panel.active {
+      display: block;
+    }
+    @keyframes viewFade {
+      from { opacity: 0; transform: translate3d(0, 6px, 0); }
+      to   { opacity: 1; transform: translate3d(0, 0, 0); }
+    }
+
+    /* Modal Backdrop & Sheet */
+    .modal-backdrop {
+      background: rgba(9, 9, 11, 0.38);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .modal-surface {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(28px) saturate(185%);
+      -webkit-backdrop-filter: blur(28px) saturate(185%);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 28px 70px -16px rgba(9, 9, 11, 0.25);
+    }
+
+    /* Custom Form Inputs */
+    .glass-input {
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(24, 24, 27, 0.12);
+      color: #09090b;
+      transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
+    }
+    .glass-input:focus {
+      outline: none;
+      background: rgba(255, 255, 255, 0.96);
+      border-color: #09090b;
+      box-shadow: 0 0 0 3px rgba(9, 9, 11, 0.08);
+    }
+
+    /* Scrollbar subtlety */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(24, 24, 27, 0.16); border-radius: 9999px; }
+
+    /* Mobile Bottom Safe Space */
+    .mobile-dock-spacer {
+      padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+    }
+    @media (min-width: 768px) {
+      .mobile-dock-spacer {
+        padding-bottom: 48px;
+      }
+    }
+
+    .pb-safe {
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .monochrome-bg, .ambient-orb, .liquid-dock::after { animation: none !important; }
+      .dock-pill, .view-panel { transition: none !important; animation: none !important; }
+    }
+  </style>
+</head>
+<body class="selection:bg-zinc-900 selection:text-white">
+  <!-- Animated Monochrome Gradient + 3 Floating Blurred Ambient Orbs -->
+  <div class="monochrome-bg" aria-hidden="true"></div>
+  <div class="ambient-stage" aria-hidden="true">
+    <div class="ambient-orb orb-1"></div>
+    <div class="ambient-orb orb-2"></div>
+    <div class="ambient-orb orb-3"></div>
+  </div>
+
+  <!-- Main Responsive Container -->
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 mobile-dock-spacer">
+
+    <!-- Clean Minimal Header: ONLY FundedSquad Icon + 10K INSTANT FLEX Badge + Active Status Pill -->
+    <header class="flex items-center justify-between gap-4 mb-5 sm:mb-6">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <!-- FundedSquad Monochrome Shield Emblem -->
+        <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-zinc-950 text-white flex items-center justify-center shadow-sm shrink-0 border border-white/20">
+          <svg class="w-5 h-5" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M16 3.5L26 7.5V15.3C26 21.8 21.8 26.7 16 28.5C10.2 26.7 6 21.8 6 15.3V7.5L16 3.5Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+            <path d="M12.2 11.5H20.5M12.2 15.8H18.4M12.2 11.5V21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="20.2" cy="19.8" r="1.4" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base sm:text-lg font-bold tracking-tight text-obsidian whitespace-nowrap">FundedSquad</span>
+          <span class="px-2.5 py-0.5 rounded-full text-[10px] sm:text-[11px] font-mono font-semibold tracking-wider text-ink bg-white/75 border border-white shadow-xs whitespace-nowrap">10K INSTANT FLEX</span>
+        </div>
+      </div>
+
+      <!-- Active Status Pill -->
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/75 border border-white shadow-xs shrink-0">
+        <i class="fa-solid fa-shield-halved text-[11px] text-emerald-600" aria-hidden="true"></i>
+        <span id="header-account-status" class="text-xs font-semibold text-obsidian whitespace-nowrap">Active</span>
+      </div>
+    </header>
+
+    <!-- iOS Liquid Glass Navigation Dock (Top Center on Desktop, Fixed Bottom on Android/Mobile) -->
+    <nav id="liquid-nav-wrapper" aria-label="Primary Navigation" class="fixed bottom-3 left-3 right-3 z-40 pb-safe md:static md:bottom-auto md:left-auto md:right-auto md:mb-7 flex justify-center">
+      <div id="liquid-dock" class="liquid-dock rounded-full p-[5px] w-full max-w-[460px] md:w-auto md:max-w-none inline-grid grid-cols-4 md:inline-flex items-center gap-0.5 sm:gap-1">
+        <div id="dock-pill" class="dock-pill" aria-hidden="true"></div>
+
+        <button type="button" data-tab="overview" class="dock-tab min-h-[44px] px-2 sm:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[11px] md:text-[13px] font-semibold text-obsidian whitespace-nowrap cursor-pointer">
+          <i class="fa-solid fa-chart-line text-sm md:text-xs" aria-hidden="true"></i>
+          <span>Overview</span>
+        </button>
+
+        <button type="button" id="nav-journal-btn" data-tab="journal" class="dock-tab min-h-[44px] px-2 sm:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[11px] md:text-[13px] font-semibold text-muted hover:text-obsidian whitespace-nowrap cursor-pointer">
+          <i class="fa-solid fa-book-open text-sm md:text-xs" aria-hidden="true"></i>
+          <span>Journal</span>
+        </button>
+
+        <button type="button" data-tab="checklist" class="dock-tab min-h-[44px] px-2 sm:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[11px] md:text-[13px] font-semibold text-muted hover:text-obsidian whitespace-nowrap cursor-pointer">
+          <i class="fa-solid fa-list-check text-sm md:text-xs" aria-hidden="true"></i>
+          <span class="hidden sm:inline">Checklist &amp; Calc</span>
+          <span class="sm:hidden">Checklist</span>
+        </button>
+
+        <button type="button" data-tab="rules" class="dock-tab min-h-[44px] px-2 sm:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[11px] md:text-[13px] font-semibold text-muted hover:text-obsidian whitespace-nowrap cursor-pointer">
+          <i class="fa-solid fa-scale-balanced text-sm md:text-xs" aria-hidden="true"></i>
+          <span>Rules</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: OVERVIEW                                                     -->
+    <!-- =================================================================== -->
+    <main>
+      <section id="view-overview" class="view-panel active space-y-5 sm:space-y-6">
+        <!-- 4 Top KPI Cards -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- KPI 1: Account Balance -->
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-semibold text-muted">Account Balance</span>
+              <span class="text-[11px] font-mono text-muted tabular-nums">XAUUSD</span>
+            </div>
+            <div>
+              <div id="kpi-balance" class="text-2xl sm:text-[26px] font-bold font-mono tabular-nums tracking-tight text-obsidian">$10,000.00</div>
+              <div class="mt-2 flex items-center justify-between text-xs">
+                <span id="kpi-net-return" class="font-mono font-semibold tabular-nums text-muted">$0.00 (0.00%)</span>
+                <span class="text-[11px] text-muted">Base $10,000</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- KPI 2: Total Profit Target ($1,430) -->
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-muted">Total Profit Target</span>
+              <span id="kpi-target-pct" class="text-xs font-mono font-semibold tabular-nums text-obsidian">0.0%</span>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="kpi-target-current" class="text-xl sm:text-2xl font-bold font-mono tabular-nums text-obsidian">$0.00</span>
+                <span class="text-xs font-mono tabular-nums text-muted">/ $1,430</span>
+              </div>
+              <div class="w-full h-1.5 rounded-full bg-zinc-900/10 overflow-hidden mt-2.5">
+                <div id="kpi-target-bar" class="h-full rounded-full bg-zinc-900 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="mt-2.5 flex items-center justify-between text-[11px] font-mono tabular-nums text-ink">
+                <span>70% You: <strong id="kpi-split-you">$0.00</strong></span>
+                <span>30% Firm: <strong id="kpi-split-firm">$0.00</strong></span>
+              </div>
+              <div class="mt-1 text-[11px] font-mono tabular-nums text-muted">15-20d: $71.50–$95.33/d</div>
+            </div>
+          </article>
+
+          <!-- KPI 3: 4 Trading Days (>=0.5%) -->
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-muted">4 Trading Days (≥0.5%)</span>
+              <span id="kpi-days-status" class="text-[11px] font-semibold text-muted">In Progress</span>
+            </div>
+            <div>
+              <div class="flex items-baseline gap-1.5">
+                <span id="kpi-days-count" class="text-2xl sm:text-[26px] font-bold font-mono tabular-nums text-obsidian">0</span>
+                <span class="text-sm font-mono font-medium text-muted">/ 4 Days</span>
+              </div>
+              <!-- 4-Segment Visual Progress Bar -->
+              <div id="kpi-days-segments" class="grid grid-cols-4 gap-1.5 mt-3" aria-label="Qualifying trading days progress">
+                <div class="h-2 rounded-full bg-zinc-900/10 transition-colors duration-300"></div>
+                <div class="h-2 rounded-full bg-zinc-900/10 transition-colors duration-300"></div>
+                <div class="h-2 rounded-full bg-zinc-900/10 transition-colors duration-300"></div>
+                <div class="h-2 rounded-full bg-zinc-900/10 transition-colors duration-300"></div>
+              </div>
+              <div class="mt-2.5 text-[11px] text-muted font-medium">+$50.00/day · No Consistency Rule</div>
+            </div>
+          </article>
+
+          <!-- KPI 4: Total Fees ROI ($209) -->
+          <article class="glass-card rounded-3xl p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="text-xs font-semibold text-muted">Total Fees ROI ($209)</span>
+              <span id="kpi-fees-badge" class="text-[11px] font-semibold text-amber-700 whitespace-nowrap">Fee Recovery Mode</span>
+            </div>
+            <div>
+              <div id="kpi-fees-roi" class="text-2xl sm:text-[26px] font-bold font-mono tabular-nums tracking-tight text-obsidian">-$209.00</div>
+              <div class="mt-2 flex items-center justify-between text-[11px] font-mono tabular-nums">
+                <span class="text-ink">70% Share: <strong id="kpi-fees-share">$0.00</strong></span>
+                <span class="text-muted">$77 + $132</span>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Instant Flex Guardrails Card (Clean Header, No Extra Badges) -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="mb-5">
+            <h2 class="text-base sm:text-lg font-bold tracking-tight text-obsidian">Instant Flex Guardrails</h2>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <!-- Daily Loss Limit (3% / $300) -->
+            <div class="glass-sub rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-sm font-semibold text-obsidian">Daily Loss Limit</span>
+                <span class="text-xs font-mono font-semibold tabular-nums text-muted">3% / $300.00</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2 mt-2">
+                <div>
+                  <span class="text-[11px] text-muted block">Remaining Buffer</span>
+                  <span id="guard-daily-rem" class="text-xl font-bold font-mono tabular-nums text-obsidian">$300.00</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] text-muted block">Used Today</span>
+                  <span id="guard-daily-used" class="text-sm font-semibold font-mono tabular-nums text-ink">$0.00 (0.0%)</span>
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-zinc-900/10 overflow-hidden mt-3">
+                <div id="guard-daily-bar" class="h-full rounded-full bg-zinc-900 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[11px] text-muted">
+                <span id="guard-daily-today-pnl" class="font-mono tabular-nums">Today Closed PnL: $0.00</span>
+                <span id="guard-daily-state" class="font-semibold text-emerald-700">Nominal</span>
+              </div>
+            </div>
+
+            <!-- Static Max Drawdown (5% / $500 / $9,500 Hard Breach) -->
+            <div class="glass-sub rounded-2xl p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="text-sm font-semibold text-obsidian">Static Max Drawdown</span>
+                <span class="text-xs font-mono font-semibold tabular-nums text-muted">5% / $500.00</span>
+              </div>
+              <div class="flex items-baseline justify-between gap-2 mt-2">
+                <div>
+                  <span class="text-[11px] text-muted block">Buffer Above Floor</span>
+                  <span id="guard-max-rem" class="text-xl font-bold font-mono tabular-nums text-obsidian">$500.00</span>
+                </div>
+                <div class="text-right">
+                  <span class="text-[11px] text-muted block">Hard Breach Floor</span>
+                  <span class="text-sm font-semibold font-mono tabular-nums text-ink">$9,500.00</span>
+                </div>
+              </div>
+              <div class="w-full h-2 rounded-full bg-zinc-900/10 overflow-hidden mt-3">
+                <div id="guard-max-bar" class="h-full rounded-full bg-zinc-900 transition-all duration-300" style="width: 0%"></div>
+              </div>
+              <div class="mt-2 flex items-center justify-between text-[11px] text-muted">
+                <span id="guard-max-used" class="font-mono tabular-nums">DD Used: $0.00 (0.0%)</span>
+                <span id="guard-max-state" class="font-semibold text-emerald-700">Static Floor Safe</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Guardrails Summary Strip -->
+          <div class="mt-5 pt-4 border-t border-zinc-900/10 grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4">
+            <div class="flex items-center justify-between sm:block px-3.5 py-2.5 rounded-2xl bg-zinc-950 text-white">
+              <div class="text-[11px] font-semibold tracking-wider uppercase text-zinc-300">NO NEWS TRADING</div>
+              <div class="text-xs font-mono font-semibold mt-0.5 text-white">±5 Min High-Impact</div>
+            </div>
+            <div class="flex items-center justify-between sm:block px-3.5 py-2.5 rounded-2xl bg-white/60 border border-white">
+              <div class="text-[11px] font-medium text-muted">Monthly Target</div>
+              <div class="text-xs sm:text-sm font-mono font-bold tabular-nums text-obsidian mt-0.5">$1,430 ($1,001 You)</div>
+            </div>
+            <div class="flex items-center justify-between sm:block px-3.5 py-2.5 rounded-2xl bg-white/60 border border-white">
+              <div class="text-[11px] font-medium text-muted">15–20 Trading Days Pace</div>
+              <div class="text-xs sm:text-sm font-mono font-bold tabular-nums text-obsidian mt-0.5">$71.50 – $95.33 / day</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Account Equity Curve & Edge Analytics -->
+        <section class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+            <div>
+              <h2 class="text-base sm:text-lg font-bold tracking-tight text-obsidian">Account Equity Curve &amp; Edge Analytics</h2>
+              <p id="equity-subtitle" class="text-xs text-muted mt-0.5">Closed trade progression starting from $10,000.00</p>
+            </div>
+            <div class="flex items-center gap-3 text-xs font-mono tabular-nums text-muted">
+              <span>Floor: <strong class="text-ink">$9,500</strong></span>
+              <span aria-hidden="true">·</span>
+              <span>Target: <strong class="text-ink">$11,430</strong></span>
+            </div>
+          </div>
+
+          <!-- Chart Container -->
+          <div class="relative w-full h-[250px] sm:h-[300px] rounded-2xl bg-white/45 border border-white/80 p-3 sm:p-4">
+            <canvas id="equity-chart"></canvas>
+            <!-- Subtle Empty-State Overlay when 0 closed trades -->
+            <div id="equity-empty-hint" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none px-4 text-center">
+              <div class="glass-card rounded-2xl px-4 py-3 pointer-events-auto max-w-xs">
+                <p class="text-xs font-semibold text-obsidian">Starting Equity: $10,000.00</p>
+                <p class="text-[11px] text-muted mt-1">Log and close your first XAUUSD setup to plot your live equity curve.</p>
+                <button type="button" id="equity-cta-btn" class="mt-2.5 px-3.5 py-1.5 rounded-xl bg-zinc-950 text-white text-xs font-semibold hover:bg-zinc-800 transition-colors cursor-pointer">
+                  + Log First Setup
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4 Bottom Metric Tiles -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-5">
+            <div class="glass-sub rounded-2xl p-4">
+              <div class="text-xs font-medium text-muted">Win Rate</div>
+              <div id="edge-winrate" class="text-xl sm:text-2xl font-bold font-mono tabular-nums text-obsidian mt-1">—</div>
+              <div id="edge-wlb" class="text-[11px] font-mono tabular-nums text-muted mt-1">0W · 0L · 0BE</div>
+            </div>
+            <div class="glass-sub rounded-2xl p-4">
+              <div class="text-xs font-medium text-muted">Profit Factor</div>
+              <div id="edge-pf" class="text-xl sm:text-2xl font-bold font-mono tabular-nums text-obsidian mt-1">—</div>
+              <div id="edge-gross" class="text-[11px] font-mono tabular-nums text-muted mt-1">$0 / $0</div>
+            </div>
+            <div class="glass-sub rounded-2xl p-4">
+              <div class="text-xs font-medium text-muted">Expectancy / Trade</div>
+              <div id="edge-expectancy" class="text-xl sm:text-2xl font-bold font-mono tabular-nums text-obsidian mt-1">—</div>
+              <div id="edge-closed-count" class="text-[11px] font-mono tabular-nums text-muted mt-1">0 closed trades</div>
+            </div>
+            <div class="glass-sub rounded-2xl p-4">
+              <div class="text-xs font-medium text-muted">5/5 A+ Rule Adherence</div>
+              <div id="edge-adherence" class="text-xl sm:text-2xl font-bold font-mono tabular-nums text-obsidian mt-1">—</div>
+              <div id="edge-adherence-sub" class="text-[11px] font-mono tabular-nums text-muted mt-1">0 / 0 A+ setups</div>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: JOURNAL (TWO-STEP TRADE LOGGING WORKFLOW)                    -->
+      <!-- =================================================================== -->
+      <section id="view-journal" class="view-panel space-y-5">
+        <!-- Filter Bar + New Setup Entry CTA -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-3.5">
+          <div id="journal-filters" class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+            <button type="button" data-filter="ALL" class="journal-filter-btn min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-zinc-950 text-white transition-colors cursor-pointer">
+              All Trades <span class="font-mono opacity-75 ml-1" data-count="ALL">0</span>
+            </button>
+            <button type="button" data-filter="OPEN" class="journal-filter-btn min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white/60 text-muted hover:text-obsidian transition-colors cursor-pointer">
+              Open / Pending <span class="font-mono opacity-75 ml-1" data-count="OPEN">0</span>
+            </button>
+            <button type="button" data-filter="WIN" class="journal-filter-btn min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white/60 text-muted hover:text-obsidian transition-colors cursor-pointer">
+              Wins Only <span class="font-mono opacity-75 ml-1" data-count="WIN">0</span>
+            </button>
+            <button type="button" data-filter="LOSS" class="journal-filter-btn min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white/60 text-muted hover:text-obsidian transition-colors cursor-pointer">
+              Losses Only <span class="font-mono opacity-75 ml-1" data-count="LOSS">0</span>
+            </button>
+            <button type="button" data-filter="BE" class="journal-filter-btn min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap bg-white/60 text-muted hover:text-obsidian transition-colors cursor-pointer">
+              Break-Even <span class="font-mono opacity-75 ml-1" data-count="BE">0</span>
+            </button>
+          </div>
+
+          <button type="button" id="btn-new-setup" class="min-h-[44px] px-5 py-2.5 rounded-2xl bg-zinc-950 hover:bg-zinc-800 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-sm">
+            <i class="fa-solid fa-plus text-xs" aria-hidden="true"></i>
+            <span>New Setup Entry</span>
+          </button>
+        </div>
+
+        <!-- Trade List Container -->
+        <div id="journal-list" class="space-y-4"></div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: CHECKLIST & CALC                                             -->
+      <!-- =================================================================== -->
+      <section id="view-checklist" class="view-panel">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+          <!-- LEFT PANEL: Interactive 5-Step A+ Setup Checklist with Bullish/Bearish Inline SVG Diagrams -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+                <div>
+                  <h2 class="text-base sm:text-lg font-bold tracking-tight text-obsidian">5-Step A+ Setup Checklist</h2>
+                  <p class="text-xs text-muted mt-0.5">Verify every confluence before executing XAUUSD</p>
+                </div>
+
+                <!-- Bullish / Bearish Diagram Toggle + Reset -->
+                <div class="flex items-center gap-2 self-start sm:self-auto">
+                  <div class="inline-flex items-center p-1 rounded-full bg-zinc-900/8 border border-white/80">
+                    <button type="button" id="bias-bull-btn" class="min-h-[36px] px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer bg-zinc-950 text-white whitespace-nowrap">
+                      <i class="fa-solid fa-arrow-trend-up mr-1 text-[10px]" aria-hidden="true"></i>Bullish
+                    </button>
+                    <button type="button" id="bias-bear-btn" class="min-h-[36px] px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer text-muted hover:text-obsidian whitespace-nowrap">
+                      <i class="fa-solid fa-arrow-trend-down mr-1 text-[10px]" aria-hidden="true"></i>Bearish
+                    </button>
+                  </div>
+                  <button type="button" id="btn-reset-checklist" title="Reset Checklist" class="min-h-[38px] min-w-[38px] rounded-full bg-white/70 hover:bg-white border border-white text-muted hover:text-obsidian flex items-center justify-center transition-colors cursor-pointer">
+                    <i class="fa-solid fa-rotate-left text-xs" aria-hidden="true"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Live Readiness Banner (0/5 to 5/5) -->
+              <div id="readiness-banner" class="rounded-2xl p-4 mb-5 bg-white/65 border border-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all">
+                <div class="flex items-center gap-3">
+                  <div id="readiness-badge" class="w-11 h-11 rounded-2xl bg-zinc-900/10 text-obsidian font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums">0/5</div>
+                  <div>
+                    <div id="readiness-title" class="text-sm font-bold text-obsidian">Setup Incomplete</div>
+                    <div id="readiness-sub" class="text-xs text-muted">Confirm all 5 A+ criteria to unlock Log Setup</div>
+                  </div>
+                </div>
+                <button type="button" id="btn-checklist-log" disabled class="min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-all bg-zinc-900/10 text-muted cursor-not-allowed">
+                  <i class="fa-solid fa-lock text-[11px]" aria-hidden="true"></i>
+                  <span>Log Setup</span>
+                </button>
+              </div>
+
+              <!-- 5 Interactive Checklist Steps (Rendered with Dynamic Bullish/Bearish SVGs) -->
+              <div id="checklist-steps" class="space-y-3.5"></div>
+            </div>
+          </div>
+
+          <!-- RIGHT PANEL: Fixed $10K / 0.5% ($50) Risk XAUUSD Lot Calculator -->
+          <div class="lg:col-span-5 lg:sticky lg:top-6 space-y-4">
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+              <div class="mb-4">
+                <h2 class="text-base sm:text-lg font-bold tracking-tight text-obsidian">XAUUSD Lot Calculator</h2>
+                <p class="text-xs text-muted mt-0.5">Locked to FundedSquad 10K · Fixed 0.5% Risk</p>
+              </div>
+
+              <!-- Locked Account Size & Risk % (Non-Editable Display) -->
+              <div class="grid grid-cols-2 gap-3 mb-5">
+                <div class="glass-sub rounded-2xl p-3.5">
+                  <div class="flex items-center justify-between text-[11px] text-muted">
+                    <span>Account Size</span>
+                    <i class="fa-solid fa-lock text-[10px] opacity-60" aria-hidden="true"></i>
+                  </div>
+                  <div class="text-base font-bold font-mono tabular-nums text-obsidian mt-1">$10,000.00</div>
+                </div>
+                <div class="glass-sub rounded-2xl p-3.5">
+                  <div class="flex items-center justify-between text-[11px] text-muted">
+                    <span>Fixed Risk (0.5%)</span>
+                    <i class="fa-solid fa-lock text-[10px] opacity-60" aria-hidden="true"></i>
+                  </div>
+                  <div class="text-base font-bold font-mono tabular-nums text-obsidian mt-1">$50.00</div>
+                </div>
+              </div>
+
+              <!-- Stop Loss Presets -->
+              <div class="mb-4">
+                <label class="block text-xs font-semibold text-ink mb-2">One-Tap Stop Loss Presets</label>
+                <div class="grid grid-cols-3 gap-2.5">
+                  <button type="button" data-pip-preset="20" class="calc-preset-btn min-h-[58px] rounded-2xl p-2.5 text-center border transition-all cursor-pointer bg-zinc-950 text-white border-zinc-950 shadow-sm">
+                    <div class="text-xs font-mono font-bold tabular-nums">20 Pips</div>
+                    <div class="text-[11px] font-mono opacity-80 mt-0.5 tabular-nums">0.25 lots</div>
+                  </button>
+                  <button type="button" data-pip-preset="30" class="calc-preset-btn min-h-[58px] rounded-2xl p-2.5 text-center border transition-all cursor-pointer bg-white/65 text-obsidian border-white hover:bg-white">
+                    <div class="text-xs font-mono font-bold tabular-nums">30 Pips</div>
+                    <div class="text-[11px] font-mono text-muted mt-0.5 tabular-nums">0.17 lots</div>
+                  </button>
+                  <button type="button" data-pip-preset="40" class="calc-preset-btn min-h-[58px] rounded-2xl p-2.5 text-center border transition-all cursor-pointer bg-white/65 text-obsidian border-white hover:bg-white">
+                    <div class="text-xs font-mono font-bold tabular-nums">40 Pips</div>
+                    <div class="text-[11px] font-mono text-muted mt-0.5 tabular-nums">0.13 lots</div>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Custom Pip Input -->
+              <div class="mb-5">
+                <label for="calc-custom-pips" class="block text-xs font-semibold text-ink mb-1.5">Custom Stop Loss (Pips)</label>
+                <div class="relative">
+                  <input id="calc-custom-pips" type="number" inputmode="decimal" min="1" max="500" step="1" value="20" class="glass-input w-full rounded-2xl px-4 py-3 pr-16 font-mono font-semibold text-sm tabular-nums" placeholder="Enter SL pips" />
+                  <span class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-muted pointer-events-none">PIPS</span>
+                </div>
+                <p class="text-[11px] font-mono text-muted mt-1.5">Formula: Lots = 50 / (Pips × 10)</p>
+              </div>
+
+              <!-- Hero Lot Size Output & One-Click Copy -->
+              <div class="rounded-2xl bg-zinc-950 text-white p-5 shadow-md">
+                <div class="flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-[11px] font-medium text-zinc-400">Position Size (XAUUSD)</div>
+                    <div class="flex items-baseline gap-2 mt-1">
+                      <span id="calc-lot-output" class="text-3xl sm:text-4xl font-bold font-mono tabular-nums tracking-tight">0.25</span>
+                      <span class="text-xs font-mono text-zinc-400">LOTS</span>
+                    </div>
+                  </div>
+                  <button type="button" id="btn-copy-lot" class="min-h-[44px] px-4 py-2.5 rounded-xl bg-white text-obsidian hover:bg-zinc-200 active:scale-[0.97] text-xs font-bold inline-flex items-center gap-2 transition-all cursor-pointer shrink-0">
+                    <i class="fa-regular fa-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                  </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 mt-4 pt-3.5 border-t border-white/15 text-xs font-mono tabular-nums">
+                  <div>
+                    <span class="text-zinc-400 block text-[10px]">SL Risk (0.5%)</span>
+                    <span id="calc-sl-summary" class="font-semibold text-white">-$50.00 (20p)</span>
+                  </div>
+                  <div class="text-right">
+                    <span class="text-zinc-400 block text-[10px]">1:2 TP Target (1.0%)</span>
+                    <span id="calc-tp-summary" class="font-semibold text-emerald-400">+$100.00 (40p)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Quick-Reference Cheatsheet -->
+              <div class="mt-5">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-xs font-semibold text-ink">Quick-Reference Cheatsheet</span>
+                  <span class="text-[11px] text-muted">Tap row to apply</span>
+                </div>
+                <div class="rounded-2xl overflow-hidden border border-white/80 bg-white/45">
+                  <table class="w-full text-left border-collapse">
+                    <thead>
+                      <tr class="border-b border-zinc-900/10 text-[11px] font-semibold text-muted">
+                        <th class="py-2 px-3">SL Pips</th>
+                        <th class="py-2 px-3">Lots</th>
+                        <th class="py-2 px-3 text-right">1:2 TP Pips</th>
+                        <th class="py-2 px-3 text-right">Risk / Reward</th>
+                      </tr>
+                    </thead>
+                    <tbody id="calc-cheatsheet-body" class="divide-y divide-zinc-900/5 text-xs font-mono tabular-nums"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: RULES                                                        -->
+      <!-- =================================================================== -->
+      <section id="view-rules" class="view-panel space-y-5">
+        <div class="glass-card rounded-3xl p-5 sm:p-6">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+            <div>
+              <h2 class="text-lg sm:text-xl font-bold tracking-tight text-obsidian">FundedSquad Instant Flex Rules</h2>
+              <p class="text-xs sm:text-sm text-muted mt-1">Plain-English compliance handbook calculated specifically for your $10,000 account.</p>
+            </div>
+            <div class="text-xs font-mono font-semibold text-ink tabular-nums">Account Size: $10,000.00</div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
+          <!-- Rule Card 1: Drawdown & Risk Limits -->
+          <article class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-zinc-950 text-white flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-shield-halved text-sm" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-base font-bold text-obsidian">01. Drawdown &amp; Risk Limits</h3>
+              </div>
+              <ul class="space-y-3 text-sm text-ink">
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">Daily Loss Limit</div>
+                    <p class="text-xs text-muted mt-0.5">Maximum allowed loss within a single trading day.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm tabular-nums text-obsidian whitespace-nowrap">3% ($300)</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">Static Max Drawdown</div>
+                    <p class="text-xs text-muted mt-0.5">Static breach floor never trails upward with profits.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm tabular-nums text-obsidian whitespace-nowrap">5% ($500 / $9,500)</span>
+                </li>
+                <li class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-obsidian">Max Floating Loss / Idea</div>
+                    <p class="text-xs text-muted mt-0.5">Hard floating loss cap per trade idea (our fixed risk is 0.5% / -$50).</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm tabular-nums text-obsidian whitespace-nowrap">1.5% (-$150)</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Rule Card 2: News, Holding & Execution -->
+          <article class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-zinc-950 text-white flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-clock text-sm" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-base font-bold text-obsidian">02. News, Holding &amp; Execution</h3>
+              </div>
+              <ul class="space-y-3 text-sm text-ink">
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">No News Trading Window</div>
+                    <p class="text-xs text-muted mt-0.5">Do not open or close positions around high-impact red-folder releases.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm tabular-nums text-obsidian whitespace-nowrap">±5 mins</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">Minimum Trade Duration</div>
+                    <p class="text-xs text-muted mt-0.5">Avoid tick scalping; hold every executed position at least one minute.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm tabular-nums text-obsidian whitespace-nowrap">60 seconds</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">Weekend Holding</div>
+                    <p class="text-xs text-muted mt-0.5">Holding positions over the weekend market close is permitted.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm text-emerald-700 whitespace-nowrap">Allowed</span>
+                </li>
+                <li class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-obsidian">Max Open Orders / Instrument</div>
+                    <p class="text-xs text-muted mt-0.5">Keep simultaneous positions on XAUUSD within order cap.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm tabular-nums text-obsidian whitespace-nowrap">Max 2 Orders</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Rule Card 3: Payouts, Split & Trading Days -->
+          <article class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-zinc-950 text-white flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-wallet text-sm" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-base font-bold text-obsidian">03. Payouts, Split &amp; Trading Days</h3>
+              </div>
+              <ul class="space-y-3 text-sm text-ink">
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">Qualifying Trading Days</div>
+                    <p class="text-xs text-muted mt-0.5">4 separate calendar days closing with ≥ +$50.00 (0.5%) net profit.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm tabular-nums text-obsidian whitespace-nowrap">4 Days (≥$50)</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">Consistency Rule</div>
+                    <p class="text-xs text-muted mt-0.5">No single-day profit cap or lot consistency restriction.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm text-emerald-700 whitespace-nowrap">None</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">70% / 30% Profit Split</div>
+                    <p class="text-xs text-muted mt-0.5">Monthly target $1,430 = $1,001 You / $429 Firm ($71.50–$95.33/day over 15–20d).</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm tabular-nums text-obsidian whitespace-nowrap">70% You</span>
+                </li>
+                <li class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-obsidian">Minimum Withdrawal</div>
+                    <p class="text-xs text-muted mt-0.5">No profit cap once qualifying days and minimum threshold are met.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm tabular-nums text-obsidian whitespace-nowrap">$100.00 Min</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Rule Card 4: Prohibited Practices -->
+          <article class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <div class="w-10 h-10 rounded-2xl bg-zinc-950 text-white flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-ban text-sm" aria-hidden="true"></i>
+                </div>
+                <h3 class="text-base font-bold text-obsidian">04. Prohibited Practices</h3>
+              </div>
+              <ul class="space-y-3 text-sm text-ink">
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">No VPN / VPS / Shared IPs</div>
+                    <p class="text-xs text-muted mt-0.5">Always trade from your personal residential or mobile connection.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm text-rose-700 whitespace-nowrap">Strict Ban</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">Maximum Margin Usage</div>
+                    <p class="text-xs text-muted mt-0.5">Never over-leverage beyond 70% available margin at any time.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm tabular-nums text-obsidian whitespace-nowrap">Max 70%</span>
+                </li>
+                <li class="flex items-start justify-between gap-3 pb-3 border-b border-zinc-900/8">
+                  <div>
+                    <div class="font-semibold text-obsidian">No Martingale or Hedging</div>
+                    <p class="text-xs text-muted mt-0.5">Doubling down on losers or opposing cross-account hedges breaches the account.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm text-rose-700 whitespace-nowrap">Prohibited</span>
+                </li>
+                <li class="flex items-start justify-between gap-3">
+                  <div>
+                    <div class="font-semibold text-obsidian">Manual Execution Only</div>
+                    <p class="text-xs text-muted mt-0.5">No third-party trade copiers, latency arbitrage, or HFT bots.</p>
+                  </div>
+                  <span class="font-mono font-bold text-xs sm:text-sm text-obsidian whitespace-nowrap">Manual Only</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- HIDDEN VIEW: SETTINGS (DOUBLE-CLICK / DOUBLE-TAP JOURNAL TAB)       -->
+      <!-- =================================================================== -->
+      <section id="view-settings" class="view-panel space-y-5">
+        <div class="glass-card rounded-3xl p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="text-lg sm:text-xl font-bold tracking-tight text-obsidian">Settings &amp; Backup</h2>
+              <span class="px-2 py-0.5 rounded-full bg-zinc-950 text-white font-mono text-[10px] font-semibold">v2.4.0</span>
+            </div>
+            <p class="text-xs text-muted mt-1">Offline backup sync between PC &amp; Android, PWA install, and storage controls.</p>
+          </div>
+          <button type="button" id="btn-back-journal" class="min-h-[42px] px-4 py-2 rounded-2xl bg-white/75 hover:bg-white border border-white text-xs font-semibold text-obsidian inline-flex items-center justify-center gap-2 transition-colors self-start sm:self-auto cursor-pointer">
+            <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i>
+            <span>Back to Journal</span>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Data Backup & Reset Card -->
+          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+            <div class="flex items-center justify-between">
+              <div>
+                <h3 class="text-base font-bold text-obsidian">Local Ledger &amp; Sync</h3>
+                <p id="settings-trade-stats" class="text-xs font-mono tabular-nums text-muted mt-0.5">0 saved trades · 0 KB stored</p>
+              </div>
+              <div class="w-10 h-10 rounded-2xl bg-zinc-900/8 text-obsidian flex items-center justify-center">
+                <i class="fa-solid fa-database text-sm" aria-hidden="true"></i>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <!-- Export Backup JSON -->
+              <button type="button" id="btn-export-json" class="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-zinc-950 hover:bg-zinc-800 active:scale-[0.99] text-white text-sm font-semibold flex items-center justify-between transition-all cursor-pointer">
+                <span class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
+                  <span>Export Backup (JSON)</span>
+                </span>
+                <span class="text-[11px] font-mono text-zinc-400">.json</span>
+              </button>
+
+              <!-- Restore from Backup (.json) -->
+              <label for="input-restore-json" class="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-white/75 hover:bg-white border border-white text-obsidian text-sm font-semibold flex items-center justify-between transition-all cursor-pointer">
+                <span class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-upload text-xs" aria-hidden="true"></i>
+                  <span>Restore from Backup (.json)</span>
+                </span>
+                <span class="text-[11px] font-mono text-muted">PC ↔ Android</span>
+                <input id="input-restore-json" type="file" accept=".json,application/json" class="hidden" />
+              </label>
+            </div>
+
+            <!-- Two-Step Clear All Trades Reset -->
+            <div class="pt-4 border-t border-zinc-900/10">
+              <div class="text-xs font-semibold text-obsidian mb-2">Danger Zone</div>
+              <div id="clear-trades-step1">
+                <button type="button" id="btn-clear-arm" class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                  <i class="fa-solid fa-trash-can text-xs" aria-hidden="true"></i>
+                  <span>Clear All Trades</span>
+                </button>
+              </div>
+              <div id="clear-trades-step2" class="hidden space-y-2">
+                <p class="text-xs text-rose-700 font-medium">This permanently deletes all logged trades and chart screenshots from this device.</p>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button type="button" id="btn-clear-cancel" class="min-h-[44px] px-4 py-2 rounded-2xl bg-white/80 hover:bg-white border border-white text-xs font-semibold text-obsidian cursor-pointer">
+                    Cancel
+                  </button>
+                  <button type="button" id="btn-clear-confirm" class="min-h-[44px] px-4 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">
+                    Confirm Wipe
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PWA Install & Version / Changelog Card -->
+          <div class="space-y-5">
+            <!-- In-App PWA Installation Card (Confirmed Placement in Hidden Settings) -->
+            <div id="pwa-settings-card" class="glass-card rounded-3xl p-5 sm:p-6">
+              <div class="flex items-center justify-between gap-3 mb-3">
+                <div>
+                  <h3 class="text-base font-bold text-obsidian">Install App (PWA)</h3>
+                  <p id="pwa-status-text" class="text-xs text-muted mt-0.5">Install natively on Windows or Android for offline access.</p>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-zinc-900/8 text-obsidian flex items-center justify-center shrink-0">
+                  <i class="fa-solid fa-mobile-screen-button text-sm" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <div id="pwa-action-area">
+                <button type="button" id="btn-pwa-install" class="hidden w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-zinc-950 hover:bg-zinc-800 text-white text-sm font-semibold items-center justify-center gap-2 transition-all cursor-pointer">
+                  <i class="fa-solid fa-arrow-down-to-bracket text-xs" aria-hidden="true"></i>
+                  <span>Install FundedSquad App</span>
+                </button>
+                <div id="pwa-ios-guide" class="hidden rounded-2xl bg-white/65 border border-white p-3.5 text-xs text-ink space-y-1">
+                  <div class="font-semibold text-obsidian">Install on iPhone / iPad (Safari)</div>
+                  <p class="text-muted">1. Tap the <strong>Share</strong> icon in the Safari toolbar.</p>
+                  <p class="text-muted">2. Scroll down and tap <strong>Add to Home Screen</strong>.</p>
+                </div>
+                <div id="pwa-generic-guide" class="rounded-2xl bg-white/65 border border-white p-3.5 text-xs text-muted">
+                  Open browser menu (Chrome/Edge) and select <strong class="text-obsidian">Install App</strong> or <strong class="text-obsidian">Add to Home Screen</strong> to launch standalone offline.
+                </div>
+                <div id="pwa-installed-badge" class="hidden rounded-2xl bg-emerald-50 border border-emerald-200 px-3.5 py-2.5 text-xs font-semibold text-emerald-800 flex items-center gap-2">
+                  <i class="fa-solid fa-circle-check" aria-hidden="true"></i>
+                  <span>Running in Standalone App Mode</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Version & Changelogs Card -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="text-base font-bold text-obsidian">Version &amp; Changelogs</h3>
+                <span class="font-mono text-xs font-bold text-obsidian">v2.4.0</span>
+              </div>
+              <div class="space-y-3 text-xs">
+                <div class="pb-3 border-b border-zinc-900/8">
+                  <div class="font-mono font-bold text-obsidian">v2.4.0 — Current Release</div>
+                  <ul class="mt-1.5 space-y-1 text-muted list-disc list-inside">
+                    <li>Monochromatic Glassmorphic Day Theme with animated gradient &amp; floating ambient orbs.</li>
+                    <li>iOS Liquid Glass dock with spring pill physics, specular shimmer &amp; hidden Journal double-tap Settings.</li>
+                    <li>Toggleable Bullish &amp; Bearish inline SVG diagrams for all 5 A+ CISD &amp; Volume Imbalance steps.</li>
+                    <li>Two-step Journal workflow with Canvas Base64 JPEG screenshot compression &amp; full-screen lightbox.</li>
+                    <li>Full native APK zoom lock &amp; offline PWA service worker caching.</li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="font-mono font-semibold text-ink">v2.3.0</div>
+                  <p class="text-muted mt-1">Added $209 combined fee recovery ROI tracker ($77 + $132), 70/30 monthly target split ($1,430), and locked 0.5% XAUUSD calculator presets.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 1: STEP 1 — LOG SETUP ENTRY                                   -->
+  <!-- =================================================================== -->
+  <div id="modal-setup" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-setup-title">
+    <div class="modal-surface w-full sm:max-w-xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-zinc-900/10 shrink-0">
+        <div>
+          <h3 id="modal-setup-title" class="text-base font-bold text-obsidian">Log Setup Entry</h3>
+          <p class="text-xs text-muted">Step 1 · Record XAUUSD entry plan &amp; confluences</p>
+        </div>
+        <button type="button" data-close-modal="modal-setup" class="w-9 h-9 rounded-full bg-zinc-900/5 hover:bg-zinc-900/10 flex items-center justify-center text-obsidian cursor-pointer" aria-label="Close modal">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="form-setup" class="overflow-y-auto px-5 sm:px-6 py-5 space-y-4">
+        <input type="hidden" id="setup-edit-id" value="" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="setup-date" class="block text-xs font-semibold text-ink mb-1.5">Trade Date</label>
+            <input id="setup-date" type="date" required class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-mono tabular-nums" />
+          </div>
+          <div>
+            <label for="setup-session" class="block text-xs font-semibold text-ink mb-1.5">Session</label>
+            <select id="setup-session" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-medium">
+              <option value="London">London</option>
+              <option value="New York">New York</option>
+              <option value="NY PM">NY PM</option>
+              <option value="Asia">Asia</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Direction BUY / SELL XAUUSD -->
+        <div>
+          <span class="block text-xs font-semibold text-ink mb-1.5">Direction (XAUUSD)</span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="setup-dir-buy" class="min-h-[44px] rounded-2xl font-semibold text-xs sm:text-sm border transition-all cursor-pointer bg-zinc-950 text-white border-zinc-950">
+              <i class="fa-solid fa-arrow-trend-up mr-1.5" aria-hidden="true"></i>BUY XAUUSD
+            </button>
+            <button type="button" id="setup-dir-sell" class="min-h-[44px] rounded-2xl font-semibold text-xs sm:text-sm border transition-all cursor-pointer bg-white/70 text-obsidian border-white hover:bg-white">
+              <i class="fa-solid fa-arrow-trend-down mr-1.5" aria-hidden="true"></i>SELL XAUUSD
+            </button>
+          </div>
+        </div>
+
+        <!-- SL Pips (20, 30, 40, Custom) + Auto-Calculated Lot Size -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+          <div class="sm:col-span-7">
+            <span class="block text-xs font-semibold text-ink mb-1.5">Stop Loss Pips</span>
+            <div class="grid grid-cols-4 gap-1.5 mb-2">
+              <button type="button" data-setup-pip="20" class="setup-pip-btn min-h-[38px] rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer bg-zinc-950 text-white border-zinc-950">20p</button>
+              <button type="button" data-setup-pip="30" class="setup-pip-btn min-h-[38px] rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer bg-white/70 text-obsidian border-white">30p</button>
+              <button type="button" data-setup-pip="40" class="setup-pip-btn min-h-[38px] rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer bg-white/70 text-obsidian border-white">40p</button>
+              <button type="button" data-setup-pip="custom" class="setup-pip-btn min-h-[38px] rounded-xl text-xs font-semibold border transition-all cursor-pointer bg-white/70 text-obsidian border-white">Custom</button>
+            </div>
+            <input id="setup-sl-pips" type="number" inputmode="decimal" min="1" max="500" step="1" value="20" required class="glass-input w-full rounded-xl px-3.5 py-2 text-sm font-mono font-semibold tabular-nums" />
+          </div>
+          <div class="sm:col-span-5">
+            <div class="rounded-2xl bg-zinc-950 text-white p-3.5">
+              <div class="text-[10px] text-zinc-400">Auto Lot Size (0.5% / $50)</div>
+              <div class="flex items-baseline gap-1.5 mt-0.5">
+                <span id="setup-lot-display" class="text-xl font-bold font-mono tabular-nums">0.25</span>
+                <span class="text-[11px] font-mono text-zinc-400">LOTS</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5 Confluence Checkboxes -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-ink">A+ Setup Confluences</span>
+            <span id="setup-conf-count" class="text-xs font-mono font-semibold text-muted tabular-nums">0 / 5</span>
+          </div>
+          <div class="space-y-2 rounded-2xl bg-white/55 border border-white p-3">
+            <label class="flex items-center gap-2.5 text-xs text-ink cursor-pointer min-h-[32px]">
+              <input type="checkbox" class="setup-conf-cb w-4 h-4 accent-zinc-950 rounded" data-conf-idx="0" />
+              <span>1. Daily Bias &amp; No News Restriction (±5 mins)</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-ink cursor-pointer min-h-[32px]">
+              <input type="checkbox" class="setup-conf-cb w-4 h-4 accent-zinc-950 rounded" data-conf-idx="1" />
+              <span>2. Sweep of Opposite Side Liquidity</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-ink cursor-pointer min-h-[32px]">
+              <input type="checkbox" class="setup-conf-cb w-4 h-4 accent-zinc-950 rounded" data-conf-idx="2" />
+              <span>3. Change in State of Delivery (CISD)</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-ink cursor-pointer min-h-[32px]">
+              <input type="checkbox" class="setup-conf-cb w-4 h-4 accent-zinc-950 rounded" data-conf-idx="3" />
+              <span>4. CISD Movement Volume Imbalance</span>
+            </label>
+            <label class="flex items-center gap-2.5 text-xs text-ink cursor-pointer min-h-[32px]">
+              <input type="checkbox" class="setup-conf-cb w-4 h-4 accent-zinc-950 rounded" data-conf-idx="4" />
+              <span>5. Breaker Block (BB) Entry + 1:2 R:R</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Entry Plan Notes -->
+        <div>
+          <label for="setup-notes" class="block text-xs font-semibold text-ink mb-1.5">Entry Plan / Execution Notes</label>
+          <textarea id="setup-notes" rows="3" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm resize-none" placeholder="HTF narrative, liquidity swept, CISD timeframe, breaker block entry level..."></textarea>
+        </div>
+
+        <!-- Optional Already-Closed Toggle -->
+        <div id="setup-closed-toggle-wrap" class="rounded-2xl bg-white/55 border border-white p-3.5 space-y-3">
+          <label class="flex items-center justify-between gap-3 cursor-pointer">
+            <div>
+              <span class="text-xs font-semibold text-obsidian block">Trade already closed?</span>
+              <span class="text-[11px] text-muted">Leave off to save as OPEN / PENDING first</span>
+            </div>
+            <input id="setup-already-closed" type="checkbox" class="w-4 h-4 accent-zinc-950 rounded cursor-pointer" />
+          </label>
+
+          <div id="setup-quick-outcome" class="hidden pt-2 border-t border-zinc-900/10 space-y-3">
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-quick-status="WIN" class="quick-status-btn min-h-[40px] rounded-xl text-xs font-mono font-bold border border-zinc-950 bg-zinc-950 text-white cursor-pointer">WIN +$100</button>
+              <button type="button" data-quick-status="LOSS" class="quick-status-btn min-h-[40px] rounded-xl text-xs font-mono font-bold border border-white bg-white/80 text-obsidian cursor-pointer">LOSS -$50</button>
+              <button type="button" data-quick-status="BE" class="quick-status-btn min-h-[40px] rounded-xl text-xs font-mono font-bold border border-white bg-white/80 text-obsidian cursor-pointer">BE $0</button>
+            </div>
+            <div>
+              <label for="setup-quick-pnl" class="block text-xs font-semibold text-ink mb-1">Exact Net PnL ($)</label>
+              <input id="setup-quick-pnl" type="number" inputmode="decimal" step="0.01" value="100.00" class="glass-input w-full rounded-xl px-3.5 py-2 text-sm font-mono font-semibold tabular-nums" />
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-1 flex items-center gap-2.5 pb-safe">
+          <button type="button" data-close-modal="modal-setup" class="flex-1 min-h-[46px] rounded-2xl bg-white/80 hover:bg-white border border-white text-sm font-semibold text-obsidian cursor-pointer">Cancel</button>
+          <button type="submit" id="setup-submit-btn" class="flex-[2] min-h-[46px] rounded-2xl bg-zinc-950 hover:bg-zinc-800 text-white text-sm font-semibold cursor-pointer shadow-sm">Save Setup Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 2: STEP 2 — LOG OUTCOME, NET PNL & SCREENSHOT                 -->
+  <!-- =================================================================== -->
+  <div id="modal-outcome" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-outcome-title">
+    <div class="modal-surface w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-zinc-900/10 shrink-0">
+        <div>
+          <h3 id="modal-outcome-title" class="text-base font-bold text-obsidian">Log Outcome &amp; Screenshot</h3>
+          <p id="outcome-trade-meta" class="text-xs font-mono text-muted mt-0.5">XAUUSD · 0.25 Lots</p>
+        </div>
+        <button type="button" data-close-modal="modal-outcome" class="w-9 h-9 rounded-full bg-zinc-900/5 hover:bg-zinc-900/10 flex items-center justify-center text-obsidian cursor-pointer" aria-label="Close modal">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="form-outcome" class="overflow-y-auto px-5 sm:px-6 py-5 space-y-4">
+        <input type="hidden" id="outcome-trade-id" value="" />
+
+        <!-- Outcome Selection -->
+        <div>
+          <span class="block text-xs font-semibold text-ink mb-1.5">Trade Outcome</span>
+          <div class="grid grid-cols-3 gap-2.5">
+            <button type="button" data-outcome-choice="WIN" class="outcome-choice-btn min-h-[52px] rounded-2xl p-2 text-center border transition-all cursor-pointer bg-zinc-950 text-white border-zinc-950">
+              <div class="text-xs font-bold">WIN</div>
+              <div class="text-[11px] font-mono opacity-80">+$100.00</div>
+            </button>
+            <button type="button" data-outcome-choice="LOSS" class="outcome-choice-btn min-h-[52px] rounded-2xl p-2 text-center border transition-all cursor-pointer bg-white/75 text-obsidian border-white">
+              <div class="text-xs font-bold">LOSS</div>
+              <div class="text-[11px] font-mono text-muted">-$50.00</div>
+            </button>
+            <button type="button" data-outcome-choice="BE" class="outcome-choice-btn min-h-[52px] rounded-2xl p-2 text-center border transition-all cursor-pointer bg-white/75 text-obsidian border-white">
+              <div class="text-xs font-bold">BE</div>
+              <div class="text-[11px] font-mono text-muted">$0.00</div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Exact Net PnL ($) -->
+        <div>
+          <label for="outcome-pnl" class="block text-xs font-semibold text-ink mb-1.5">Exact Net PnL ($)</label>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono font-bold text-sm text-muted">$</span>
+            <input id="outcome-pnl" type="number" inputmode="decimal" step="0.01" required class="glass-input w-full rounded-2xl pl-8 pr-4 py-2.5 text-base font-mono font-bold tabular-nums" placeholder="100.00" />
+          </div>
+          <p class="text-[11px] text-muted mt-1">Adjust for exact broker commission or spread fill if needed.</p>
+        </div>
+
+        <!-- Result Chart Screenshot Upload (Auto-Compressed Base64 JPEG) -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <span class="text-xs font-semibold text-ink">Result Chart Screenshot</span>
+            <span id="outcome-img-size" class="text-[11px] font-mono text-muted"></span>
+          </div>
+
+          <label id="outcome-upload-zone" for="outcome-screenshot-input" class="flex flex-col items-center justify-center gap-1.5 rounded-2xl border border-dashed border-zinc-900/25 bg-white/55 hover:bg-white/80 p-5 text-center cursor-pointer transition-colors">
+            <i class="fa-regular fa-image text-lg text-ink" aria-hidden="true"></i>
+            <span class="text-xs font-semibold text-obsidian">Tap to upload TradingView / MT5 chart</span>
+            <span class="text-[11px] text-muted">Auto-compressed to JPEG for local offline storage</span>
+            <input id="outcome-screenshot-input" type="file" accept="image/*" class="hidden" />
+          </label>
+
+          <div id="outcome-preview-wrap" class="hidden relative rounded-2xl overflow-hidden border border-white bg-zinc-950/5">
+            <img id="outcome-preview-img" src="" alt="Trade result chart preview" class="w-full max-h-52 object-cover block" />
+            <div class="absolute top-2 right-2 flex items-center gap-1.5">
+              <label for="outcome-screenshot-input" class="px-2.5 py-1 rounded-xl bg-zinc-950/80 text-white text-[11px] font-semibold cursor-pointer hover:bg-zinc-950">Replace</label>
+              <button type="button" id="btn-remove-screenshot" class="px-2.5 py-1 rounded-xl bg-rose-600/90 text-white text-[11px] font-semibold cursor-pointer hover:bg-rose-700">Remove</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Post-Trade Review Notes -->
+        <div>
+          <label for="outcome-review" class="block text-xs font-semibold text-ink mb-1.5">Post-Trade Review Notes</label>
+          <textarea id="outcome-review" rows="3" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm resize-none" placeholder="Did you follow the 5/5 A+ plan? Any execution improvements for next session..."></textarea>
+        </div>
+
+        <div class="pt-1 flex items-center gap-2.5 pb-safe">
+          <button type="button" data-close-modal="modal-outcome" class="flex-1 min-h-[46px] rounded-2xl bg-white/80 hover:bg-white border border-white text-sm font-semibold text-obsidian cursor-pointer">Cancel</button>
+          <button type="submit" class="flex-[2] min-h-[46px] rounded-2xl bg-zinc-950 hover:bg-zinc-800 text-white text-sm font-semibold cursor-pointer shadow-sm">Save Outcome</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- FULL-SCREEN CHART SCREENSHOT LIGHTBOX VIEWER                        -->
+  <!-- =================================================================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-zinc-950/88 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Chart screenshot viewer">
+    <button type="button" id="lightbox-close" class="fixed top-4 right-4 w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition-colors cursor-pointer z-10" aria-label="Close chart viewer">
+      <i class="fa-solid fa-xmark text-lg" aria-hidden="true"></i>
+    </button>
+    <div class="max-w-5xl w-full flex flex-col items-center gap-3">
+      <img id="lightbox-img" src="" alt="Full-size trade chart screenshot" class="max-w-full max-h-[82vh] rounded-2xl shadow-2xl object-contain bg-zinc-900" />
+      <div id="lightbox-caption" class="text-xs font-mono text-zinc-300 text-center"></div>
+    </div>
+  </div>
+
+  <!-- Offline Connectivity Indicator -->
+  <div id="offline-banner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full bg-zinc-950 text-white text-xs font-semibold shadow-lg items-center gap-2 whitespace-nowrap">
+    <i class="fa-solid fa-wifi text-amber-400 text-[11px]" aria-hidden="true"></i>
+    <span>Offline Mode — Local storage active</span>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-[70] pointer-events-none opacity-0 translate-y-2 transition-all duration-200">
+    <div id="toast-inner" class="px-4 py-2.5 rounded-full bg-zinc-950 text-white text-xs font-semibold shadow-xl flex items-center gap-2 whitespace-nowrap">
+      <i id="toast-icon" class="fa-solid fa-check text-emerald-400" aria-hidden="true"></i>
+      <span id="toast-msg">Saved</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- VANILLA JAVASCRIPT APPLICATION ENGINE (ZERO BACKEND DEPENDENCIES)   -->
+  <!-- =================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* =================================================================
+         1. FUNDEDSQUAD 10K INSTANT FLEX CONSTANTS
+         ================================================================= */
+      const ACCOUNT = {
+        INITIAL_BALANCE: 10000.00,
+        RISK_PCT: 0.005,
+        RISK_DOLLAR: 50.00,
+        REWARD_DOLLAR: 100.00,
+        MONTHLY_TARGET_GROSS: 1430.00,
+        MONTHLY_TARGET_TRADER: 1001.00,
+        MONTHLY_TARGET_FIRM: 429.00,
+        TRADER_SPLIT: 0.70,
+        FIRM_SPLIT: 0.30,
+        DAILY_LOSS_LIMIT: 300.00,      // 3%
+        MAX_STATIC_DD: 500.00,         // 5%
+        STATIC_FLOOR: 9500.00,
+        QUALIFYING_DAY_MIN: 50.00,     // 0.5%
+        QUALIFYING_DAYS_REQUIRED: 4,
+        CURRENT_FEE: 77.00,
+        PREVIOUS_FEE: 132.00,
+        TOTAL_FEES: 209.00,
+        STORAGE_KEY: 'fundedsquad_10k_flex_trades_v2',
+        VERSION: '2.4.0'
+      };
+
+      /* =================================================================
+         2. APPLICATION STATE
+         ================================================================= */
+      const state = {
+        activeView: 'overview',   // 'overview' | 'journal' | 'checklist' | 'rules' | 'settings'
+        dockedTab: 'overview',    // 'overview' | 'journal' | 'checklist' | 'rules'
+        trades: [],
+        journalFilter: 'ALL',
+        checklistBias: 'BULLISH', // 'BULLISH' | 'BEARISH'
+        checklistChecked: [false, false, false, false, false],
+        calcPips: 20,
+        setupDir: 'BUY',
+        setupQuickStatus: 'WIN',
+        outcomeChoice: 'WIN',
+        pendingScreenshot: null,
+        pendingDeleteId: null,
+        equityChart: null,
+        deferredInstallPrompt: null,
+        lastJournalTapTime: 0
+      };
+
+      /* =================================================================
+         3. NATIVE ANDROID APK / MOBILE ZOOM LOCK
+         ================================================================= */
+      function initZoomLock() {
+        // Block multi-touch pinch zoom
+        document.addEventListener('touchstart', function (e) {
+          if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        document.addEventListener('touchmove', function (e) {
+          if (e.touches && e.touches.length > 1) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        // Block Safari/WebKit pinch gestures
+        ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (evt) {
+          document.addEventListener(evt, function (e) { e.preventDefault(); }, { passive: false });
+        });
+
+        // Block double-tap zoom while preserving double-tap detection on Journal tab & form interactions
+        let lastTouchEnd = 0;
+        document.addEventListener('touchend', function (e) {
+          const now = Date.now();
+          const target = e.target;
+          const isFormField = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT');
+          if (!isFormField && now - lastTouchEnd <= 320) {
+            // Allow journal button's own touchend handler to run while suppressing browser zoom
+            e.preventDefault();
+            const clickable = target && target.closest ? target.closest('button, label, a') : null;
+            if (clickable && clickable.id !== 'nav-journal-btn') {
+              clickable.click();
+            }
+          }
+          lastTouchEnd = now;
+        }, { passive: false });
+
+        // Block Ctrl/Cmd + scroll wheel zoom on desktop
+        window.addEventListener('wheel', function (e) {
+          if (e.ctrlKey || e.metaKey) {
+            e.preventDefault();
+          }
+        }, { passive: false });
+
+        // Block Ctrl/Cmd + (+, -, =, 0) keyboard zoom shortcuts
+        window.addEventListener('keydown', function (e) {
+          if ((e.ctrlKey || e.metaKey) && ['+', '-', '=', '0', '_', 'Add', 'Subtract'].includes(e.key)) {
+            e.preventDefault();
+          }
+        });
+      }
+
+      /* =================================================================
+         4. PWA MANIFEST FALLBACK, SERVICE WORKER & INSTALL PROMPT
+         ================================================================= */
+      function initPWA() {
+        // Inline Blob manifest fallback if opened directly as local file://
+        if (window.location.protocol === 'file:') {
+          const inlineManifest = {
+            id: './',
+            name: 'FundedSquad 10K Instant Flex',
+            short_name: 'FundedSquad',
+            start_url: './',
+            display: 'standalone',
+            background_color: '#f4f4f5',
+            theme_color: '#f4f4f5'
+          };
+          const blob = new Blob([JSON.stringify(inlineManifest)], { type: 'application/json' });
+          const link = document.getElementById('pwa-manifest-link');
+          if (link) link.href = URL.createObjectURL(blob);
+        } else if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/sw.js').catch(function () {});
+        }
+
+        // Offline / Online indicator
+        function syncOnlineBanner() {
+          const banner = document.getElementById('offline-banner');
+          if (!banner) return;
+          if (!navigator.onLine) {
+            banner.classList.remove('hidden');
+            banner.classList.add('flex');
+          } else {
+            banner.classList.add('hidden');
+            banner.classList.remove('flex');
+          }
+        }
+        window.addEventListener('online', syncOnlineBanner);
+        window.addEventListener('offline', syncOnlineBanner);
+        syncOnlineBanner();
+
+        // Install prompt tracking (UI mounted inside hidden Settings)
+        window.addEventListener('beforeinstallprompt', function (e) {
+          e.preventDefault();
+          state.deferredInstallPrompt = e;
+          updatePWAInstallUI();
+        });
+
+        window.addEventListener('appinstalled', function () {
+          state.deferredInstallPrompt = null;
+          updatePWAInstallUI();
+          showToast('FundedSquad installed as app');
+        });
+
+        const installBtn = document.getElementById('btn-pwa-install');
+        if (installBtn) {
+          installBtn.addEventListener('click', async function () {
+            if (!state.deferredInstallPrompt) return;
+            state.deferredInstallPrompt.prompt();
+            const choice = await state.deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              state.deferredInstallPrompt = null;
+              updatePWAInstallUI();
+            }
+          });
+        }
+
+        updatePWAInstallUI();
+      }
+
+      function updatePWAInstallUI() {
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        const isIOS = /iphone|ipad|ipod/i.test(window.navigator.userAgent);
+
+        const btn = document.getElementById('btn-pwa-install');
+        const iosGuide = document.getElementById('pwa-ios-guide');
+        const genericGuide = document.getElementById('pwa-generic-guide');
+        const installedBadge = document.getElementById('pwa-installed-badge');
+
+        if (!btn || !iosGuide || !genericGuide || !installedBadge) return;
+
+        btn.classList.add('hidden');
+        btn.classList.remove('flex');
+        iosGuide.classList.add('hidden');
+        genericGuide.classList.add('hidden');
+        installedBadge.classList.add('hidden');
+
+        if (isStandalone) {
+          installedBadge.classList.remove('hidden');
+        } else if (state.deferredInstallPrompt) {
+          btn.classList.remove('hidden');
+          btn.classList.add('flex');
+        } else if (isIOS) {
+          iosGuide.classList.remove('hidden');
+        } else {
+          genericGuide.classList.remove('hidden');
+        }
+      }
+
+      /* =================================================================
+         5. STORAGE & FORMATTING HELPERS
+         ================================================================= */
+      function loadTrades() {
+        try {
+          const raw = localStorage.getItem(ACCOUNT.STORAGE_KEY);
+          if (!raw) return [];
+          const parsed = JSON.parse(raw);
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (err) {
+          return [];
+        }
+      }
+
+      function saveTrades() {
+        try {
+          localStorage.setItem(ACCOUNT.STORAGE_KEY, JSON.stringify(state.trades));
+        } catch (err) {
+          showToast('Storage full — export backup or remove old charts', 'error');
+        }
+      }
+
+      function getTodayISO() {
+        const d = new Date();
+        const y = d.getFullYear();
+        const m = String(d.getMonth() + 1).padStart(2, '0');
+        const day = String(d.getDate()).padStart(2, '0');
+        return y + '-' + m + '-' + day;
+      }
+
+      function calcLotSize(pips) {
+        const p = parseFloat(pips);
+        if (!isFinite(p) || p <= 0) return 0;
+        return ACCOUNT.RISK_DOLLAR / (p * 10);
+      }
+
+      function fmtCurrency(val, showSign) {
+        const num = Number(val) || 0;
+        const abs = Math.abs(num).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+        if (num < 0) return '-$' + abs;
+        if (showSign && num > 0) return '+$' + abs;
+        return '$' + abs;
+      }
+
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      let toastTimer = null;
+      function showToast(message, type) {
+        const toast = document.getElementById('toast');
+        const msgEl = document.getElementById('toast-msg');
+        const iconEl = document.getElementById('toast-icon');
+        if (!toast || !msgEl || !iconEl) return;
+
+        msgEl.textContent = message;
+        if (type === 'error') {
+          iconEl.className = 'fa-solid fa-triangle-exclamation text-rose-400';
+        } else {
+          iconEl.className = 'fa-solid fa-check text-emerald-400';
+        }
+
+        toast.classList.remove('opacity-0', 'translate-y-2');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove('opacity-100', 'translate-y-0');
+          toast.classList.add('opacity-0', 'translate-y-2');
+        }, 2500);
+      }
+
+      /* =================================================================
+         6. CORE ACCOUNT METRICS COMPUTATION
+         ================================================================= */
+      function computeMetrics() {
+        const closedTrades = state.trades
+          .filter(function (t) { return t.status !== 'OPEN' && typeof t.netPnl === 'number' && isFinite(t.netPnl); })
+          .sort(function (a, b) {
+            if (a.date !== b.date) return a.date.localeCompare(b.date);
+            return (a.createdAt || '').localeCompare(b.createdAt || '');
+          });
+
+        const totalClosedPnl = closedTrades.reduce(function (sum, t) { return sum + t.netPnl; }, 0);
+        const balance = ACCOUNT.INITIAL_BALANCE + totalClosedPnl;
+        const returnPct = (totalClosedPnl / ACCOUNT.INITIAL_BALANCE) * 100;
+
+        // 70/30 Split
+        const positiveProfit = Math.max(0, totalClosedPnl);
+        const traderShare70 = positiveProfit * ACCOUNT.TRADER_SPLIT;
+        const firmShare30 = positiveProfit * ACCOUNT.FIRM_SPLIT;
+        const targetProgressPct = Math.min(100, Math.max(0, (positiveProfit / ACCOUNT.MONTHLY_TARGET_GROSS) * 100));
+
+        // Qualifying Trading Days (>= +$50.00 net closed profit per calendar day)
+        const dailyTotals = {};
+        closedTrades.forEach(function (t) {
+          dailyTotals[t.date] = (dailyTotals[t.date] || 0) + t.netPnl;
+        });
+        const qualifyingDays = Object.keys(dailyTotals).filter(function (d) {
+          return dailyTotals[d] >= ACCOUNT.QUALIFYING_DAY_MIN;
+        }).length;
+
+        // Total Fees ROI ($209 = $77 + $132) against 70% Trader Share
+        const feesNetRoi = traderShare70 - ACCOUNT.TOTAL_FEES;
+        const feesRecovered = traderShare70 >= ACCOUNT.TOTAL_FEES;
+
+        // Daily Loss Limit (3% / $300) for today's calendar date
+        const today = getTodayISO();
+        const todayClosedPnl = dailyTotals[today] || 0;
+        const dailyLossUsed = Math.max(0, -todayClosedPnl);
+        const dailyLossRemaining = Math.max(0, ACCOUNT.DAILY_LOSS_LIMIT - dailyLossUsed);
+        const dailyLossPct = Math.min(100, (dailyLossUsed / ACCOUNT.DAILY_LOSS_LIMIT) * 100);
+
+        // Static Max Drawdown (5% / $500, Hard Breach at $9,500)
+        const staticDdUsed = Math.max(0, ACCOUNT.INITIAL_BALANCE - balance);
+        const staticDdRemaining = Math.max(0, balance - ACCOUNT.STATIC_FLOOR);
+        const staticDdPct = Math.min(100, (staticDdUsed / ACCOUNT.MAX_STATIC_DD) * 100);
+
+        // Edge Analytics
+        const wins = closedTrades.filter(function (t) { return t.status === 'WIN'; });
+        const losses = closedTrades.filter(function (t) { return t.status === 'LOSS'; });
+        const bes = closedTrades.filter(function (t) { return t.status === 'BE'; });
+        const decidedCount = wins.length + losses.length;
+        const winRate = decidedCount > 0 ? (wins.length / decidedCount) * 100 : null;
+
+        const grossProfit = closedTrades.reduce(function (s, t) { return s + (t.netPnl > 0 ? t.netPnl : 0); }, 0);
+        const grossLoss = closedTrades.reduce(function (s, t) { return s + (t.netPnl < 0 ? Math.abs(t.netPnl) : 0); }, 0);
+        let profitFactor = null;
+        if (grossProfit > 0 && grossLoss === 0) profitFactor = Infinity;
+        else if (grossLoss > 0) profitFactor = grossProfit / grossLoss;
+
+        const expectancy = closedTrades.length > 0 ? totalClosedPnl / closedTrades.length : null;
+
+        const allTradesCount = state.trades.length;
+        const fullAPlusCount = state.trades.filter(function (t) {
+          return Array.isArray(t.confluences) && t.confluences.filter(Boolean).length === 5;
+        }).length;
+        const adherencePct = allTradesCount > 0 ? (fullAPlusCount / allTradesCount) * 100 : null;
+
+        return {
+          closedTrades,
+          totalClosedPnl,
+          balance,
+          returnPct,
+          positiveProfit,
+          traderShare70,
+          firmShare30,
+          targetProgressPct,
+          qualifyingDays,
+          feesNetRoi,
+          feesRecovered,
+          todayClosedPnl,
+          dailyLossUsed,
+          dailyLossRemaining,
+          dailyLossPct,
+          staticDdUsed,
+          staticDdRemaining,
+          staticDdPct,
+          wins: wins.length,
+          losses: losses.length,
+          bes: bes.length,
+          winRate,
+          grossProfit,
+          grossLoss,
+          profitFactor,
+          expectancy,
+          allTradesCount,
+          fullAPlusCount,
+          adherencePct
+        };
+      }
+
+      /* =================================================================
+         7. LIQUID GLASS NAVIGATION DOCK + HIDDEN SETTINGS SHORTCUT
+         ================================================================= */
+      function positionDockPill() {
+        const dock = document.getElementById('liquid-dock');
+        const pill = document.getElementById('dock-pill');
+        if (!dock || !pill) return;
+
+        const activeBtn = dock.querySelector('[data-tab="' + state.dockedTab + '"]');
+        if (!activeBtn) return;
+
+        const dockRect = dock.getBoundingClientRect();
+        const btnRect = activeBtn.getBoundingClientRect();
+        const offsetX = btnRect.left - dockRect.left;
+
+        pill.style.width = btnRect.width + 'px';
+        pill.style.transform = 'translate3d(' + offsetX + 'px, 0, 0)';
+      }
+
+      function switchView(viewName, keepDockOn) {
+        state.activeView = viewName;
+        if (keepDockOn) {
+          state.dockedTab = keepDockOn;
+        } else if (viewName !== 'settings') {
+          state.dockedTab = viewName;
+        }
+
+        // Toggle panels
+        document.querySelectorAll('.view-panel').forEach(function (panel) {
+          panel.classList.toggle('active', panel.id === 'view-' + viewName);
+        });
+
+        // Update dock button active colors
+        document.querySelectorAll('.dock-tab').forEach(function (btn) {
+          const isDocked = btn.dataset.tab === state.dockedTab;
+          btn.classList.toggle('text-obsidian', isDocked);
+          btn.classList.toggle('text-muted', !isDocked);
+        });
+
+        requestAnimationFrame(positionDockPill);
+
+        if (viewName === 'overview') {
+          renderOverview();
+        } else if (viewName === 'journal') {
+          renderJournal();
+        } else if (viewName === 'checklist') {
+          renderChecklist();
+          renderCalculator();
+        } else if (viewName === 'settings') {
+          renderSettings();
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      function initNavigation() {
+        const dockBtns = document.querySelectorAll('.dock-tab');
+        dockBtns.forEach(function (btn) {
+          const tab = btn.dataset.tab;
+          if (tab !== 'journal') {
+            btn.addEventListener('click', function () {
+              switchView(tab);
+            });
+          }
+        });
+
+        // Journal Tab: Single click/tap opens Journal; Double-click (PC) or Double-tap (Android) opens hidden Settings while keeping pill on Journal
+        const journalBtn = document.getElementById('nav-journal-btn');
+        if (journalBtn) {
+          // Desktop double-click
+          journalBtn.addEventListener('dblclick', function (e) {
+            e.preventDefault();
+            switchView('settings', 'journal');
+          });
+
+          // Single click (desktop + mobile)
+          journalBtn.addEventListener('click', function () {
+            if (state.activeView === 'settings') {
+              switchView('journal');
+              return;
+            }
+            switchView('journal');
+          });
+
+          // Android / Touch double-tap detection
+          journalBtn.addEventListener('touchend', function (e) {
+            const now = Date.now();
+            if (now - state.lastJournalTapTime > 0 && now - state.lastJournalTapTime <= 360) {
+              e.preventDefault();
+              state.lastJournalTapTime = 0;
+              switchView('settings', 'journal');
+            } else {
+              state.lastJournalTapTime = now;
+            }
+          }, { passive: false });
+        }
+
+        const backJournalBtn = document.getElementById('btn-back-journal');
+        if (backJournalBtn) {
+          backJournalBtn.addEventListener('click', function () {
+            switchView('journal');
+          });
+        }
+
+        window.addEventListener('resize', positionDockPill);
+        window.addEventListener('orientationchange', function () {
+          setTimeout(positionDockPill, 120);
+        });
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(positionDockPill);
+        }
+        setTimeout(positionDockPill, 60);
+      }
+
+      /* =================================================================
+         8. TAB 1 RENDERING: OVERVIEW + CHART.JS EQUITY CURVE
+         ================================================================= */
+      function renderOverview() {
+        const m = computeMetrics();
+
+        // Header Status Pill
+        const headerStatus = document.getElementById('header-account-status');
+        if (headerStatus) {
+          headerStatus.textContent = m.balance <= ACCOUNT.STATIC_FLOOR ? 'Breached' : 'Active';
+        }
+
+        // KPI 1: Account Balance
+        document.getElementById('kpi-balance').textContent = fmtCurrency(m.balance);
+        const retEl = document.getElementById('kpi-net-return');
+        const signPct = m.returnPct > 0 ? '+' : '';
+        retEl.textContent = fmtCurrency(m.totalClosedPnl, true) + ' (' + signPct + m.returnPct.toFixed(2) + '%)';
+        retEl.className = 'font-mono font-semibold tabular-nums ' + (
+          m.totalClosedPnl > 0 ? 'text-emerald-700' : m.totalClosedPnl < 0 ? 'text-rose-700' : 'text-muted'
+        );
+
+        // KPI 2: Total Profit Target ($1,430)
+        document.getElementById('kpi-target-current').textContent = fmtCurrency(m.positiveProfit);
+        document.getElementById('kpi-target-pct').textContent = m.targetProgressPct.toFixed(1) + '%';
+        document.getElementById('kpi-target-bar').style.width = m.targetProgressPct.toFixed(1) + '%';
+        document.getElementById('kpi-split-you').textContent = fmtCurrency(m.traderShare70);
+        document.getElementById('kpi-split-firm').textContent = fmtCurrency(m.firmShare30);
+
+        // KPI 3: 4 Trading Days (>=0.5%)
+        const cappedDays = Math.min(ACCOUNT.QUALIFYING_DAYS_REQUIRED, m.qualifyingDays);
+        document.getElementById('kpi-days-count').textContent = String(m.qualifyingDays);
+        const daysStatus = document.getElementById('kpi-days-status');
+        if (m.qualifyingDays >= ACCOUNT.QUALIFYING_DAYS_REQUIRED) {
+          daysStatus.textContent = 'Qualified';
+          daysStatus.className = 'text-[11px] font-semibold text-emerald-700';
+        } else {
+          daysStatus.textContent = (ACCOUNT.QUALIFYING_DAYS_REQUIRED - cappedDays) + ' Left';
+          daysStatus.className = 'text-[11px] font-semibold text-muted';
+        }
+        const segs = document.querySelectorAll('#kpi-days-segments > div');
+        segs.forEach(function (seg, idx) {
+          seg.className = 'h-2 rounded-full transition-colors duration-300 ' + (idx < cappedDays ? 'bg-zinc-950' : 'bg-zinc-900/10');
+        });
+
+        // KPI 4: Total Fees ROI ($209)
+        const roiEl = document.getElementById('kpi-fees-roi');
+        roiEl.textContent = fmtCurrency(m.feesNetRoi, true);
+        roiEl.className = 'text-2xl sm:text-[26px] font-bold font-mono tabular-nums tracking-tight ' + (
+          m.feesRecovered ? 'text-emerald-700' : 'text-obsidian'
+        );
+        const feesBadge = document.getElementById('kpi-fees-badge');
+        if (m.feesRecovered) {
+          feesBadge.textContent = 'Fees Recovered';
+          feesBadge.className = 'text-[11px] font-semibold text-emerald-700 whitespace-nowrap';
+        } else {
+          feesBadge.textContent = 'Fee Recovery Mode';
+          feesBadge.className = 'text-[11px] font-semibold text-amber-700 whitespace-nowrap';
+        }
+        document.getElementById('kpi-fees-share').textContent = fmtCurrency(m.traderShare70);
+
+        // Guardrails: Daily Loss Limit (3% / $300)
+        document.getElementById('guard-daily-rem').textContent = fmtCurrency(m.dailyLossRemaining);
+        document.getElementById('guard-daily-used').textContent = fmtCurrency(m.dailyLossUsed) + ' (' + m.dailyLossPct.toFixed(1) + '%)';
+        const dailyBar = document.getElementById('guard-daily-bar');
+        dailyBar.style.width = m.dailyLossPct.toFixed(1) + '%';
+        dailyBar.className = 'h-full rounded-full transition-all duration-300 ' + (
+          m.dailyLossPct >= 80 ? 'bg-rose-600' : m.dailyLossPct >= 50 ? 'bg-amber-600' : 'bg-zinc-900'
+        );
+        document.getElementById('guard-daily-today-pnl').textContent = 'Today Closed PnL: ' + fmtCurrency(m.todayClosedPnl, true);
+        const dailyState = document.getElementById('guard-daily-state');
+        if (m.dailyLossPct >= 100) {
+          dailyState.textContent = 'Daily Limit Reached';
+          dailyState.className = 'font-semibold text-rose-700';
+        } else if (m.dailyLossPct >= 50) {
+          dailyState.textContent = 'Caution';
+          dailyState.className = 'font-semibold text-amber-700';
+        } else {
+          dailyState.textContent = 'Nominal';
+          dailyState.className = 'font-semibold text-emerald-700';
+        }
+
+        // Guardrails: Static Max Drawdown (5% / $500)
+        document.getElementById('guard-max-rem').textContent = fmtCurrency(m.staticDdRemaining);
+        document.getElementById('guard-max-used').textContent = 'DD Used: ' + fmtCurrency(m.staticDdUsed) + ' (' + m.staticDdPct.toFixed(1) + '%)';
+        const maxBar = document.getElementById('guard-max-bar');
+        maxBar.style.width = m.staticDdPct.toFixed(1) + '%';
+        maxBar.className = 'h-full rounded-full transition-all duration-300 ' + (
+          m.staticDdPct >= 80 ? 'bg-rose-600' : m.staticDdPct >= 50 ? 'bg-amber-600' : 'bg-zinc-900'
+        );
+        const maxState = document.getElementById('guard-max-state');
+        if (m.staticDdRemaining <= 0) {
+          maxState.textContent = 'Hard Breach ($9,500)';
+          maxState.className = 'font-semibold text-rose-700';
+        } else if (m.staticDdPct >= 60) {
+          maxState.textContent = 'Elevated Risk';
+          maxState.className = 'font-semibold text-amber-700';
+        } else {
+          maxState.textContent = 'Static Floor Safe';
+          maxState.className = 'font-semibold text-emerald-700';
+        }
+
+        // Edge Analytics
+        document.getElementById('edge-winrate').textContent = m.winRate === null ? '—' : m.winRate.toFixed(1) + '%';
+        document.getElementById('edge-wlb').textContent = m.wins + 'W · ' + m.losses + 'L · ' + m.bes + 'BE';
+
+        let pfText = '—';
+        if (m.profitFactor === Infinity) pfText = '∞';
+        else if (m.profitFactor !== null) pfText = m.profitFactor.toFixed(2);
+        document.getElementById('edge-pf').textContent = pfText;
+        document.getElementById('edge-gross').textContent = '+' + fmtCurrency(m.grossProfit) + ' / -' + fmtCurrency(m.grossLoss);
+
+        document.getElementById('edge-expectancy').textContent = m.expectancy === null ? '—' : fmtCurrency(m.expectancy, true);
+        document.getElementById('edge-closed-count').textContent = m.closedTrades.length + ' closed trade' + (m.closedTrades.length === 1 ? '' : 's');
+
+        document.getElementById('edge-adherence').textContent = m.adherencePct === null ? '—' : m.adherencePct.toFixed(0) + '%';
+        document.getElementById('edge-adherence-sub').textContent = m.fullAPlusCount + ' / ' + m.allTradesCount + ' A+ setups';
+
+        renderEquityChart(m.closedTrades);
+      }
+
+      function renderEquityChart(closedTrades) {
+        const canvas = document.getElementById('equity-chart');
+        const emptyHint = document.getElementById('equity-empty-hint');
+        if (!canvas) return;
+
+        if (emptyHint) {
+          emptyHint.classList.toggle('hidden', closedTrades.length > 0);
+        }
+
+        const labels = ['Start'];
+        const points = [ACCOUNT.INITIAL_BALANCE];
+        const meta = [{ label: 'Initial FundedSquad Balance', pnl: 0 }];
+
+        let running = ACCOUNT.INITIAL_BALANCE;
+        closedTrades.forEach(function (t, i) {
+          running += t.netPnl;
+          labels.push('#' + (i + 1) + ' ' + t.date.slice(5));
+          points.push(Number(running.toFixed(2)));
+          meta.push({
+            label: t.direction + ' XAUUSD · ' + t.date + ' (' + t.session + ')',
+            pnl: t.netPnl
+          });
+        });
+
+        // If 0 closed trades, add a flat second point so baseline renders smoothly
+        if (closedTrades.length === 0) {
+          labels.push('Today');
+          points.push(ACCOUNT.INITIAL_BALANCE);
+          meta.push({ label: 'Ready for Trade #1', pnl: 0 });
+        }
+
+        const minVal = Math.min.apply(null, points);
+        const maxVal = Math.max.apply(null, points);
+        const yMin = Math.floor((Math.min(minVal, ACCOUNT.INITIAL_BALANCE - 120) - 60) / 50) * 50;
+        const yMax = Math.ceil((Math.max(maxVal, ACCOUNT.INITIAL_BALANCE + 180) + 60) / 50) * 50;
+
+        // Graceful fallback if offline and Chart.js not yet cached
+        if (typeof window.Chart === 'undefined') {
+          const ctx = canvas.getContext('2d');
+          if (!ctx) return;
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          ctx.fillStyle = '#52525b';
+          ctx.font = '12px JetBrains Mono, monospace';
+          ctx.fillText('Equity: ' + fmtCurrency(running), 16, 32);
+          return;
+        }
+
+        const ctx = canvas.getContext('2d');
+        const gradient = ctx.createLinearGradient(0, 0, 0, canvas.parentElement.clientHeight || 280);
+        gradient.addColorStop(0, 'rgba(9, 9, 11, 0.16)');
+        gradient.addColorStop(1, 'rgba(9, 9, 11, 0.00)');
+
+        if (state.equityChart) {
+          state.equityChart.destroy();
+          state.equityChart = null;
+        }
+
+        state.equityChart = new window.Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: labels,
+            datasets: [{
+              label: 'Equity ($)',
+              data: points,
+              borderColor: '#09090b',
+              borderWidth: 2.25,
+              backgroundColor: gradient,
+              fill: true,
+              tension: 0.28,
+              pointRadius: closedTrades.length > 0 ? 3.5 : 0,
+              pointHoverRadius: 5.5,
+              pointBackgroundColor: '#ffffff',
+              pointBorderColor: '#09090b',
+              pointBorderWidth: 2
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            interaction: { mode: 'index', intersect: false },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                backgroundColor: 'rgba(9, 9, 11, 0.92)',
+                titleColor: '#ffffff',
+                bodyColor: '#e4e4e7',
+                borderColor: 'rgba(255,255,255,0.16)',
+                borderWidth: 1,
+                padding: 12,
+                cornerRadius: 12,
+                titleFont: { family: 'Inter, sans-serif', size: 12, weight: '600' },
+                bodyFont: { family: 'JetBrains Mono, monospace', size: 12 },
+                callbacks: {
+                  title: function (items) {
+                    const idx = items[0].dataIndex;
+                    return meta[idx] ? meta[idx].label : items[0].label;
+                  },
+                  label: function (item) {
+                    const idx = item.dataIndex;
+                    const eq = 'Balance: ' + fmtCurrency(item.parsed.y);
+                    if (idx === 0 || closedTrades.length === 0) return eq;
+                    return [eq, 'Trade PnL: ' + fmtCurrency(meta[idx].pnl, true)];
+                  }
+                }
+              }
+            },
+            scales: {
+              x: {
+                grid: { display: false },
+                ticks: {
+                  color: '#52525b',
+                  font: { family: 'JetBrains Mono, monospace', size: 10 },
+                  maxRotation: 0,
+                  autoSkip: true,
+                  maxTicksLimit: 7
+                }
+              },
+              y: {
+                min: yMin,
+                max: yMax,
+                grid: { color: 'rgba(24, 24, 27, 0.06)', drawBorder: false },
+                ticks: {
+                  color: '#52525b',
+                  font: { family: 'JetBrains Mono, monospace', size: 10 },
+                  callback: function (v) { return '$' + Number(v).toLocaleString('en-US'); }
+                }
+              }
+            }
+          }
+        });
+      }
+
+      /* =================================================================
+         9. TAB 2 RENDERING: TWO-STEP TRADE JOURNAL + LIGHTBOX
+         ================================================================= */
+      function renderJournal() {
+        // Update filter counts & active button styles
+        const counts = {
+          ALL: state.trades.length,
+          OPEN: state.trades.filter(function (t) { return t.status === 'OPEN'; }).length,
+          WIN: state.trades.filter(function (t) { return t.status === 'WIN'; }).length,
+          LOSS: state.trades.filter(function (t) { return t.status === 'LOSS'; }).length,
+          BE: state.trades.filter(function (t) { return t.status === 'BE'; }).length
+        };
+
+        document.querySelectorAll('.journal-filter-btn').forEach(function (btn) {
+          const f = btn.dataset.filter;
+          const active = f === state.journalFilter;
+          btn.className = 'journal-filter-btn min-h-[40px] px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ' + (
+            active ? 'bg-zinc-950 text-white shadow-xs' : 'bg-white/60 text-muted hover:text-obsidian'
+          );
+          const span = btn.querySelector('[data-count]');
+          if (span) span.textContent = String(counts[f] || 0);
+        });
+
+        const filtered = state.trades
+          .filter(function (t) {
+            if (state.journalFilter === 'ALL') return true;
+            return t.status === state.journalFilter;
+          })
+          .sort(function (a, b) {
+            // Open trades float to top when viewing ALL, then newest date first
+            if (state.journalFilter === 'ALL' && a.status !== b.status) {
+              if (a.status === 'OPEN') return -1;
+              if (b.status === 'OPEN') return 1;
+            }
+            if (a.date !== b.date) return b.date.localeCompare(a.date);
+            return (b.createdAt || '').localeCompare(a.createdAt || '');
+          });
+
+        const listEl = document.getElementById('journal-list');
+        if (!listEl) return;
+
+        if (filtered.length === 0) {
+          const emptyMsg = state.trades.length === 0
+            ? 'No XAUUSD trades logged yet. Record your setup entry before execution, then log the outcome and chart screenshot once closed.'
+            : 'No trades match the selected filter.';
+          listEl.innerHTML =
+            '<div class="glass-card rounded-3xl p-8 sm:p-10 text-center">' +
+              '<div class="w-12 h-12 rounded-2xl bg-zinc-900/8 text-obsidian mx-auto flex items-center justify-center mb-3">' +
+                '<i class="fa-solid fa-book-open text-base" aria-hidden="true"></i>' +
+              '</div>' +
+              '<h3 class="text-base font-bold text-obsidian">' + (state.trades.length === 0 ? 'Your FundedSquad Journal is Clean' : 'No Matching Trades') + '</h3>' +
+              '<p class="text-xs sm:text-sm text-muted max-w-md mx-auto mt-1.5">' + emptyMsg + '</p>' +
+              '<button type="button" id="journal-empty-cta" class="mt-4 min-h-[44px] px-5 py-2.5 rounded-2xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs sm:text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer">' +
+                '<i class="fa-solid fa-plus text-xs" aria-hidden="true"></i><span>Log Setup Entry</span>' +
+              '</button>' +
+            '</div>';
+
+          const emptyCta = document.getElementById('journal-empty-cta');
+          if (emptyCta) emptyCta.addEventListener('click', function () { openSetupModal(); });
+          return;
+        }
+
+        const html = filtered.map(function (t) {
+          const confScore = Array.isArray(t.confluences) ? t.confluences.filter(Boolean).length : 0;
+          const isOpen = t.status === 'OPEN';
+
+          let statusLabel = 'OPEN / PENDING';
+          let statusClass = 'bg-zinc-900/10 text-obsidian';
+          let pnlDisplay = 'PENDING';
+          let pnlClass = 'text-muted';
+
+          if (t.status === 'WIN') {
+            statusLabel = 'WIN';
+            statusClass = 'bg-emerald-100/90 text-emerald-800';
+            pnlDisplay = fmtCurrency(t.netPnl, true);
+            pnlClass = 'text-emerald-700';
+          } else if (t.status === 'LOSS') {
+            statusLabel = 'LOSS';
+            statusClass = 'bg-rose-100/90 text-rose-800';
+            pnlDisplay = fmtCurrency(t.netPnl, true);
+            pnlClass = 'text-rose-700';
+          } else if (t.status === 'BE') {
+            statusLabel = 'BREAK-EVEN';
+            statusClass = 'bg-zinc-200/80 text-ink';
+            pnlDisplay = fmtCurrency(t.netPnl || 0, true);
+            pnlClass = 'text-ink';
+          }
+
+          const dirIcon = t.direction === 'BUY' ? 'fa-arrow-trend-up' : 'fa-arrow-trend-down';
+          const isDeleteArmed = state.pendingDeleteId === t.id;
+
+          return (
+            '<article class="glass-card rounded-3xl p-5 transition-all">' +
+              '<div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">' +
+                '<div class="space-y-1.5 min-w-0">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-zinc-950 text-white text-xs font-mono font-bold">' +
+                      '<i class="fa-solid ' + dirIcon + ' text-[10px]" aria-hidden="true"></i>' + escapeHtml(t.direction) + ' XAUUSD' +
+                    '</span>' +
+                    '<span class="px-2.5 py-1 rounded-xl text-[11px] font-mono font-bold ' + statusClass + '">' + statusLabel + '</span>' +
+                    '<span class="text-xs font-mono text-muted tabular-nums">' + escapeHtml(t.date) + ' · ' + escapeHtml(t.session) + '</span>' +
+                  '</div>' +
+                  '<div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono tabular-nums text-ink pt-0.5">' +
+                    '<span><strong>' + Number(t.lotSize).toFixed(2) + '</strong> Lots</span>' +
+                    '<span class="text-muted">·</span>' +
+                    '<span>SL <strong>' + escapeHtml(t.slPips) + 'p</strong> (-$50)</span>' +
+                    '<span class="text-muted">·</span>' +
+                    '<span class="' + (confScore === 5 ? 'font-bold text-obsidian' : 'text-muted') + '">' + confScore + '/5 A+ Confluences</span>' +
+                  '</div>' +
+                '</div>' +
+
+                '<div class="sm:text-right shrink-0">' +
+                  '<div class="text-xl sm:text-2xl font-bold font-mono tabular-nums ' + pnlClass + '">' + pnlDisplay + '</div>' +
+                '</div>' +
+              '</div>' +
+
+              // Notes & Chart Thumbnail
+              ((t.entryNotes || t.reviewNotes || t.screenshot) ? (
+                '<div class="mt-4 pt-3.5 border-t border-zinc-900/8 grid grid-cols-1 ' + (t.screenshot ? 'md:grid-cols-12' : '') + ' gap-4 items-start">' +
+                  '<div class="' + (t.screenshot ? 'md:col-span-8' : '') + ' space-y-2.5">' +
+                    (t.entryNotes ? (
+                      '<div>' +
+                        '<div class="text-[11px] font-semibold text-muted mb-0.5">Entry Plan</div>' +
+                        '<p class="text-xs sm:text-sm text-ink whitespace-pre-wrap leading-relaxed">' + escapeHtml(t.entryNotes) + '</p>' +
+                      '</div>'
+                    ) : '') +
+                    (t.reviewNotes ? (
+                      '<div>' +
+                        '<div class="text-[11px] font-semibold text-muted mb-0.5">Post-Trade Review</div>' +
+                        '<p class="text-xs sm:text-sm text-ink whitespace-pre-wrap leading-relaxed">' + escapeHtml(t.reviewNotes) + '</p>' +
+                      '</div>'
+                    ) : '') +
+                  '</div>' +
+                  (t.screenshot ? (
+                    '<div class="md:col-span-4">' +
+                      '<button type="button" data-action="lightbox" data-id="' + escapeHtml(t.id) + '" class="group relative w-full rounded-2xl overflow-hidden border border-white bg-zinc-950/5 block cursor-pointer focus:outline-none focus:ring-2 focus:ring-zinc-950">' +
+                        '<img src="' + t.screenshot + '" alt="Result chart screenshot" class="w-full h-32 object-cover block transition-transform duration-200 group-hover:scale-[1.03]" />' +
+                        '<span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-lg bg-zinc-950/80 text-white text-[10px] font-semibold">' +
+                          '<i class="fa-solid fa-expand mr-1" aria-hidden="true"></i>Zoom' +
+                        '</span>' +
+                      '</button>' +
+                    '</div>'
+                  ) : '') +
+                '</div>'
+              ) : '') +
+
+              // Card Action Bar
+              '<div class="mt-4 pt-3.5 border-t border-zinc-900/8 flex flex-wrap items-center justify-between gap-2">' +
+                '<div class="flex flex-wrap items-center gap-2">' +
+                  '<button type="button" data-action="outcome" data-id="' + escapeHtml(t.id) + '" class="min-h-[40px] px-4 py-2 rounded-xl text-xs font-semibold inline-flex items-center gap-2 transition-all cursor-pointer ' + (
+                    isOpen ? 'bg-zinc-950 hover:bg-zinc-800 text-white shadow-xs' : 'bg-white/80 hover:bg-white border border-white text-obsidian'
+                  ) + '">' +
+                    '<i class="fa-solid ' + (isOpen ? 'fa-flag-checkered' : 'fa-camera') + ' text-[11px]" aria-hidden="true"></i>' +
+                    '<span>' + (isOpen ? 'Log Outcome &amp; Screenshot' : 'Edit Outcome / Chart') + '</span>' +
+                  '</button>' +
+                  '<button type="button" data-action="edit-setup" data-id="' + escapeHtml(t.id) + '" class="min-h-[40px] px-3.5 py-2 rounded-xl bg-white/60 hover:bg-white border border-white text-xs font-semibold text-ink transition-colors cursor-pointer">' +
+                    'Edit Setup' +
+                  '</button>' +
+                '</div>' +
+
+                (isDeleteArmed ? (
+                  '<div class="flex items-center gap-1.5">' +
+                    '<button type="button" data-action="cancel-delete" data-id="' + escapeHtml(t.id) + '" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white/80 text-xs font-semibold text-ink cursor-pointer">Cancel</button>' +
+                    '<button type="button" data-action="confirm-delete" data-id="' + escapeHtml(t.id) + '" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-semibold cursor-pointer">Delete</button>' +
+                  '</div>'
+                ) : (
+                  '<button type="button" data-action="arm-delete" data-id="' + escapeHtml(t.id) + '" class="min-h-[40px] min-w-[40px] rounded-xl text-muted hover:text-rose-700 hover:bg-rose-50/70 flex items-center justify-center transition-colors cursor-pointer" title="Delete trade" aria-label="Delete trade">' +
+                    '<i class="fa-regular fa-trash-can text-xs" aria-hidden="true"></i>' +
+                  '</button>'
+                )) +
+              '</div>' +
+            '</article>'
+          );
+        }).join('');
+
+        listEl.innerHTML = html;
+      }
+
+      /* =================================================================
+         10. MODAL 1 (SETUP ENTRY) & MODAL 2 (OUTCOME & SCREENSHOT)
+         ================================================================= */
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.remove('hidden');
+        el.classList.add('flex');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.classList.add('hidden');
+        el.classList.remove('flex');
+        document.body.style.overflow = '';
+      }
+
+      function syncSetupDirUI() {
+        const buyBtn = document.getElementById('setup-dir-buy');
+        const sellBtn = document.getElementById('setup-dir-sell');
+        const isBuy = state.setupDir === 'BUY';
+        buyBtn.className = 'min-h-[44px] rounded-2xl font-semibold text-xs sm:text-sm border transition-all cursor-pointer ' + (
+          isBuy ? 'bg-zinc-950 text-white border-zinc-950 shadow-xs' : 'bg-white/70 text-obsidian border-white hover:bg-white'
+        );
+        sellBtn.className = 'min-h-[44px] rounded-2xl font-semibold text-xs sm:text-sm border transition-all cursor-pointer ' + (
+          !isBuy ? 'bg-zinc-950 text-white border-zinc-950 shadow-xs' : 'bg-white/70 text-obsidian border-white hover:bg-white'
+        );
+      }
+
+      function syncSetupPipsUI(pips) {
+        const val = parseFloat(pips);
+        const lots = calcLotSize(val);
+        document.getElementById('setup-lot-display').textContent = lots > 0 ? lots.toFixed(2) : '0.00';
+
+        document.querySelectorAll('.setup-pip-btn').forEach(function (btn) {
+          const preset = btn.dataset.setupPip;
+          const matches = (preset !== 'custom' && Number(preset) === val) || (preset === 'custom' && ![20, 30, 40].includes(val));
+          btn.className = 'setup-pip-btn min-h-[38px] rounded-xl text-xs ' + (preset === 'custom' ? 'font-semibold' : 'font-mono font-bold') + ' border transition-all cursor-pointer ' + (
+            matches ? 'bg-zinc-950 text-white border-zinc-950' : 'bg-white/70 text-obsidian border-white hover:bg-white'
+          );
+        });
+      }
+
+      function syncSetupConfCount() {
+        const cbs = document.querySelectorAll('.setup-conf-cb');
+        let checked = 0;
+        cbs.forEach(function (cb) { if (cb.checked) checked++; });
+        document.getElementById('setup-conf-count').textContent = checked + ' / 5';
+      }
+
+      function syncQuickOutcomeUI() {
+        document.querySelectorAll('.quick-status-btn').forEach(function (btn) {
+          const active = btn.dataset.quickStatus === state.setupQuickStatus;
+          btn.className = 'quick-status-btn min-h-[40px] rounded-xl text-xs font-mono font-bold border transition-all cursor-pointer ' + (
+            active ? 'border-zinc-950 bg-zinc-950 text-white' : 'border-white bg-white/80 text-obsidian'
+          );
+        });
+      }
+
+      function openSetupModal(prefill) {
+        const opts = prefill || {};
+        const isEditing = Boolean(opts.editTrade);
+        const trade = opts.editTrade || null;
+
+        document.getElementById('modal-setup-title').textContent = isEditing ? 'Edit Setup Entry' : 'Log Setup Entry';
+        document.getElementById('setup-submit-btn').textContent = isEditing ? 'Update Setup' : 'Save Setup Entry';
+        document.getElementById('setup-edit-id').value = trade ? trade.id : '';
+
+        document.getElementById('setup-date').value = trade ? trade.date : getTodayISO();
+        document.getElementById('setup-session').value = trade ? trade.session : 'New York';
+
+        state.setupDir = trade ? trade.direction : (opts.direction || 'BUY');
+        syncSetupDirUI();
+
+        const initPips = trade ? trade.slPips : (opts.slPips || state.calcPips || 20);
+        document.getElementById('setup-sl-pips').value = initPips;
+        syncSetupPipsUI(initPips);
+
+        const confs = trade ? (trade.confluences || [false, false, false, false, false]) : (opts.confluences || [false, false, false, false, false]);
+        document.querySelectorAll('.setup-conf-cb').forEach(function (cb, idx) {
+          cb.checked = Boolean(confs[idx]);
+        });
+        syncSetupConfCount();
+
+        document.getElementById('setup-notes').value = trade ? (trade.entryNotes || '') : '';
+
+        // Hide already-closed quick toggle when editing an existing trade (use Step 2 modal for outcome edits)
+        const toggleWrap = document.getElementById('setup-closed-toggle-wrap');
+        const alreadyCb = document.getElementById('setup-already-closed');
+        const quickBox = document.getElementById('setup-quick-outcome');
+        if (isEditing) {
+          toggleWrap.classList.add('hidden');
+          alreadyCb.checked = false;
+          quickBox.classList.add('hidden');
+        } else {
+          toggleWrap.classList.remove('hidden');
+          alreadyCb.checked = false;
+          quickBox.classList.add('hidden');
+          state.setupQuickStatus = 'WIN';
+          document.getElementById('setup-quick-pnl').value = '100.00';
+          syncQuickOutcomeUI();
+        }
+
+        openModal('modal-setup');
+      }
+
+      function syncOutcomeChoiceUI() {
+        document.querySelectorAll('.outcome-choice-btn').forEach(function (btn) {
+          const active = btn.dataset.outcomeChoice === state.outcomeChoice;
+          btn.className = 'outcome-choice-btn min-h-[52px] rounded-2xl p-2 text-center border transition-all cursor-pointer ' + (
+            active ? 'bg-zinc-950 text-white border-zinc-950 shadow-xs' : 'bg-white/75 text-obsidian border-white hover:bg-white'
+          );
+        });
+      }
+
+      function syncOutcomeScreenshotPreview(dataUrl) {
+        const zone = document.getElementById('outcome-upload-zone');
+        const wrap = document.getElementById('outcome-preview-wrap');
+        const img = document.getElementById('outcome-preview-img');
+        const sizeEl = document.getElementById('outcome-img-size');
+
+        if (dataUrl) {
+          img.src = dataUrl;
+          zone.classList.add('hidden');
+          wrap.classList.remove('hidden');
+          const kb = Math.round((dataUrl.length * 3) / 4 / 1024);
+          sizeEl.textContent = kb + ' KB JPEG';
+        } else {
+          img.src = '';
+          zone.classList.remove('hidden');
+          wrap.classList.add('hidden');
+          sizeEl.textContent = '';
+        }
+      }
+
+      function openOutcomeModal(tradeId) {
+        const trade = state.trades.find(function (t) { return t.id === tradeId; });
+        if (!trade) return;
+
+        document.getElementById('outcome-trade-id').value = trade.id;
+        document.getElementById('modal-outcome-title').textContent = trade.status === 'OPEN' ? 'Log Outcome & Screenshot' : 'Edit Outcome & Chart';
+        document.getElementById('outcome-trade-meta').textContent =
+          trade.direction + ' XAUUSD · ' + trade.date + ' · ' + Number(trade.lotSize).toFixed(2) + ' Lots (' + trade.slPips + 'p SL)';
+
+        if (trade.status === 'OPEN') {
+          state.outcomeChoice = 'WIN';
+          document.getElementById('outcome-pnl').value = '100.00';
+        } else {
+          state.outcomeChoice = trade.status;
+          document.getElementById('outcome-pnl').value = Number(trade.netPnl || 0).toFixed(2);
+        }
+        syncOutcomeChoiceUI();
+
+        state.pendingScreenshot = trade.screenshot || null;
+        document.getElementById('outcome-screenshot-input').value = '';
+        syncOutcomeScreenshotPreview(state.pendingScreenshot);
+
+        document.getElementById('outcome-review').value = trade.reviewNotes || '';
+        openModal('modal-outcome');
+      }
+
+      function compressImageToJpeg(file, callback) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            const MAX_W = 1280;
+            const MAX_H = 1280;
+            let w = img.width;
+            let h = img.height;
+            if (w > MAX_W || h > MAX_H) {
+              const ratio = Math.min(MAX_W / w, MAX_H / h);
+              w = Math.round(w * ratio);
+              h = Math.round(h * ratio);
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            const compressed = canvas.toDataURL('image/jpeg', 0.72);
+            callback(compressed);
+          };
+          img.onerror = function () {
+            showToast('Could not process image file', 'error');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function openLightbox(tradeId) {
+        const trade = state.trades.find(function (t) { return t.id === tradeId; });
+        if (!trade || !trade.screenshot) return;
+        document.getElementById('lightbox-img').src = trade.screenshot;
+        document.getElementById('lightbox-caption').textContent =
+          trade.direction + ' XAUUSD · ' + trade.date + ' · ' + trade.session + ' · ' +
+          (trade.status === 'OPEN' ? 'OPEN' : fmtCurrency(trade.netPnl, true));
+        openModal('lightbox-modal');
+      }
+
+      /* =================================================================
+         11. TAB 3 RENDERING: 5-STEP A+ CHECKLIST + INLINE SVG DIAGRAMS
+         ================================================================= */
+      function getChecklistStepsData(bias) {
+        const isBull = bias === 'BULLISH';
+
+        // Step 1 SVG: Daily Bias & No News Restriction
+        const svgStep1 = isBull
+          ? '<svg viewBox="0 0 280 112" class="w-full h-28 text-obsidian" fill="none" aria-label="Bullish Daily Bias and No News diagram">' +
+              '<rect x="1" y="1" width="278" height="110" rx="12" fill="rgba(255,255,255,0.55)" stroke="rgba(24,24,27,0.1)"/>' +
+              '<line x1="16" y1="90" x2="184" y2="26" stroke="#71717a" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+              // Ascending D1/H4 trend candles
+              '<line x1="34" y1="74" x2="34" y2="96" stroke="currentColor" stroke-width="1.4"/><rect x="29" y="79" width="10" height="12" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.4"/>' +
+              '<line x1="58" y1="62" x2="58" y2="85" stroke="currentColor" stroke-width="1.4"/><rect x="53" y="66" width="10" height="14" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.4"/>' +
+              '<line x1="82" y1="68" x2="82" y2="86" stroke="currentColor" stroke-width="1.4"/><rect x="77" y="71" width="10" height="9" rx="1.5" fill="currentColor"/>' +
+              '<line x1="106" y1="46" x2="106" y2="74" stroke="currentColor" stroke-width="1.4"/><rect x="101" y="50" width="10" height="19" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.4"/>' +
+              '<line x1="130" y1="50" x2="130" y2="66" stroke="currentColor" stroke-width="1.4"/><rect x="125" y="53" width="10" height="8" rx="1.5" fill="currentColor"/>' +
+              '<line x1="154" y1="24" x2="154" y2="56" stroke="currentColor" stroke-width="1.4"/><rect x="149" y="29" width="10" height="21" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.4"/>' +
+              '<text x="18" y="18" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#18181b">D1 / H4 BULLISH BIAS</text>' +
+              '<text x="150" y="18" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#52525b">HH / HL</text>' +
+              // NO NEWS Shield Badge
+              '<rect x="192" y="28" width="74" height="56" rx="10" fill="#09090b"/>' +
+              '<text x="229" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">NO NEWS</text>' +
+              '<text x="229" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#a1a1aa">±5 MINS</text>' +
+              '<text x="229" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#d4d4d8">CLEAR WINDOW</text>' +
+            '</svg>'
+          : '<svg viewBox="0 0 280 112" class="w-full h-28 text-obsidian" fill="none" aria-label="Bearish Daily Bias and No News diagram">' +
+              '<rect x="1" y="1" width="278" height="110" rx="12" fill="rgba(255,255,255,0.55)" stroke="rgba(24,24,27,0.1)"/>' +
+              '<line x1="16" y1="26" x2="184" y2="90" stroke="#71717a" stroke-width="1.2" stroke-dasharray="4 3"/>' +
+              // Descending D1/H4 trend candles
+              '<line x1="34" y1="22" x2="34" y2="46" stroke="currentColor" stroke-width="1.4"/><rect x="29" y="26" width="10" height="15" rx="1.5" fill="currentColor"/>' +
+              '<line x1="58" y1="34" x2="58" y2="56" stroke="currentColor" stroke-width="1.4"/><rect x="53" y="38" width="10" height="13" rx="1.5" fill="currentColor"/>' +
+              '<line x1="82" y1="32" x2="82" y2="50" stroke="currentColor" stroke-width="1.4"/><rect x="77" y="36" width="10" height="9" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.4"/>' +
+              '<line x1="106" y1="44" x2="106" y2="72" stroke="currentColor" stroke-width="1.4"/><rect x="101" y="48" width="10" height="19" rx="1.5" fill="currentColor"/>' +
+              '<line x1="130" y1="54" x2="130" y2="70" stroke="currentColor" stroke-width="1.4"/><rect x="125" y="57" width="10" height="8" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.4"/>' +
+              '<line x1="154" y1="62" x2="154" y2="94" stroke="currentColor" stroke-width="1.4"/><rect x="149" y="66" width="10" height="22" rx="1.5" fill="currentColor"/>' +
+              '<text x="18" y="18" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#18181b">D1 / H4 BEARISH BIAS</text>' +
+              '<text x="148" y="18" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#52525b">LH / LL</text>' +
+              // NO NEWS Shield Badge
+              '<rect x="192" y="28" width="74" height="56" rx="10" fill="#09090b"/>' +
+              '<text x="229" y="50" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#ffffff">NO NEWS</text>' +
+              '<text x="229" y="63" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#a1a1aa">±5 MINS</text>' +
+              '<text x="229" y="75" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#d4d4d8">CLEAR WINDOW</text>' +
+            '</svg>';
+
+        // Step 2 SVG: Sweep of Opposite Side Liquidity
+        const svgStep2 = isBull
+          ? '<svg viewBox="0 0 280 112" class="w-full h-28 text-obsidian" fill="none" aria-label="Bullish Sell-Side Liquidity Sweep diagram">' +
+              '<rect x="1" y="1" width="278" height="110" rx="12" fill="rgba(255,255,255,0.55)" stroke="rgba(24,24,27,0.1)"/>' +
+              // Equal lows dashed liquidity line
+              '<line x1="20" y1="74" x2="258" y2="74" stroke="#09090b" stroke-width="1.2" stroke-dasharray="5 3"/>' +
+              '<text x="22" y="86" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#52525b">SSL / EQUAL LOWS ($$$)</text>' +
+              // Candles forming equal lows
+              '<line x1="48" y1="38" x2="48" y2="74" stroke="currentColor" stroke-width="1.4"/><rect x="43" y="45" width="10" height="20" rx="1.5" fill="currentColor"/>' +
+              '<line x1="76" y1="34" x2="76" y2="62" stroke="currentColor" stroke-width="1.4"/><rect x="71" y="40" width="10" height="16" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.4"/>' +
+              '<line x1="104" y1="42" x2="104" y2="74" stroke="currentColor" stroke-width="1.4"/><rect x="99" y="48" width="10" height="18" rx="1.5" fill="currentColor"/>' +
+              '<line x1="132" y1="36" x2="132" y2="64" stroke="currentColor" stroke-width="1.4"/><rect x="127" y="42" width="10" height="15" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.4"/>' +
+              // Sweep candle with long lower wick below EQL
+              '<line x1="168" y1="48" x2="168" y2="96" stroke="#09090b" stroke-width="1.8"/><rect x="163" y="56" width="10" height="15" rx="1.5" fill="#ffffff" stroke="#09090b" stroke-width="1.6"/>' +
+              '<circle cx="168" cy="94" r="7" stroke="#09090b" stroke-width="1.3" stroke-dasharray="2 2"/>' +
+              '<text x="182" y="96" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#09090b">WICK SWEEP</text>' +
+              // Reversal displacement candle
+              '<line x1="204" y1="22" x2="204" y2="62" stroke="currentColor" stroke-width="1.4"/><rect x="199" y="28" width="10" height="28" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.5"/>' +
+              '<path d="M222 52 L240 28 M234 28 H240 V34" stroke="#09090b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<text x="20" y="18" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#18181b">SELL-SIDE LIQUIDITY SWEEP</text>' +
+            '</svg>'
+          : '<svg viewBox="0 0 280 112" class="w-full h-28 text-obsidian" fill="none" aria-label="Bearish Buy-Side Liquidity Sweep diagram">' +
+              '<rect x="1" y="1" width="278" height="110" rx="12" fill="rgba(255,255,255,0.55)" stroke="rgba(24,24,27,0.1)"/>' +
+              // Equal highs dashed liquidity line
+              '<line x1="20" y1="38" x2="258" y2="38" stroke="#09090b" stroke-width="1.2" stroke-dasharray="5 3"/>' +
+              '<text x="22" y="31" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#52525b">BSL / EQUAL HIGHS ($$$)</text>' +
+              // Candles forming equal highs
+              '<line x1="48" y1="38" x2="48" y2="76" stroke="currentColor" stroke-width="1.4"/><rect x="43" y="48" width="10" height="20" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.4"/>' +
+              '<line x1="76" y1="50" x2="76" y2="80" stroke="currentColor" stroke-width="1.4"/><rect x="71" y="56" width="10" height="16" rx="1.5" fill="currentColor"/>' +
+              '<line x1="104" y1="38" x2="104" y2="74" stroke="currentColor" stroke-width="1.4"/><rect x="99" y="46" width="10" height="19" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.4"/>' +
+              '<line x1="132" y1="48" x2="132" y2="78" stroke="currentColor" stroke-width="1.4"/><rect x="127" y="54" width="10" height="16" rx="1.5" fill="currentColor"/>' +
+              // Sweep candle with long upper wick above EQH
+              '<line x1="168" y1="14" x2="168" y2="66" stroke="#09090b" stroke-width="1.8"/><rect x="163" y="42" width="10" height="15" rx="1.5" fill="#09090b"/>' +
+              '<circle cx="168" cy="18" r="7" stroke="#09090b" stroke-width="1.3" stroke-dasharray="2 2"/>' +
+              '<text x="182" y="21" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#09090b">WICK SWEEP</text>' +
+              // Reversal displacement candle down
+              '<line x1="204" y1="48" x2="204" y2="94" stroke="currentColor" stroke-width="1.4"/><rect x="199" y="54" width="10" height="32" rx="1.5" fill="currentColor"/>' +
+              '<path d="M222 60 L240 86 M234 86 H240 V80" stroke="#09090b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<text x="20" y="102" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#18181b">BUY-SIDE LIQUIDITY SWEEP</text>' +
+            '</svg>';
+
+        // Step 3 SVG: Change in State of Delivery (CISD)
+        const svgStep3 = isBull
+          ? '<svg viewBox="0 0 280 112" class="w-full h-28 text-obsidian" fill="none" aria-label="Bullish Change in State of Delivery CISD diagram">' +
+              '<rect x="1" y="1" width="278" height="110" rx="12" fill="rgba(255,255,255,0.55)" stroke="rgba(24,24,27,0.1)"/>' +
+              // Bearish delivery candles pushing down
+              '<line x1="56" y1="42" x2="56" y2="74" stroke="currentColor" stroke-width="1.4"/><rect x="50" y="48" width="12" height="19" rx="1.5" fill="currentColor"/>' +
+              '<line x1="82" y1="58" x2="82" y2="92" stroke="currentColor" stroke-width="1.4"/><rect x="76" y="64" width="12" height="20" rx="1.5" fill="currentColor"/>' +
+              // Horizontal dashed CISD line from opening price of first bearish delivery candle
+              '<line x1="46" y1="48" x2="246" y2="48" stroke="#09090b" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+              '<text x="150" y="42" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#09090b">CISD OPEN LEVEL</text>' +
+              // Bullish displacement closing decisively above open
+              '<line x1="110" y1="52" x2="110" y2="88" stroke="currentColor" stroke-width="1.4"/><rect x="104" y="56" width="12" height="26" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.5"/>' +
+              '<line x1="138" y1="20" x2="138" y2="62" stroke="#09090b" stroke-width="1.8"/><rect x="132" y="25" width="12" height="32" rx="1.5" fill="#ffffff" stroke="#09090b" stroke-width="2"/>' +
+              '<circle cx="138" cy="25" r="3.5" fill="#09090b"/>' +
+              '<text x="152" y="27" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#09090b">BODY CLOSES ABOVE</text>' +
+              '<text x="18" y="18" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#18181b">BULLISH CISD CONFIRMATION</text>' +
+              '<text x="48" y="102" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#52525b">Down-close delivery</text>' +
+            '</svg>'
+          : '<svg viewBox="0 0 280 112" class="w-full h-28 text-obsidian" fill="none" aria-label="Bearish Change in State of Delivery CISD diagram">' +
+              '<rect x="1" y="1" width="278" height="110" rx="12" fill="rgba(255,255,255,0.55)" stroke="rgba(24,24,27,0.1)"/>' +
+              // Bullish delivery candles pushing up
+              '<line x1="56" y1="38" x2="56" y2="72" stroke="currentColor" stroke-width="1.4"/><rect x="50" y="44" width="12" height="20" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.5"/>' +
+              '<line x1="82" y1="20" x2="82" y2="52" stroke="currentColor" stroke-width="1.4"/><rect x="76" y="26" width="12" height="19" rx="1.5" fill="#ffffff" stroke="currentColor" stroke-width="1.5"/>' +
+              // Horizontal dashed CISD line from opening price of up-close delivery candle
+              '<line x1="46" y1="64" x2="246" y2="64" stroke="#09090b" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+              '<text x="150" y="58" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#09090b">CISD OPEN LEVEL</text>' +
+              // Bearish displacement closing decisively below open
+              '<line x1="110" y1="24" x2="110" y2="62" stroke="currentColor" stroke-width="1.4"/><rect x="104" y="30" width="12" height="26" rx="1.5" fill="currentColor"/>' +
+              '<line x1="138" y1="48" x2="138" y2="94" stroke="#09090b" stroke-width="1.8"/><rect x="132" y="54" width="12" height="33" rx="1.5" fill="#09090b"/>' +
+              '<circle cx="138" cy="87" r="3.5" fill="#ffffff" stroke="#09090b" stroke-width="1.6"/>' +
+              '<text x="152" y="89" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#09090b">BODY CLOSES BELOW</text>' +
+              '<text x="18" y="18" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#18181b">BEARISH CISD CONFIRMATION</text>' +
+              '<text x="48" y="102" font-family="JetBrains Mono, monospace" font-size="7.5" fill="#52525b">Up-close delivery</text>' +
+            '</svg>';
+
+        // Step 4 SVG: CISD Movement Volume Imbalance (Price Candles above Synchronized Volume Histogram)
+        const svgStep4 = isBull
+          ? '<svg viewBox="0 0 280 128" class="w-full h-32 text-obsidian" fill="none" aria-label="Bullish CISD Volume Imbalance diagram">' +
+              '<rect x="1" y="1" width="278" height="126" rx="12" fill="rgba(255,255,255,0.55)" stroke="rgba(24,24,27,0.1)"/>' +
+              // Divider between Price pane & Volume pane
+              '<line x1="12" y1="74" x2="268" y2="74" stroke="rgba(24,24,27,0.14)" stroke-width="1"/>' +
+              '<text x="16" y="16" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#18181b">PRICE: BULLISH MOVE INTO CISD</text>' +
+              '<text x="16" y="85" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#52525b">VOLUME HISTOGRAM</text>' +
+              // CISD line
+              '<line x1="34" y1="38" x2="176" y2="38" stroke="#71717a" stroke-width="1" stroke-dasharray="3 3"/>' +
+              // Bearish leg candles (muted lower volume)
+              '<line x1="42" y1="34" x2="42" y2="54" stroke="#52525b" stroke-width="1.3"/><rect x="37" y="38" width="10" height="12" rx="1.2" fill="#71717a"/>' +
+              '<line x1="66" y1="44" x2="66" y2="66" stroke="#52525b" stroke-width="1.3"/><rect x="61" y="48" width="10" height="14" rx="1.2" fill="#71717a"/>' +
+              // Bullish leg candles before CISD closes (strong volume dominance)
+              '<line x1="98" y1="42" x2="98" y2="64" stroke="#09090b" stroke-width="1.6"/><rect x="93" y="45" width="10" height="15" rx="1.2" fill="#ffffff" stroke="#09090b" stroke-width="1.6"/>' +
+              '<line x1="122" y1="22" x2="122" y2="52" stroke="#09090b" stroke-width="1.8"/><rect x="117" y="25" width="10" height="22" rx="1.2" fill="#ffffff" stroke="#09090b" stroke-width="1.8"/>' +
+              '<line x1="146" y1="18" x2="146" y2="36" stroke="#09090b" stroke-width="1.5"/><rect x="141" y="21" width="10" height="11" rx="1.2" fill="#ffffff" stroke="#09090b" stroke-width="1.5"/>' +
+              // Synchronized Volume Bars (Bearish small gray vs Bullish towering obsidian)
+              '<rect x="37" y="106" width="10" height="13" rx="1.5" fill="#a1a1aa"/>' +
+              '<rect x="61" y="103" width="10" height="16" rx="1.5" fill="#a1a1aa"/>' +
+              '<rect x="93" y="90" width="10" height="29" rx="1.5" fill="#09090b"/>' +
+              '<rect x="117" y="81" width="10" height="38" rx="1.5" fill="#09090b"/>' +
+              '<rect x="141" y="96" width="10" height="23" rx="1.5" fill="#27272a"/>' +
+              // Comparison Callout
+              '<rect x="172" y="84" width="96" height="34" rx="8" fill="#09090b"/>' +
+              '<text x="220" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#ffffff">BULL VOL &gt; BEAR</text>' +
+              '<text x="220" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#d4d4d8">BEFORE CISD CLOSE</text>' +
+            '</svg>'
+          : '<svg viewBox="0 0 280 128" class="w-full h-32 text-obsidian" fill="none" aria-label="Bearish CISD Volume Imbalance diagram">' +
+              '<rect x="1" y="1" width="278" height="126" rx="12" fill="rgba(255,255,255,0.55)" stroke="rgba(24,24,27,0.1)"/>' +
+              '<line x1="12" y1="74" x2="268" y2="74" stroke="rgba(24,24,27,0.14)" stroke-width="1"/>' +
+              '<text x="16" y="16" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#18181b">PRICE: BEARISH MOVE INTO CISD</text>' +
+              '<text x="16" y="85" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#52525b">VOLUME HISTOGRAM</text>' +
+              // CISD line
+              '<line x1="34" y1="54" x2="176" y2="54" stroke="#71717a" stroke-width="1" stroke-dasharray="3 3"/>' +
+              // Bullish leg candles (muted lower volume)
+              '<line x1="42" y1="36" x2="42" y2="58" stroke="#52525b" stroke-width="1.3"/><rect x="37" y="40" width="10" height="14" rx="1.2" fill="#ffffff" stroke="#71717a" stroke-width="1.4"/>' +
+              '<line x1="66" y1="24" x2="66" y2="44" stroke="#52525b" stroke-width="1.3"/><rect x="61" y="28" width="10" height="13" rx="1.2" fill="#ffffff" stroke="#71717a" stroke-width="1.4"/>' +
+              // Bearish leg candles before CISD closes (strong volume dominance)
+              '<line x1="98" y1="26" x2="98" y2="52" stroke="#09090b" stroke-width="1.6"/><rect x="93" y="30" width="10" height="18" rx="1.2" fill="#09090b"/>' +
+              '<line x1="122" y1="42" x2="122" y2="70" stroke="#09090b" stroke-width="1.8"/><rect x="117" y="46" width="10" height="21" rx="1.2" fill="#09090b"/>' +
+              '<line x1="146" y1="54" x2="146" y2="71" stroke="#09090b" stroke-width="1.5"/><rect x="141" y="57" width="10" height="10" rx="1.2" fill="#09090b"/>' +
+              // Synchronized Volume Bars (Bullish small gray vs Bearish towering obsidian)
+              '<rect x="37" y="106" width="10" height="13" rx="1.5" fill="#a1a1aa"/>' +
+              '<rect x="61" y="104" width="10" height="15" rx="1.5" fill="#a1a1aa"/>' +
+              '<rect x="93" y="89" width="10" height="30" rx="1.5" fill="#09090b"/>' +
+              '<rect x="117" y="80" width="10" height="39" rx="1.5" fill="#09090b"/>' +
+              '<rect x="141" y="95" width="10" height="24" rx="1.5" fill="#27272a"/>' +
+              // Comparison Callout
+              '<rect x="172" y="84" width="96" height="34" rx="8" fill="#09090b"/>' +
+              '<text x="220" y="99" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#ffffff">BEAR VOL &gt; BULL</text>' +
+              '<text x="220" y="111" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="7" fill="#d4d4d8">BEFORE CISD CLOSE</text>' +
+            '</svg>';
+
+        // Step 5 SVG: Breaker Block (BB) Entry + 1:2 R:R
+        const svgStep5 = isBull
+          ? '<svg viewBox="0 0 280 116" class="w-full h-28 text-obsidian" fill="none" aria-label="Bullish Breaker Block Entry and 1:2 Risk Reward diagram">' +
+              '<rect x="1" y="1" width="278" height="114" rx="12" fill="rgba(255,255,255,0.55)" stroke="rgba(24,24,27,0.1)"/>' +
+              // Breaker Block Zone Band
+              '<rect x="40" y="64" width="144" height="18" rx="4" fill="rgba(9,9,11,0.10)" stroke="#09090b" stroke-width="1" stroke-dasharray="3 2"/>' +
+              '<text x="46" y="76" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#09090b">BREAKER BLOCK (BB)</text>' +
+              // Structure: Broken opposing candle -> Break up -> Retest BB -> Rally to TP
+              '<rect x="46" y="65" width="9" height="15" rx="1.2" fill="#09090b"/>' +
+              '<polyline points="55,72 86,86 118,38 148,68 192,22" stroke="#09090b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<circle cx="148" cy="68" r="4" fill="#09090b"/>' +
+              // 1:2 R:R Box on right
+              '<rect x="184" y="18" width="82" height="50" rx="6" fill="rgba(16,185,129,0.14)" stroke="#059669" stroke-width="1.2"/>' +
+              '<text x="225" y="38" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#047857">TP +1.0%</text>' +
+              '<text x="225" y="51" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#047857">(+$100)</text>' +
+              '<rect x="184" y="68" width="82" height="28" rx="6" fill="rgba(225,29,72,0.12)" stroke="#be123c" stroke-width="1.2"/>' +
+              '<text x="225" y="85" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#be123c">SL -0.5% (-$50)</text>' +
+              '<text x="16" y="18" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#18181b">BB RETEST ENTRY · 1:2 R:R</text>' +
+            '</svg>'
+          : '<svg viewBox="0 0 280 116" class="w-full h-28 text-obsidian" fill="none" aria-label="Bearish Breaker Block Entry and 1:2 Risk Reward diagram">' +
+              '<rect x="1" y="1" width="278" height="114" rx="12" fill="rgba(255,255,255,0.55)" stroke="rgba(24,24,27,0.1)"/>' +
+              // Breaker Block Zone Band
+              '<rect x="40" y="34" width="144" height="18" rx="4" fill="rgba(9,9,11,0.10)" stroke="#09090b" stroke-width="1" stroke-dasharray="3 2"/>' +
+              '<text x="46" y="46" font-family="JetBrains Mono, monospace" font-size="7.5" font-weight="700" fill="#09090b">BREAKER BLOCK (BB)</text>' +
+              // Structure: Broken opposing candle -> Break down -> Retest BB -> Drop to TP
+              '<rect x="46" y="35" width="9" height="15" rx="1.2" fill="#ffffff" stroke="#09090b" stroke-width="1.5"/>' +
+              '<polyline points="55,42 86,28 118,78 148,48 192,94" stroke="#09090b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+              '<circle cx="148" cy="48" r="4" fill="#09090b"/>' +
+              // 1:2 R:R Box on right
+              '<rect x="184" y="20" width="82" height="28" rx="6" fill="rgba(225,29,72,0.12)" stroke="#be123c" stroke-width="1.2"/>' +
+              '<text x="225" y="37" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#be123c">SL -0.5% (-$50)</text>' +
+              '<rect x="184" y="48" width="82" height="50" rx="6" fill="rgba(16,185,129,0.14)" stroke="#059669" stroke-width="1.2"/>' +
+              '<text x="225" y="70" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#047857">TP +1.0%</text>' +
+              '<text x="225" y="83" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8" font-weight="700" fill="#047857">(+$100)</text>' +
+              '<text x="16" y="104" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700" fill="#18181b">BB RETEST ENTRY · 1:2 R:R</text>' +
+            '</svg>';
+
+        return [
+          {
+            num: '01',
+            title: 'Daily Bias & No News Restriction',
+            desc: 'Confirm D1/H4 orderflow bias and verify zero high-impact news within ±5 minutes of execution.',
+            svg: svgStep1
+          },
+          {
+            num: '02',
+            title: 'Sweep of Opposite Side Liquidity',
+            desc: isBull
+              ? 'Price wicks cleanly below resting Sell-Side Liquidity (equal lows / swing low) before snapping back.'
+              : 'Price wicks cleanly above resting Buy-Side Liquidity (equal highs / swing high) before reversing down.',
+            svg: svgStep2
+          },
+          {
+            num: '03',
+            title: 'Change in State of Delivery (CISD)',
+            desc: isBull
+              ? 'Candle body closes decisively above the opening price of the bearish delivery candle(s).'
+              : 'Candle body closes decisively below the opening price of the bullish delivery candle(s).',
+            svg: svgStep3
+          },
+          {
+            num: '04',
+            title: 'CISD Movement Volume Imbalance',
+            desc: isBull
+              ? 'Bullish setup: Volume of bullish candles movement before the CISD candle closed > prior bearish move.'
+              : 'Bearish setup: Volume of bearish candles movement before the CISD candle closed > prior bullish move.',
+            svg: svgStep4
+          },
+          {
+            num: '05',
+            title: 'Breaker Block (BB) Entry + 1:2 R:R',
+            desc: 'Enter on retest of the broken opposing candle zone with fixed -0.5% ($50) SL and +1.0% ($100) TP.',
+            svg: svgStep5
+          }
+        ];
+      }
+
+      function renderChecklist() {
+        const isBull = state.checklistBias === 'BULLISH';
+        const bullBtn = document.getElementById('bias-bull-btn');
+        const bearBtn = document.getElementById('bias-bear-btn');
+        if (bullBtn && bearBtn) {
+          bullBtn.className = 'min-h-[36px] px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ' + (
+            isBull ? 'bg-zinc-950 text-white shadow-xs' : 'text-muted hover:text-obsidian'
+          );
+          bearBtn.className = 'min-h-[36px] px-3.5 py-1 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ' + (
+            !isBull ? 'bg-zinc-950 text-white shadow-xs' : 'text-muted hover:text-obsidian'
+          );
+        }
+
+        const steps = getChecklistStepsData(state.checklistBias);
+        const container = document.getElementById('checklist-steps');
+        if (container) {
+          container.innerHTML = steps.map(function (step, idx) {
+            const checked = state.checklistChecked[idx];
+            return (
+              '<div data-step-idx="' + idx + '" class="checklist-step-card rounded-2xl p-4 border transition-all cursor-pointer select-none ' + (
+                checked
+                  ? 'bg-white/85 border-zinc-950 shadow-sm'
+                  : 'bg-white/45 border-white/85 hover:bg-white/70'
+              ) + '">' +
+                '<div class="flex items-start justify-between gap-3 mb-3">' +
+                  '<div class="flex items-start gap-3">' +
+                    '<div class="w-6 h-6 mt-0.5 rounded-lg flex items-center justify-center shrink-0 transition-colors ' + (
+                      checked ? 'bg-zinc-950 text-white' : 'bg-white border border-zinc-900/20 text-transparent'
+                    ) + '">' +
+                      '<i class="fa-solid fa-check text-[11px]" aria-hidden="true"></i>' +
+                    '</div>' +
+                    '<div>' +
+                      '<div class="text-sm font-bold text-obsidian">' + step.num + '. ' + step.title + '</div>' +
+                      '<p class="text-xs text-muted mt-0.5 leading-relaxed">' + step.desc + '</p>' +
+                    '</div>' +
+                  '</div>' +
+                '</div>' +
+                '<div class="mt-2">' + step.svg + '</div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Update Live Readiness Banner (0/5 to 5/5)
+        const count = state.checklistChecked.filter(Boolean).length;
+        const isReady = count === 5;
+        const badge = document.getElementById('readiness-badge');
+        const title = document.getElementById('readiness-title');
+        const sub = document.getElementById('readiness-sub');
+        const banner = document.getElementById('readiness-banner');
+        const logBtn = document.getElementById('btn-checklist-log');
+
+        badge.textContent = count + '/5';
+        if (isReady) {
+          banner.className = 'rounded-2xl p-4 mb-5 bg-zinc-950 text-white border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all shadow-md';
+          badge.className = 'w-11 h-11 rounded-2xl bg-emerald-500 text-zinc-950 font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums';
+          title.textContent = '5/5 A+ Setup Confirmed';
+          title.className = 'text-sm font-bold text-white';
+          sub.textContent = (isBull ? 'BUY' : 'SELL') + ' XAUUSD · ' + state.calcPips + 'p SL · ' + calcLotSize(state.calcPips).toFixed(2) + ' Lots ready';
+          sub.className = 'text-xs font-mono text-zinc-300';
+          logBtn.disabled = false;
+          logBtn.className = 'min-h-[42px] px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-all bg-white text-obsidian hover:bg-zinc-200 cursor-pointer';
+          logBtn.innerHTML = '<i class="fa-solid fa-plus text-[11px]" aria-hidden="true"></i><span>Log Setup</span>';
+        } else {
+          banner.className = 'rounded-2xl p-4 mb-5 bg-white/65 border border-white flex flex-col sm:flex-row sm:items-center justify-between gap-3 transition-all';
+          badge.className = 'w-11 h-11 rounded-2xl bg-zinc-900/10 text-obsidian font-mono font-bold text-sm flex items-center justify-center shrink-0 tabular-nums';
+          title.textContent = count === 0 ? 'Setup Incomplete' : count + ' of 5 Criteria Verified';
+          title.className = 'text-sm font-bold text-obsidian';
+          sub.textContent = 'Confirm all 5 A+ criteria to unlock Log Setup';
+          sub.className = 'text-xs text-muted';
+          logBtn.disabled = true;
+          logBtn.className = 'min-h-[42px] px-4 py-2 rounded-xl text-xs font-semibold whitespace-nowrap inline-flex items-center justify-center gap-2 transition-all bg-zinc-900/10 text-muted cursor-not-allowed';
+          logBtn.innerHTML = '<i class="fa-solid fa-lock text-[11px]" aria-hidden="true"></i><span>Log Setup</span>';
+        }
+      }
+
+      /* =================================================================
+         12. TAB 3 RENDERING: FIXED $10K / 0.5% ($50) XAUUSD CALCULATOR
+         ================================================================= */
+      function renderCalculator() {
+        const pips = Math.max(1, parseFloat(state.calcPips) || 20);
+        const lots = calcLotSize(pips);
+
+        const input = document.getElementById('calc-custom-pips');
+        if (input && document.activeElement !== input) {
+          input.value = String(pips);
+        }
+
+        document.getElementById('calc-lot-output').textContent = lots.toFixed(2);
+        document.getElementById('calc-sl-summary').textContent = '-$50.00 (' + pips + 'p)';
+        document.getElementById('calc-tp-summary').textContent = '+$100.00 (' + (pips * 2) + 'p)';
+
+        document.querySelectorAll('.calc-preset-btn').forEach(function (btn) {
+          const preset = Number(btn.dataset.pipPreset);
+          const active = preset === pips;
+          btn.className = 'calc-preset-btn min-h-[58px] rounded-2xl p-2.5 text-center border transition-all cursor-pointer ' + (
+            active ? 'bg-zinc-950 text-white border-zinc-950 shadow-sm' : 'bg-white/65 text-obsidian border-white hover:bg-white'
+          );
+          const sub = btn.querySelectorAll('div')[1];
+          if (sub) sub.className = 'text-[11px] font-mono mt-0.5 tabular-nums ' + (active ? 'opacity-80 text-white' : 'text-muted');
+        });
+
+        // Quick-reference cheatsheet
+        const rows = [10, 15, 20, 25, 30, 35, 40, 50];
+        const tbody = document.getElementById('calc-cheatsheet-body');
+        if (tbody) {
+          tbody.innerHTML = rows.map(function (p) {
+            const l = calcLotSize(p).toFixed(2);
+            const active = p === pips;
+            return (
+              '<tr data-cheat-pips="' + p + '" class="cursor-pointer transition-colors ' + (
+                active ? 'bg-zinc-950 text-white font-semibold' : 'hover:bg-white/80 text-ink'
+              ) + '">' +
+                '<td class="py-2 px-3">' + p + ' pips</td>' +
+                '<td class="py-2 px-3 font-bold">' + l + '</td>' +
+                '<td class="py-2 px-3 text-right">' + (p * 2) + ' pips</td>' +
+                '<td class="py-2 px-3 text-right">-$50 / +$100</td>' +
+              '</tr>'
+            );
+          }).join('');
+        }
+
+        // Sync readiness banner lot readout if checklist is 5/5
+        if (state.checklistChecked.filter(Boolean).length === 5) {
+          const isBull = state.checklistBias === 'BULLISH';
+          const sub = document.getElementById('readiness-sub');
+          if (sub) {
+            sub.textContent = (isBull ? 'BUY' : 'SELL') + ' XAUUSD · ' + pips + 'p SL · ' + lots.toFixed(2) + ' Lots ready';
+          }
+        }
+      }
+
+      /* =================================================================
+         13. HIDDEN SETTINGS RENDERING & JSON BACKUP / RESTORE
+         ================================================================= */
+      function renderSettings() {
+        const raw = localStorage.getItem(ACCOUNT.STORAGE_KEY) || '[]';
+        const kb = Math.max(1, Math.round(raw.length / 1024));
+        const closedCount = state.trades.filter(function (t) { return t.status !== 'OPEN'; }).length;
+        const openCount = state.trades.length - closedCount;
+
+        const statsEl = document.getElementById('settings-trade-stats');
+        if (statsEl) {
+          statsEl.textContent = state.trades.length + ' saved trades (' + closedCount + ' closed · ' + openCount + ' open) · ' + kb + ' KB stored';
+        }
+
+        // Reset two-step wipe confirmation when entering settings
+        document.getElementById('clear-trades-step1').classList.remove('hidden');
+        document.getElementById('clear-trades-step2').classList.add('hidden');
+        updatePWAInstallUI();
+      }
+
+      function exportBackupJSON() {
+        const payload = {
+          app: 'FundedSquad-10K-InstantFlex',
+          version: ACCOUNT.VERSION,
+          exportedAt: new Date().toISOString(),
+          trades: state.trades
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'fundedsquad-10k-backup-' + getTodayISO() + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Exported ' + state.trades.length + ' trades to JSON');
+      }
+
+      function restoreBackupJSON(file) {
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const incoming = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.trades) ? parsed.trades : null);
+            if (!incoming) {
+              showToast('Invalid backup JSON format', 'error');
+              return;
+            }
+            const sanitized = incoming.filter(function (t) {
+              return t && typeof t === 'object' && t.id && t.date && t.direction;
+            });
+            state.trades = sanitized;
+            saveTrades();
+            renderSettings();
+            renderOverview();
+            renderJournal();
+            showToast('Restored ' + sanitized.length + ' trades successfully');
+          } catch (err) {
+            showToast('Failed to parse JSON backup file', 'error');
+          }
+        };
+        reader.readAsText(file);
+      }
+
+      /* =================================================================
+         14. EVENT BINDINGS
+         ================================================================= */
+      function initEvents() {
+        // Overview empty state CTA
+        const equityCta = document.getElementById('equity-cta-btn');
+        if (equityCta) {
+          equityCta.addEventListener('click', function () {
+            openSetupModal();
+          });
+        }
+
+        // Journal filter bar
+        document.querySelectorAll('.journal-filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.journalFilter = btn.dataset.filter;
+            state.pendingDeleteId = null;
+            renderJournal();
+          });
+        });
+
+        // New Setup Entry button
+        document.getElementById('btn-new-setup').addEventListener('click', function () {
+          openSetupModal();
+        });
+
+        // Delegated Journal card actions
+        document.getElementById('journal-list').addEventListener('click', function (e) {
+          const btn = e.target.closest('[data-action]');
+          if (!btn) return;
+          const action = btn.dataset.action;
+          const id = btn.dataset.id;
+
+          if (action === 'outcome') {
+            openOutcomeModal(id);
+          } else if (action === 'edit-setup') {
+            const trade = state.trades.find(function (t) { return t.id === id; });
+            if (trade) openSetupModal({ editTrade: trade });
+          } else if (action === 'lightbox') {
+            openLightbox(id);
+          } else if (action === 'arm-delete') {
+            state.pendingDeleteId = id;
+            renderJournal();
+          } else if (action === 'cancel-delete') {
+            state.pendingDeleteId = null;
+            renderJournal();
+          } else if (action === 'confirm-delete') {
+            state.trades = state.trades.filter(function (t) { return t.id !== id; });
+            state.pendingDeleteId = null;
+            saveTrades();
+            renderJournal();
+            renderOverview();
+            showToast('Trade deleted');
+          }
+        });
+
+        // Close modals on backdrop or close button
+        document.querySelectorAll('[data-close-modal]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            closeModal(btn.dataset.closeModal);
+          });
+        });
+
+        ['modal-setup', 'modal-outcome', 'lightbox-modal'].forEach(function (id) {
+          const modal = document.getElementById(id);
+          modal.addEventListener('click', function (e) {
+            if (e.target === modal) closeModal(id);
+          });
+        });
+
+        document.getElementById('lightbox-close').addEventListener('click', function () {
+          closeModal('lightbox-modal');
+        });
+
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') {
+            closeModal('lightbox-modal');
+            closeModal('modal-outcome');
+            closeModal('modal-setup');
+          }
+        });
+
+        // Step 1 Setup Modal interactions
+        document.getElementById('setup-dir-buy').addEventListener('click', function () {
+          state.setupDir = 'BUY';
+          syncSetupDirUI();
+        });
+        document.getElementById('setup-dir-sell').addEventListener('click', function () {
+          state.setupDir = 'SELL';
+          syncSetupDirUI();
+        });
+
+        document.querySelectorAll('.setup-pip-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const p = btn.dataset.setupPip;
+            const input = document.getElementById('setup-sl-pips');
+            if (p === 'custom') {
+              input.focus();
+              input.select();
+            } else {
+              input.value = p;
+              syncSetupPipsUI(p);
+            }
+          });
+        });
+
+        document.getElementById('setup-sl-pips').addEventListener('input', function (e) {
+          syncSetupPipsUI(e.target.value);
+        });
+
+        document.querySelectorAll('.setup-conf-cb').forEach(function (cb) {
+          cb.addEventListener('change', syncSetupConfCount);
+        });
+
+        document.getElementById('setup-already-closed').addEventListener('change', function (e) {
+          document.getElementById('setup-quick-outcome').classList.toggle('hidden', !e.target.checked);
+        });
+
+        document.querySelectorAll('.quick-status-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.setupQuickStatus = btn.dataset.quickStatus;
+            const pnlInput = document.getElementById('setup-quick-pnl');
+            if (state.setupQuickStatus === 'WIN') pnlInput.value = '100.00';
+            else if (state.setupQuickStatus === 'LOSS') pnlInput.value = '-50.00';
+            else pnlInput.value = '0.00';
+            syncQuickOutcomeUI();
+          });
+        });
+
+        // Submit Step 1 Setup Entry
+        document.getElementById('form-setup').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const editId = document.getElementById('setup-edit-id').value;
+          const date = document.getElementById('setup-date').value || getTodayISO();
+          const session = document.getElementById('setup-session').value;
+          const slPips = Math.max(1, parseFloat(document.getElementById('setup-sl-pips').value) || 20);
+          const lotSize = Number(calcLotSize(slPips).toFixed(2));
+          const confluences = Array.from(document.querySelectorAll('.setup-conf-cb')).map(function (cb) { return cb.checked; });
+          const entryNotes = document.getElementById('setup-notes').value.trim();
+          const nowIso = new Date().toISOString();
+
+          if (editId) {
+            const idx = state.trades.findIndex(function (t) { return t.id === editId; });
+            if (idx !== -1) {
+              state.trades[idx] = Object.assign({}, state.trades[idx], {
+                date,
+                direction: state.setupDir,
+                session,
+                slPips,
+                lotSize,
+                confluences,
+                entryNotes,
+                updatedAt: nowIso
+              });
+            }
+            showToast('Setup entry updated');
+          } else {
+            const alreadyClosed = document.getElementById('setup-already-closed').checked;
+            let status = 'OPEN';
+            let netPnl = null;
+            if (alreadyClosed) {
+              status = state.setupQuickStatus;
+              netPnl = Number(parseFloat(document.getElementById('setup-quick-pnl').value) || 0);
+            }
+            state.trades.unshift({
+              id: 'tr_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              date,
+              direction: state.setupDir,
+              session,
+              slPips,
+              lotSize,
+              confluences,
+              entryNotes,
+              status,
+              netPnl,
+              reviewNotes: '',
+              screenshot: null,
+              createdAt: nowIso,
+              updatedAt: nowIso
+            });
+            showToast(alreadyClosed ? 'Closed trade logged' : 'Setup saved as OPEN / PENDING');
+          }
+
+          saveTrades();
+          closeModal('modal-setup');
+          renderOverview();
+          renderJournal();
+        });
+
+        // Step 2 Outcome Modal interactions
+        document.querySelectorAll('.outcome-choice-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.outcomeChoice = btn.dataset.outcomeChoice;
+            const pnlInput = document.getElementById('outcome-pnl');
+            if (state.outcomeChoice === 'WIN') pnlInput.value = '100.00';
+            else if (state.outcomeChoice === 'LOSS') pnlInput.value = '-50.00';
+            else pnlInput.value = '0.00';
+            syncOutcomeChoiceUI();
+          });
+        });
+
+        document.getElementById('outcome-screenshot-input').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          compressImageToJpeg(file, function (compressed) {
+            state.pendingScreenshot = compressed;
+            syncOutcomeScreenshotPreview(compressed);
+          });
+        });
+
+        document.getElementById('btn-remove-screenshot').addEventListener('click', function () {
+          state.pendingScreenshot = null;
+          document.getElementById('outcome-screenshot-input').value = '';
+          syncOutcomeScreenshotPreview(null);
+        });
+
+        document.getElementById('form-outcome').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const tradeId = document.getElementById('outcome-trade-id').value;
+          const idx = state.trades.findIndex(function (t) { return t.id === tradeId; });
+          if (idx === -1) return;
+
+          const netPnl = Number(parseFloat(document.getElementById('outcome-pnl').value) || 0);
+          const reviewNotes = document.getElementById('outcome-review').value.trim();
+
+          state.trades[idx] = Object.assign({}, state.trades[idx], {
+            status: state.outcomeChoice,
+            netPnl,
+            reviewNotes,
+            screenshot: state.pendingScreenshot,
+            updatedAt: new Date().toISOString()
+          });
+
+          saveTrades();
+          closeModal('modal-outcome');
+          renderOverview();
+          renderJournal();
+          showToast('Outcome & chart saved');
+        });
+
+        // Checklist & Calc interactions
+        document.getElementById('bias-bull-btn').addEventListener('click', function () {
+          state.checklistBias = 'BULLISH';
+          renderChecklist();
+        });
+        document.getElementById('bias-bear-btn').addEventListener('click', function () {
+          state.checklistBias = 'BEARISH';
+          renderChecklist();
+        });
+        document.getElementById('btn-reset-checklist').addEventListener('click', function () {
+          state.checklistChecked = [false, false, false, false, false];
+          renderChecklist();
+          showToast('Checklist reset');
+        });
+
+        document.getElementById('checklist-steps').addEventListener('click', function (e) {
+          const card = e.target.closest('[data-step-idx]');
+          if (!card) return;
+          const idx = Number(card.dataset.stepIdx);
+          state.checklistChecked[idx] = !state.checklistChecked[idx];
+          renderChecklist();
+        });
+
+        document.getElementById('btn-checklist-log').addEventListener('click', function () {
+          if (state.checklistChecked.filter(Boolean).length < 5) return;
+          const direction = state.checklistBias === 'BULLISH' ? 'BUY' : 'SELL';
+          openSetupModal({
+            direction: direction,
+            slPips: state.calcPips,
+            confluences: state.checklistChecked.slice()
+          });
+        });
+
+        // Lot Calculator presets, custom input, cheatsheet & copy
+        document.querySelectorAll('.calc-preset-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.calcPips = Number(btn.dataset.pipPreset);
+            renderCalculator();
+          });
+        });
+
+        document.getElementById('calc-custom-pips').addEventListener('input', function (e) {
+          const v = parseFloat(e.target.value);
+          if (isFinite(v) && v > 0) {
+            state.calcPips = v;
+            renderCalculator();
+          }
+        });
+
+        document.getElementById('calc-cheatsheet-body').addEventListener('click', function (e) {
+          const row = e.target.closest('[data-cheat-pips]');
+          if (!row) return;
+          state.calcPips = Number(row.dataset.cheatPips);
+          renderCalculator();
+        });
+
+        document.getElementById('btn-copy-lot').addEventListener('click', function () {
+          const lots = calcLotSize(state.calcPips).toFixed(2);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(lots).then(function () {
+              showToast('Copied ' + lots + ' lots to clipboard');
+            }).catch(function () {
+              fallbackCopy(lots);
+            });
+          } else {
+            fallbackCopy(lots);
+          }
+        });
+
+        // Hidden Settings actions
+        document.getElementById('btn-export-json').addEventListener('click', exportBackupJSON);
+
+        document.getElementById('input-restore-json').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (file) {
+            restoreBackupJSON(file);
+            e.target.value = '';
+          }
+        });
+
+        document.getElementById('btn-clear-arm').addEventListener('click', function () {
+          document.getElementById('clear-trades-step1').classList.add('hidden');
+          document.getElementById('clear-trades-step2').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-clear-cancel').addEventListener('click', function () {
+          document.getElementById('clear-trades-step2').classList.add('hidden');
+          document.getElementById('clear-trades-step1').classList.remove('hidden');
+        });
+
+        document.getElementById('btn-clear-confirm').addEventListener('click', function () {
+          state.trades = [];
+          saveTrades();
+          renderSettings();
+          renderOverview();
+          renderJournal();
+          showToast('All trades cleared — balance reset to $10,000');
+        });
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied ' + text + ' lots to clipboard');
+        } catch (err) {
+          showToast('Lot size: ' + text);
+        }
+        document.body.removeChild(ta);
+      }
+
+      /* =================================================================
+         15. BOOTSTRAP
+         ================================================================= */
+      function init() {
+        initZoomLock();
+        initPWA();
+        state.trades = loadTrades();
+        initNavigation();
+        initEvents();
+        renderOverview();
+        renderJournal();
+        renderChecklist();
+        renderCalculator();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

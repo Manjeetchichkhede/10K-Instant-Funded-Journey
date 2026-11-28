@@ -1,0 +1,32 @@
+{
+  "id": "/",
+  "name": "FundedSquad 10K Instant Flex",
+  "short_name": "FundedSquad",
+  "description": "Offline-ready XAUUSD prop trading tracker, journal, 5-step A+ checklist, and fixed 0.5% risk lot calculator for FundedSquad $10,000 Instant Flex.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#f4f4f5",
+  "theme_color": "#f4f4f5",
+  "icons": [
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
