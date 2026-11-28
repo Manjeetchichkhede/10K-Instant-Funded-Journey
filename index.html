@@ -66,20 +66,30 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    html {
       margin: 0;
       padding: 0;
-      min-height: 100%;
       width: 100%;
-      overflow-x: hidden;
+      height: auto;
+      overflow-x: clip;
+      overflow-y: auto;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+      touch-action: manipulation;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      overflow: visible;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       color: var(--ink-primary);
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
-      -webkit-text-size-adjust: 100%;
-      text-size-adjust: 100%;
-      touch-action: pan-x pan-y;
-      overscroll-behavior-y: none;
+      touch-action: manipulation;
     }
 
     /* Animated Waving Light-Monochrome Gradient Background */
@@ -87,6 +97,7 @@
       position: fixed;
       inset: 0;
       z-index: -20;
+      pointer-events: none;
       background: linear-gradient(125deg, #f8fafc 0%, #e4e4e7 20%, #f4f4f5 40%, #d4d4d8 60%, #ffffff 80%, #e2e8f0 100%);
       background-size: 320% 320%;
       animation: monochromeWave 24s ease-in-out infinite;
@@ -1424,16 +1435,30 @@
          3. NATIVE ANDROID APK / MOBILE ZOOM LOCK
          ================================================================= */
       function initZoomLock() {
-        // Block multi-touch pinch zoom
+        let touchStartX = 0;
+        let touchStartY = 0;
+        let touchMoved = false;
+
+        // Block multi-touch pinch zoom only; never interfere with single-finger vertical scrolling
         document.addEventListener('touchstart', function (e) {
           if (e.touches && e.touches.length > 1) {
             e.preventDefault();
+          } else if (e.touches && e.touches.length === 1) {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+            touchMoved = false;
           }
         }, { passive: false });
 
         document.addEventListener('touchmove', function (e) {
           if (e.touches && e.touches.length > 1) {
             e.preventDefault();
+          } else if (e.touches && e.touches.length === 1) {
+            const dx = Math.abs(e.touches[0].clientX - touchStartX);
+            const dy = Math.abs(e.touches[0].clientY - touchStartY);
+            if (dx > 8 || dy > 8) {
+              touchMoved = true;
+            }
           }
         }, { passive: false });
 
@@ -1442,24 +1467,24 @@
           document.addEventListener(evt, function (e) { e.preventDefault(); }, { passive: false });
         });
 
-        // Block double-tap zoom while preserving double-tap detection on Journal tab & form interactions
-        let lastTouchEnd = 0;
+        // Block stationary double-tap zoom on older WebViews while never blocking scroll swipes
+        let lastTapEnd = 0;
         document.addEventListener('touchend', function (e) {
+          if (touchMoved) return;
           const now = Date.now();
           const target = e.target;
           const isFormField = target && (target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.tagName === 'SELECT');
-          if (!isFormField && now - lastTouchEnd <= 320) {
-            // Allow journal button's own touchend handler to run while suppressing browser zoom
+          if (!isFormField && now - lastTapEnd <= 300) {
             e.preventDefault();
             const clickable = target && target.closest ? target.closest('button, label, a') : null;
             if (clickable && clickable.id !== 'nav-journal-btn') {
               clickable.click();
             }
           }
-          lastTouchEnd = now;
+          lastTapEnd = now;
         }, { passive: false });
 
-        // Block Ctrl/Cmd + scroll wheel zoom on desktop
+        // Block Ctrl/Cmd + scroll wheel zoom on desktop (normal wheel scroll stays untouched)
         window.addEventListener('wheel', function (e) {
           if (e.ctrlKey || e.metaKey) {
             e.preventDefault();
