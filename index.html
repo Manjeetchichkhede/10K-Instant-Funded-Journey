@@ -325,6 +325,31 @@
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(24, 24, 27, 0.16); border-radius: 9999px; }
 
+    /* Daily Analysis Horizontal Timeline & Glowing Indicators */
+    .timeline-scroller {
+      -webkit-overflow-scrolling: touch;
+      scroll-behavior: smooth;
+    }
+
+    .status-dot-glow {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: #ffffff;
+      box-shadow: 0 0 7px rgba(255, 255, 255, 0.98), 0 0 13px rgba(255, 255, 255, 0.65);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .status-dot-dim {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.24);
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
     /* Mobile Bottom Safe Space */
     .mobile-dock-spacer {
       padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
@@ -383,26 +408,32 @@
 
     <!-- iOS Liquid Glass Navigation Dock (Top Center on Desktop, Fixed Bottom on Android/Mobile) -->
     <nav id="liquid-nav-wrapper" aria-label="Primary Navigation" class="fixed bottom-3 left-3 right-3 z-40 pb-safe md:static md:bottom-auto md:left-auto md:right-auto md:mb-7 flex justify-center">
-      <div id="liquid-dock" class="liquid-dock rounded-full p-[5px] w-full max-w-[460px] md:w-auto md:max-w-none inline-grid grid-cols-4 md:inline-flex items-center gap-0.5 sm:gap-1">
+      <div id="liquid-dock" class="liquid-dock rounded-full p-[5px] w-full max-w-[520px] md:w-auto md:max-w-none inline-grid grid-cols-5 md:inline-flex items-center gap-0.5 sm:gap-1">
         <div id="dock-pill" class="dock-pill" aria-hidden="true"></div>
 
-        <button type="button" data-tab="overview" class="dock-tab min-h-[44px] px-2 sm:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[11px] md:text-[13px] font-semibold text-obsidian whitespace-nowrap cursor-pointer">
+        <button type="button" data-tab="overview" class="dock-tab min-h-[44px] px-1.5 sm:px-4 lg:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[10px] sm:text-[11px] md:text-[13px] font-semibold text-obsidian whitespace-nowrap cursor-pointer">
           <i class="fa-solid fa-chart-line text-sm md:text-xs" aria-hidden="true"></i>
           <span>Overview</span>
         </button>
 
-        <button type="button" id="nav-journal-btn" data-tab="journal" class="dock-tab min-h-[44px] px-2 sm:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[11px] md:text-[13px] font-semibold text-muted hover:text-obsidian whitespace-nowrap cursor-pointer">
+        <button type="button" id="nav-journal-btn" data-tab="journal" class="dock-tab min-h-[44px] px-1.5 sm:px-4 lg:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[10px] sm:text-[11px] md:text-[13px] font-semibold text-muted hover:text-obsidian whitespace-nowrap cursor-pointer">
           <i class="fa-solid fa-book-open text-sm md:text-xs" aria-hidden="true"></i>
           <span>Journal</span>
         </button>
 
-        <button type="button" data-tab="checklist" class="dock-tab min-h-[44px] px-2 sm:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[11px] md:text-[13px] font-semibold text-muted hover:text-obsidian whitespace-nowrap cursor-pointer">
+        <button type="button" data-tab="analysis" class="dock-tab min-h-[44px] px-1.5 sm:px-4 lg:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[10px] sm:text-[11px] md:text-[13px] font-semibold text-muted hover:text-obsidian whitespace-nowrap cursor-pointer">
+          <i class="fa-solid fa-layer-group text-sm md:text-xs" aria-hidden="true"></i>
+          <span class="hidden sm:inline">Daily Analysis</span>
+          <span class="sm:hidden">Analysis</span>
+        </button>
+
+        <button type="button" data-tab="checklist" class="dock-tab min-h-[44px] px-1.5 sm:px-4 lg:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[10px] sm:text-[11px] md:text-[13px] font-semibold text-muted hover:text-obsidian whitespace-nowrap cursor-pointer">
           <i class="fa-solid fa-list-check text-sm md:text-xs" aria-hidden="true"></i>
           <span class="hidden sm:inline">Checklist &amp; Calc</span>
           <span class="sm:hidden">Checklist</span>
         </button>
 
-        <button type="button" data-tab="rules" class="dock-tab min-h-[44px] px-2 sm:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[11px] md:text-[13px] font-semibold text-muted hover:text-obsidian whitespace-nowrap cursor-pointer">
+        <button type="button" data-tab="rules" class="dock-tab min-h-[44px] px-1.5 sm:px-4 lg:px-5 py-2 rounded-full flex flex-col md:flex-row items-center justify-center gap-0.5 md:gap-2 text-[10px] sm:text-[11px] md:text-[13px] font-semibold text-muted hover:text-obsidian whitespace-nowrap cursor-pointer">
           <i class="fa-solid fa-scale-balanced text-sm md:text-xs" aria-hidden="true"></i>
           <span>Rules</span>
         </button>
@@ -993,6 +1024,69 @@
       </section>
 
       <!-- =================================================================== -->
+      <!-- TAB: DAILY ANALYSIS (FORECAST VS. ACTUAL VISUAL WORKSPACE)          -->
+      <!-- =================================================================== -->
+      <section id="view-analysis" class="view-panel space-y-5">
+        <!-- 1. Monthly Header & Controls -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center gap-3">
+            <!-- Month Switcher (< Month Year >) -->
+            <div class="inline-flex items-center rounded-2xl bg-white/75 border border-white p-1 shadow-xs">
+              <button type="button" id="btn-analysis-prev" class="w-9 h-9 rounded-xl hover:bg-zinc-900/8 text-obsidian flex items-center justify-center transition-colors cursor-pointer" aria-label="Previous month">
+                <i class="fa-solid fa-chevron-left text-xs" aria-hidden="true"></i>
+              </button>
+              <span id="analysis-month-label" class="px-3.5 text-sm font-bold text-obsidian font-mono tabular-nums whitespace-nowrap min-w-[138px] text-center">November 2026</span>
+              <button type="button" id="btn-analysis-next" class="w-9 h-9 rounded-xl hover:bg-zinc-900/8 text-obsidian flex items-center justify-center transition-colors cursor-pointer" aria-label="Next month">
+                <i class="fa-solid fa-chevron-right text-xs" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <!-- Days Mapped Counter -->
+            <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-2xl bg-white/60 border border-white text-xs">
+              <span class="font-mono font-bold tabular-nums text-obsidian" id="analysis-mapped-count">0 / 30</span>
+              <span class="text-muted font-medium">Days Mapped</span>
+            </div>
+
+            <button type="button" id="btn-analysis-today" class="min-h-[38px] px-3 py-1.5 rounded-xl bg-white/60 hover:bg-white border border-white text-xs font-semibold text-ink transition-colors cursor-pointer whitespace-nowrap">
+              Today
+            </button>
+          </div>
+
+          <!-- Upload Daily Charts CTA -->
+          <button type="button" id="btn-upload-daily-charts" class="min-h-[44px] px-5 py-2.5 rounded-2xl bg-zinc-950 hover:bg-zinc-800 active:scale-[0.98] text-white text-xs sm:text-sm font-semibold inline-flex items-center justify-center gap-2 transition-all whitespace-nowrap shrink-0 cursor-pointer shadow-sm">
+            <i class="fa-solid fa-cloud-arrow-up text-xs" aria-hidden="true"></i>
+            <span>Upload Daily Charts</span>
+          </button>
+        </div>
+
+        <!-- 2. Monthly Day-Wise Chart Timeline (Horizontal Scroller) -->
+        <div class="glass-card rounded-3xl p-4 sm:p-5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3.5">
+            <div>
+              <h2 class="text-sm sm:text-base font-bold tracking-tight text-obsidian">Monthly Chart Timeline</h2>
+              <p class="text-[11px] text-muted">Scan daily market structure previews and select any day to compare</p>
+            </div>
+            <div class="inline-flex items-center gap-3 px-3 py-1.5 rounded-full bg-zinc-950 text-white text-[11px] font-mono">
+              <span class="inline-flex items-center gap-1.5">
+                <span class="status-dot-glow"></span>
+                <span>Forecast</span>
+              </span>
+              <span class="text-zinc-600">|</span>
+              <span class="inline-flex items-center gap-1.5">
+                <span class="status-dot-glow"></span>
+                <span>Actual</span>
+              </span>
+            </div>
+          </div>
+
+          <div id="analysis-timeline" class="timeline-scroller flex items-stretch gap-3 overflow-x-auto pb-2.5 pt-0.5 snap-x"></div>
+        </div>
+
+        <!-- 3. Side-by-Side Forecast vs. Actual Comparison View -->
+        <div id="analysis-comparison" class="space-y-4"></div>
+      </section>
+
+      <!-- =================================================================== -->
       <!-- HIDDEN VIEW: SETTINGS (DOUBLE-CLICK / DOUBLE-TAP JOURNAL TAB)       -->
       <!-- =================================================================== -->
       <section id="view-settings" class="view-panel space-y-5">
@@ -1352,6 +1446,116 @@
   </div>
 
   <!-- =================================================================== -->
+  <!-- MODAL 3: DAILY ANALYSIS DUAL-CHART UPLOADER                         -->
+  <!-- =================================================================== -->
+  <div id="modal-daily-analysis" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-da-title">
+    <div class="modal-surface w-full sm:max-w-3xl rounded-t-3xl sm:rounded-3xl max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-zinc-900/10 shrink-0">
+        <div>
+          <h3 id="modal-da-title" class="text-base font-bold text-obsidian">Upload Daily Analysis Charts</h3>
+          <p class="text-xs text-muted">Compare Starting Forecast (Pre-Session) vs. Ending Actual (Post-Session)</p>
+        </div>
+        <button type="button" data-close-modal="modal-daily-analysis" class="w-9 h-9 rounded-full bg-zinc-900/5 hover:bg-zinc-900/10 flex items-center justify-center text-obsidian cursor-pointer" aria-label="Close modal">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <form id="form-daily-analysis" class="overflow-y-auto px-5 sm:px-6 py-5 space-y-5">
+        <!-- Date & EOD Accuracy Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="da-date" class="block text-xs font-semibold text-ink mb-1.5">Trading Date</label>
+            <input id="da-date" type="date" required class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-mono tabular-nums" />
+          </div>
+          <div>
+            <label for="da-accuracy" class="block text-xs font-semibold text-ink mb-1.5">End-of-Day Accuracy Status</label>
+            <select id="da-accuracy" class="glass-input w-full rounded-2xl px-3.5 py-2.5 text-sm font-medium">
+              <option value="Pending EOD Review">Pending EOD Review</option>
+              <option value="Forecast Played Out">Forecast Played Out</option>
+              <option value="Partial Delivery">Partial Delivery</option>
+              <option value="Bias Invalidated">Bias Invalidated</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Dual Uploader Panels -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Left: Starting Forecast -->
+          <div class="rounded-2xl bg-white/55 border border-white p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-obsidian uppercase tracking-wider">Starting Forecast</span>
+              <span id="da-forecast-size" class="text-[11px] font-mono text-muted"></span>
+            </div>
+
+            <label id="da-forecast-dropzone" for="da-forecast-file" class="flex flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-zinc-900/25 bg-white/65 hover:bg-white p-4 text-center cursor-pointer transition-colors">
+              <i class="fa-regular fa-image text-base text-ink" aria-hidden="true"></i>
+              <span class="text-xs font-semibold text-obsidian">Upload Pre-Session Chart</span>
+              <span class="text-[10px] text-muted">Auto-compressed JPEG for offline storage</span>
+              <input id="da-forecast-file" type="file" accept="image/*" class="hidden" />
+            </label>
+
+            <div id="da-forecast-preview-wrap" class="hidden relative rounded-2xl overflow-hidden border border-white bg-zinc-950/5">
+              <img id="da-forecast-preview-img" src="" alt="Starting forecast chart preview" class="w-full h-36 object-cover block" />
+              <div class="absolute top-2 right-2 flex items-center gap-1.5">
+                <label for="da-forecast-file" class="px-2.5 py-1 rounded-xl bg-zinc-950/80 text-white text-[10px] font-semibold cursor-pointer hover:bg-zinc-950">Replace</label>
+                <button type="button" id="da-forecast-remove" class="px-2.5 py-1 rounded-xl bg-rose-600/90 text-white text-[10px] font-semibold cursor-pointer hover:bg-rose-700">Remove</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="da-forecast-url" class="block text-[11px] font-semibold text-muted mb-1">Or TradingView Snapshot Link</label>
+              <input id="da-forecast-url" type="url" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-mono" placeholder="https://www.tradingview.com/x/..." />
+            </div>
+
+            <div>
+              <label for="da-forecast-notes" class="block text-[11px] font-semibold text-ink mb-1">Pre-Session Narrative</label>
+              <textarea id="da-forecast-notes" rows="3" class="glass-input w-full rounded-xl px-3 py-2 text-xs resize-none" placeholder="HTF Daily Bias, liquidity sweep targets, expected draw on liquidity..."></textarea>
+            </div>
+          </div>
+
+          <!-- Right: Ending Actual -->
+          <div class="rounded-2xl bg-white/55 border border-white p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-obsidian uppercase tracking-wider">Ending Actual</span>
+              <span id="da-actual-size" class="text-[11px] font-mono text-muted"></span>
+            </div>
+
+            <label id="da-actual-dropzone" for="da-actual-file" class="flex flex-col items-center justify-center gap-1 rounded-2xl border border-dashed border-zinc-900/25 bg-white/65 hover:bg-white p-4 text-center cursor-pointer transition-colors">
+              <i class="fa-regular fa-image text-base text-ink" aria-hidden="true"></i>
+              <span class="text-xs font-semibold text-obsidian">Upload Post-Session Chart</span>
+              <span class="text-[10px] text-muted">Auto-compressed JPEG for offline storage</span>
+              <input id="da-actual-file" type="file" accept="image/*" class="hidden" />
+            </label>
+
+            <div id="da-actual-preview-wrap" class="hidden relative rounded-2xl overflow-hidden border border-white bg-zinc-950/5">
+              <img id="da-actual-preview-img" src="" alt="Ending actual chart preview" class="w-full h-36 object-cover block" />
+              <div class="absolute top-2 right-2 flex items-center gap-1.5">
+                <label for="da-actual-file" class="px-2.5 py-1 rounded-xl bg-zinc-950/80 text-white text-[10px] font-semibold cursor-pointer hover:bg-zinc-950">Replace</label>
+                <button type="button" id="da-actual-remove" class="px-2.5 py-1 rounded-xl bg-rose-600/90 text-white text-[10px] font-semibold cursor-pointer hover:bg-rose-700">Remove</button>
+              </div>
+            </div>
+
+            <div>
+              <label for="da-actual-url" class="block text-[11px] font-semibold text-muted mb-1">Or TradingView Snapshot Link</label>
+              <input id="da-actual-url" type="url" class="glass-input w-full rounded-xl px-3 py-2 text-xs font-mono" placeholder="https://www.tradingview.com/x/..." />
+            </div>
+
+            <div>
+              <label for="da-actual-notes" class="block text-[11px] font-semibold text-ink mb-1">Post-Session Lessons</label>
+              <textarea id="da-actual-notes" rows="3" class="glass-input w-full rounded-xl px-3 py-2 text-xs resize-none" placeholder="How CISD, BB & FVG, and Volume Imbalance delivered during the session..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="pt-1 flex items-center gap-2.5 pb-safe">
+          <button type="button" data-close-modal="modal-daily-analysis" class="flex-1 min-h-[46px] rounded-2xl bg-white/80 hover:bg-white border border-white text-sm font-semibold text-obsidian cursor-pointer">Cancel</button>
+          <button type="submit" class="flex-[2] min-h-[46px] rounded-2xl bg-zinc-950 hover:bg-zinc-800 text-white text-sm font-semibold cursor-pointer shadow-sm">Save Daily Analysis</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
   <!-- FULL-SCREEN CHART SCREENSHOT LIGHTBOX VIEWER                        -->
   <!-- =================================================================== -->
   <div id="lightbox-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-zinc-950/88 backdrop-blur-md" role="dialog" aria-modal="true" aria-label="Chart screenshot viewer">
@@ -1407,16 +1611,25 @@
         PREVIOUS_FEE: 132.00,
         TOTAL_FEES: 209.00,
         STORAGE_KEY: 'fundedsquad_10k_flex_trades_v2',
+        DAILY_ANALYSIS_KEY: 'fundedsquad_10k_flex_daily_analysis_v1',
         VERSION: '2.4.0'
       };
 
       /* =================================================================
          2. APPLICATION STATE
          ================================================================= */
+      const nowInit = new Date();
       const state = {
-        activeView: 'overview',   // 'overview' | 'journal' | 'checklist' | 'rules' | 'settings'
-        dockedTab: 'overview',    // 'overview' | 'journal' | 'checklist' | 'rules'
+        activeView: 'overview',   // 'overview' | 'journal' | 'analysis' | 'checklist' | 'rules' | 'settings'
+        dockedTab: 'overview',    // 'overview' | 'journal' | 'analysis' | 'checklist' | 'rules'
         trades: [],
+        dailyAnalysis: {},        // { 'YYYY-MM-DD': { date, forecastImg, forecastUrl, forecastNotes, actualImg, actualUrl, actualNotes, accuracy, updatedAt } }
+        analysisYear: nowInit.getFullYear(),
+        analysisMonth: nowInit.getMonth(), // 0-indexed (0..11)
+        selectedAnalysisDate: '',
+        pendingForecastImg: null,
+        pendingActualImg: null,
+        pendingAnalysisDeleteDate: null,
         journalFilter: 'ALL',
         checklistBias: 'BULLISH', // 'BULLISH' | 'BEARISH'
         checklistChecked: [false, false, false, false, false],
@@ -1615,6 +1828,38 @@
         } catch (err) {
           showToast('Storage full — export backup or remove old charts', 'error');
         }
+      }
+
+      function loadDailyAnalysis() {
+        try {
+          const raw = localStorage.getItem(ACCOUNT.DAILY_ANALYSIS_KEY);
+          if (!raw) return {};
+          const parsed = JSON.parse(raw);
+          return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+        } catch (err) {
+          return {};
+        }
+      }
+
+      function saveDailyAnalysis() {
+        try {
+          localStorage.setItem(ACCOUNT.DAILY_ANALYSIS_KEY, JSON.stringify(state.dailyAnalysis));
+        } catch (err) {
+          showToast('Storage full — export backup or clear older charts', 'error');
+        }
+      }
+
+      function resolveChartSource(localDataUrl, remoteUrl) {
+        if (localDataUrl) return localDataUrl;
+        const url = (remoteUrl || '').trim();
+        if (!url) return '';
+        // Smart TradingView snapshot link resolver: tradingview.com/x/CODE/ -> s3.tradingview.com/snapshots/<firstChar>/CODE.png
+        const tvMatch = url.match(/tradingview\.com\/x\/([A-Za-z0-9]+)/i);
+        if (tvMatch && tvMatch[1]) {
+          const code = tvMatch[1];
+          return 'https://s3.tradingview.com/snapshots/' + code.charAt(0).toLowerCase() + '/' + code + '.png';
+        }
+        return url;
       }
 
       function getTodayISO() {
@@ -1817,6 +2062,8 @@
           renderOverview();
         } else if (viewName === 'journal') {
           renderJournal();
+        } else if (viewName === 'analysis') {
+          renderDailyAnalysis(true);
         } else if (viewName === 'checklist') {
           renderChecklist();
           renderCalculator();
@@ -2907,17 +3154,333 @@
       }
 
       /* =================================================================
+         12B. DAILY ANALYSIS WORKSPACE (TIMELINE, COMPARISON & UPLOADER)
+         ================================================================= */
+      const MONTH_NAMES = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      const MONTH_SHORT = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+      const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+      const WEEKDAY_LONG = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+      function formatISODate(y, m, d) {
+        return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+      }
+
+      function parseISODate(iso) {
+        const parts = String(iso || '').split('-').map(Number);
+        if (parts.length !== 3 || parts.some(isNaN)) return new Date();
+        return new Date(parts[0], parts[1] - 1, parts[2]);
+      }
+
+      function hasForecastEntry(entry) {
+        return Boolean(entry && (entry.forecastImg || (entry.forecastUrl && entry.forecastUrl.trim()) || (entry.forecastNotes && entry.forecastNotes.trim())));
+      }
+
+      function hasActualEntry(entry) {
+        return Boolean(entry && (entry.actualImg || (entry.actualUrl && entry.actualUrl.trim()) || (entry.actualNotes && entry.actualNotes.trim())));
+      }
+
+      function getAccuracyStyle(status) {
+        if (status === 'Forecast Played Out') return { cls: 'bg-emerald-100/90 text-emerald-800 border-emerald-200', icon: 'fa-circle-check' };
+        if (status === 'Partial Delivery') return { cls: 'bg-amber-100/90 text-amber-800 border-amber-200', icon: 'fa-circle-half-stroke' };
+        if (status === 'Bias Invalidated') return { cls: 'bg-rose-100/90 text-rose-800 border-rose-200', icon: 'fa-circle-xmark' };
+        return { cls: 'bg-zinc-200/80 text-ink border-zinc-300/70', icon: 'fa-clock' };
+      }
+
+      function openLightboxDirect(imgSrc, caption) {
+        if (!imgSrc) return;
+        document.getElementById('lightbox-img').src = imgSrc;
+        document.getElementById('lightbox-caption').textContent = caption || '';
+        openModal('lightbox-modal');
+      }
+
+      function renderDailyAnalysis(scrollToSelected) {
+        const y = state.analysisYear;
+        const m = state.analysisMonth;
+        const daysInMonth = new Date(y, m + 1, 0).getDate();
+        const todayIso = getTodayISO();
+
+        // Ensure selectedAnalysisDate belongs to active month
+        const activePrefix = y + '-' + String(m + 1).padStart(2, '0') + '-';
+        if (!state.selectedAnalysisDate || !state.selectedAnalysisDate.startsWith(activePrefix)) {
+          if (todayIso.startsWith(activePrefix)) {
+            state.selectedAnalysisDate = todayIso;
+          } else {
+            // Pick latest mapped day in this month, or day 01
+            const mappedInMonth = Object.keys(state.dailyAnalysis)
+              .filter(function (k) { return k.startsWith(activePrefix) && (hasForecastEntry(state.dailyAnalysis[k]) || hasActualEntry(state.dailyAnalysis[k])); })
+              .sort();
+            state.selectedAnalysisDate = mappedInMonth.length > 0 ? mappedInMonth[mappedInMonth.length - 1] : formatISODate(y, m, 1);
+          }
+        }
+
+        // Update Monthly Header
+        const monthLabel = document.getElementById('analysis-month-label');
+        if (monthLabel) monthLabel.textContent = MONTH_NAMES[m] + ' ' + y;
+
+        let mappedDaysCount = 0;
+        const timelineItems = [];
+
+        for (let day = 1; day <= daysInMonth; day++) {
+          const iso = formatISODate(y, m, day);
+          const dObj = new Date(y, m, day);
+          const weekday = WEEKDAY_SHORT[dObj.getDay()];
+          const dayLabel = MONTH_SHORT[m] + ' ' + String(day).padStart(2, '0');
+          const entry = state.dailyAnalysis[iso] || null;
+
+          const hasF = hasForecastEntry(entry);
+          const hasA = hasActualEntry(entry);
+          if (hasF || hasA) mappedDaysCount++;
+
+          const thumbSrc = entry ? (resolveChartSource(entry.actualImg, entry.actualUrl) || resolveChartSource(entry.forecastImg, entry.forecastUrl)) : '';
+          const isSelected = iso === state.selectedAnalysisDate;
+          const isToday = iso === todayIso;
+
+          timelineItems.push(
+            '<button type="button" data-analysis-day="' + iso + '" class="analysis-day-card snap-start shrink-0 w-[124px] rounded-2xl p-2 text-left transition-all cursor-pointer border ' + (
+              isSelected
+                ? 'bg-zinc-950 text-white border-zinc-950 shadow-md scale-[1.01]'
+                : 'bg-white/65 hover:bg-white text-obsidian border-white shadow-xs'
+            ) + '">' +
+              '<div class="flex items-center justify-between gap-1 mb-1.5 px-0.5">' +
+                '<span class="text-[11px] font-mono font-bold tabular-nums">' + dayLabel + '</span>' +
+                '<span class="text-[10px] font-medium ' + (isSelected ? 'text-zinc-400' : 'text-muted') + '">' + (isToday ? 'Today' : weekday) + '</span>' +
+              '</div>' +
+
+              // Instant Thumbnail Preview
+              '<div class="w-full h-[56px] rounded-xl overflow-hidden mb-1.5 flex items-center justify-center ' + (
+                isSelected ? 'bg-zinc-900 border border-white/15' : 'bg-zinc-900/5 border border-zinc-900/8'
+              ) + '">' +
+                (thumbSrc
+                  ? '<img src="' + escapeHtml(thumbSrc) + '" alt="' + dayLabel + ' chart preview" loading="lazy" class="w-full h-full object-cover block" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\';" />' +
+                    '<div style="display:none" class="w-full h-full items-center justify-center text-[10px] font-mono ' + (isSelected ? 'text-zinc-400' : 'text-muted') + '"><i class="fa-solid fa-link"></i></div>'
+                  : '<span class="text-[10px] font-mono ' + (isSelected ? 'text-zinc-500' : 'text-zinc-400') + '">' + (hasF || hasA ? 'Notes Only' : 'No Chart') + '</span>'
+                ) +
+              '</div>' +
+
+              // Glowing White Status Indicators (● Forecast | ● Actual)
+              '<div class="rounded-lg bg-zinc-950 px-2 py-1 flex items-center justify-between text-[9px] font-mono text-zinc-300">' +
+                '<span class="inline-flex items-center gap-1 ' + (hasF ? 'text-white font-semibold' : 'text-zinc-500') + '">' +
+                  '<span class="' + (hasF ? 'status-dot-glow' : 'status-dot-dim') + '"></span>F' +
+                '</span>' +
+                '<span class="text-zinc-700">|</span>' +
+                '<span class="inline-flex items-center gap-1 ' + (hasA ? 'text-white font-semibold' : 'text-zinc-500') + '">' +
+                  '<span class="' + (hasA ? 'status-dot-glow' : 'status-dot-dim') + '"></span>A' +
+                '</span>' +
+              '</div>' +
+            '</button>'
+          );
+        }
+
+        const mappedEl = document.getElementById('analysis-mapped-count');
+        if (mappedEl) mappedEl.textContent = mappedDaysCount + ' / ' + daysInMonth;
+
+        const timelineEl = document.getElementById('analysis-timeline');
+        if (timelineEl) {
+          timelineEl.innerHTML = timelineItems.join('');
+          if (scrollToSelected) {
+            requestAnimationFrame(function () {
+              const selectedCard = timelineEl.querySelector('[data-analysis-day="' + state.selectedAnalysisDate + '"]');
+              if (selectedCard && selectedCard.scrollIntoView) {
+                selectedCard.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+              }
+            });
+          }
+        }
+
+        renderAnalysisComparison();
+      }
+
+      function renderAnalysisComparison() {
+        const container = document.getElementById('analysis-comparison');
+        if (!container) return;
+
+        const iso = state.selectedAnalysisDate || getTodayISO();
+        const dObj = parseISODate(iso);
+        const prettyDate = WEEKDAY_LONG[dObj.getDay()] + ', ' + MONTH_SHORT[dObj.getMonth()] + ' ' + String(dObj.getDate()).padStart(2, '0') + ', ' + dObj.getFullYear();
+
+        const entry = state.dailyAnalysis[iso] || null;
+        const forecastSrc = entry ? resolveChartSource(entry.forecastImg, entry.forecastUrl) : '';
+        const actualSrc = entry ? resolveChartSource(entry.actualImg, entry.actualUrl) : '';
+        const accuracy = (entry && entry.accuracy) ? entry.accuracy : 'Pending EOD Review';
+        const accStyle = getAccuracyStyle(accuracy);
+        const hasAny = hasForecastEntry(entry) || hasActualEntry(entry);
+        const isDeleteArmed = state.pendingAnalysisDeleteDate === iso;
+
+        function buildChartBox(kind, src, rawUrl, emptyLabel) {
+          if (!src) {
+            return (
+              '<button type="button" data-da-open="' + iso + '" class="w-full h-[220px] sm:h-[260px] rounded-2xl border border-dashed border-zinc-900/20 bg-white/45 hover:bg-white/75 flex flex-col items-center justify-center gap-2 text-center p-5 transition-colors cursor-pointer">' +
+                '<div class="w-11 h-11 rounded-2xl bg-zinc-900/8 text-obsidian flex items-center justify-center">' +
+                  '<i class="fa-regular fa-image text-base" aria-hidden="true"></i>' +
+                '</div>' +
+                '<div class="text-xs font-bold text-obsidian">' + emptyLabel + '</div>' +
+                '<div class="text-[11px] text-muted max-w-[230px]">Upload a local screenshot or paste a TradingView snapshot link</div>' +
+              '</button>'
+            );
+          }
+          const safeUrl = (rawUrl || '').trim();
+          const caption = prettyDate + ' · ' + (kind === 'forecast' ? 'Starting Forecast (Pre-Session)' : 'Ending Actual (Post-Session)');
+          return (
+            '<div class="relative w-full h-[220px] sm:h-[260px] rounded-2xl overflow-hidden border border-white bg-zinc-950/5 group">' +
+              '<button type="button" data-da-zoom="' + kind + '" data-da-caption="' + escapeHtml(caption) + '" class="w-full h-full block cursor-pointer focus:outline-none">' +
+                '<img src="' + escapeHtml(src) + '" alt="' + escapeHtml(caption) + '" class="w-full h-full object-cover block transition-transform duration-200 group-hover:scale-[1.02]" onerror="this.style.display=\'none\';this.parentElement.nextElementSibling.classList.remove(\'hidden\');this.parentElement.nextElementSibling.classList.add(\'flex\');" />' +
+                '<span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-xl bg-zinc-950/82 text-white text-[11px] font-semibold inline-flex items-center gap-1.5 shadow-sm">' +
+                  '<i class="fa-solid fa-expand text-[10px]" aria-hidden="true"></i>Fullscreen Zoom' +
+                '</span>' +
+              '</button>' +
+              '<div class="hidden absolute inset-0 flex-col items-center justify-center gap-2 bg-white/80 p-4 text-center">' +
+                '<i class="fa-solid fa-arrow-up-right-from-square text-obsidian text-base"></i>' +
+                '<p class="text-xs font-semibold text-obsidian">External Chart Snapshot Link</p>' +
+                (safeUrl ? '<a href="' + escapeHtml(safeUrl) + '" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-xl bg-zinc-950 text-white text-xs font-semibold">Open Chart Link</a>' : '') +
+              '</div>' +
+            '</div>'
+          );
+        }
+
+        container.innerHTML =
+          // Selected Day Context Bar
+          '<div class="glass-card rounded-3xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">' +
+            '<div class="flex flex-wrap items-center gap-2.5">' +
+              '<span class="text-sm sm:text-base font-bold text-obsidian">' + escapeHtml(prettyDate) + '</span>' +
+              '<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full border text-[11px] font-semibold ' + accStyle.cls + '">' +
+                '<i class="fa-solid ' + accStyle.icon + ' text-[10px]" aria-hidden="true"></i>' + escapeHtml(accuracy) +
+              '</span>' +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<button type="button" data-da-open="' + iso + '" class="min-h-[40px] px-4 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-semibold inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap">' +
+                '<i class="fa-solid fa-pen-to-square text-[11px]" aria-hidden="true"></i>' +
+                '<span>' + (hasAny ? 'Edit / Update Day' : 'Log This Day') + '</span>' +
+              '</button>' +
+              (hasAny ? (
+                isDeleteArmed
+                  ? '<button type="button" data-da-cancel-del="' + iso + '" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-white/80 text-xs font-semibold text-ink cursor-pointer">Cancel</button>' +
+                    '<button type="button" data-da-confirm-del="' + iso + '" class="min-h-[40px] px-3 py-1.5 rounded-xl bg-rose-600 text-white text-xs font-semibold cursor-pointer">Delete</button>'
+                  : '<button type="button" data-da-arm-del="' + iso + '" class="min-h-[40px] min-w-[40px] rounded-xl text-muted hover:text-rose-700 hover:bg-rose-50/80 flex items-center justify-center transition-colors cursor-pointer" title="Delete day analysis" aria-label="Delete day analysis">' +
+                      '<i class="fa-regular fa-trash-can text-xs" aria-hidden="true"></i>' +
+                    '</button>'
+              ) : '') +
+            '</div>' +
+          '</div>' +
+
+          // Two-Column Side-by-Side Comparison Split
+          '<div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">' +
+            // Left Panel: Starting Forecast (Pre-Session Plan)
+            '<article class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4">' +
+              '<div class="space-y-3.5">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<div>' +
+                    '<h3 class="text-sm sm:text-base font-bold text-obsidian">Starting Forecast</h3>' +
+                    '<p class="text-[11px] text-muted">Pre-Session Market Plan &amp; Draw on Liquidity</p>' +
+                  '</div>' +
+                  '<span class="px-2.5 py-1 rounded-full bg-zinc-950 text-white text-[10px] font-mono font-semibold inline-flex items-center gap-1.5">' +
+                    '<span class="' + (hasForecastEntry(entry) ? 'status-dot-glow' : 'status-dot-dim') + '"></span>PRE-SESSION' +
+                  '</span>' +
+                '</div>' +
+                buildChartBox('forecast', forecastSrc, entry ? entry.forecastUrl : '', '+ Add Starting Forecast Chart') +
+                '<div class="glass-sub rounded-2xl p-4">' +
+                  '<div class="text-[11px] font-semibold text-muted mb-1.5">HTF Daily Bias, Liquidity Sweeps &amp; Draw on Liquidity</div>' +
+                  '<p class="text-xs sm:text-sm text-ink whitespace-pre-wrap leading-relaxed">' +
+                    (entry && entry.forecastNotes
+                      ? escapeHtml(entry.forecastNotes)
+                      : '<span class="text-muted italic">No pre-session forecast narrative logged for this date yet.</span>') +
+                  '</p>' +
+                '</div>' +
+              '</div>' +
+            '</article>' +
+
+            // Right Panel: Ending Actual (Post-Session Delivery)
+            '<article class="glass-card rounded-3xl p-5 flex flex-col justify-between gap-4">' +
+              '<div class="space-y-3.5">' +
+                '<div class="flex items-center justify-between gap-2">' +
+                  '<div>' +
+                    '<h3 class="text-sm sm:text-base font-bold text-obsidian">Ending Actual</h3>' +
+                    '<p class="text-[11px] text-muted">Post-Session Price Delivery &amp; Pattern Review</p>' +
+                  '</div>' +
+                  '<span class="px-2.5 py-1 rounded-full bg-zinc-950 text-white text-[10px] font-mono font-semibold inline-flex items-center gap-1.5">' +
+                    '<span class="' + (hasActualEntry(entry) ? 'status-dot-glow' : 'status-dot-dim') + '"></span>POST-SESSION' +
+                  '</span>' +
+                '</div>' +
+                buildChartBox('actual', actualSrc, entry ? entry.actualUrl : '', '+ Add Ending Actual Chart') +
+                '<div class="glass-sub rounded-2xl p-4">' +
+                  '<div class="text-[11px] font-semibold text-muted mb-1.5">Post-Session Lessons (CISD, BB &amp; FVG, Volume Imbalance)</div>' +
+                  '<p class="text-xs sm:text-sm text-ink whitespace-pre-wrap leading-relaxed">' +
+                    (entry && entry.actualNotes
+                      ? escapeHtml(entry.actualNotes)
+                      : '<span class="text-muted italic">No post-session delivery review logged for this date yet.</span>') +
+                  '</p>' +
+                '</div>' +
+              '</div>' +
+            '</article>' +
+          '</div>';
+      }
+
+      function syncDaPreview(kind, localImg, remoteUrl) {
+        const dropzone = document.getElementById('da-' + kind + '-dropzone');
+        const wrap = document.getElementById('da-' + kind + '-preview-wrap');
+        const img = document.getElementById('da-' + kind + '-preview-img');
+        const sizeEl = document.getElementById('da-' + kind + '-size');
+        const resolved = resolveChartSource(localImg, remoteUrl);
+
+        if (resolved) {
+          img.src = resolved;
+          dropzone.classList.add('hidden');
+          wrap.classList.remove('hidden');
+          if (localImg) {
+            const kb = Math.round((localImg.length * 3) / 4 / 1024);
+            sizeEl.textContent = kb + ' KB JPEG';
+          } else {
+            sizeEl.textContent = 'URL Snapshot';
+          }
+        } else {
+          img.src = '';
+          dropzone.classList.remove('hidden');
+          wrap.classList.add('hidden');
+          sizeEl.textContent = '';
+        }
+      }
+
+      function populateDailyAnalysisModal(isoDate) {
+        const targetDate = isoDate || state.selectedAnalysisDate || getTodayISO();
+        const existing = state.dailyAnalysis[targetDate] || {};
+
+        document.getElementById('da-date').value = targetDate;
+        document.getElementById('da-accuracy').value = existing.accuracy || 'Pending EOD Review';
+
+        state.pendingForecastImg = existing.forecastImg || null;
+        state.pendingActualImg = existing.actualImg || null;
+
+        document.getElementById('da-forecast-file').value = '';
+        document.getElementById('da-actual-file').value = '';
+        document.getElementById('da-forecast-url').value = existing.forecastUrl || '';
+        document.getElementById('da-actual-url').value = existing.actualUrl || '';
+        document.getElementById('da-forecast-notes').value = existing.forecastNotes || '';
+        document.getElementById('da-actual-notes').value = existing.actualNotes || '';
+
+        syncDaPreview('forecast', state.pendingForecastImg, existing.forecastUrl || '');
+        syncDaPreview('actual', state.pendingActualImg, existing.actualUrl || '');
+      }
+
+      function openDailyAnalysisModal(isoDate) {
+        populateDailyAnalysisModal(isoDate);
+        openModal('modal-daily-analysis');
+      }
+
+      /* =================================================================
          13. HIDDEN SETTINGS RENDERING & JSON BACKUP / RESTORE
          ================================================================= */
       function renderSettings() {
-        const raw = localStorage.getItem(ACCOUNT.STORAGE_KEY) || '[]';
-        const kb = Math.max(1, Math.round(raw.length / 1024));
+        const rawTrades = localStorage.getItem(ACCOUNT.STORAGE_KEY) || '[]';
+        const rawDaily = localStorage.getItem(ACCOUNT.DAILY_ANALYSIS_KEY) || '{}';
+        const kb = Math.max(1, Math.round((rawTrades.length + rawDaily.length) / 1024));
         const closedCount = state.trades.filter(function (t) { return t.status !== 'OPEN'; }).length;
         const openCount = state.trades.length - closedCount;
+        const analysisDays = Object.keys(state.dailyAnalysis).filter(function (k) {
+          return hasForecastEntry(state.dailyAnalysis[k]) || hasActualEntry(state.dailyAnalysis[k]);
+        }).length;
 
         const statsEl = document.getElementById('settings-trade-stats');
         if (statsEl) {
-          statsEl.textContent = state.trades.length + ' saved trades (' + closedCount + ' closed · ' + openCount + ' open) · ' + kb + ' KB stored';
+          statsEl.textContent = state.trades.length + ' trades (' + closedCount + ' closed · ' + openCount + ' open) · ' + analysisDays + ' daily charts · ' + kb + ' KB stored';
         }
 
         // Reset two-step wipe confirmation when entering settings
@@ -2931,7 +3494,8 @@
           app: 'FundedSquad-10K-InstantFlex',
           version: ACCOUNT.VERSION,
           exportedAt: new Date().toISOString(),
-          trades: state.trades
+          trades: state.trades,
+          dailyAnalysis: state.dailyAnalysis
         };
         const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
@@ -2942,7 +3506,8 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-        showToast('Exported ' + state.trades.length + ' trades to JSON');
+        const analysisDays = Object.keys(state.dailyAnalysis).length;
+        showToast('Exported ' + state.trades.length + ' trades & ' + analysisDays + ' analysis days');
       }
 
       function restoreBackupJSON(file) {
@@ -2960,10 +3525,19 @@
             });
             state.trades = sanitized;
             saveTrades();
+
+            let restoredDays = 0;
+            if (parsed && !Array.isArray(parsed) && parsed.dailyAnalysis && typeof parsed.dailyAnalysis === 'object') {
+              state.dailyAnalysis = parsed.dailyAnalysis;
+              saveDailyAnalysis();
+              restoredDays = Object.keys(state.dailyAnalysis).length;
+            }
+
             renderSettings();
             renderOverview();
             renderJournal();
-            showToast('Restored ' + sanitized.length + ' trades successfully');
+            renderDailyAnalysis(false);
+            showToast('Restored ' + sanitized.length + ' trades' + (restoredDays > 0 ? ' & ' + restoredDays + ' analysis days' : ''));
           } catch (err) {
             showToast('Failed to parse JSON backup file', 'error');
           }
@@ -3034,8 +3608,9 @@
           });
         });
 
-        ['modal-setup', 'modal-outcome', 'lightbox-modal'].forEach(function (id) {
+        ['modal-setup', 'modal-outcome', 'modal-daily-analysis', 'lightbox-modal'].forEach(function (id) {
           const modal = document.getElementById(id);
+          if (!modal) return;
           modal.addEventListener('click', function (e) {
             if (e.target === modal) closeModal(id);
           });
@@ -3048,9 +3623,178 @@
         window.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
             closeModal('lightbox-modal');
+            closeModal('modal-daily-analysis');
             closeModal('modal-outcome');
             closeModal('modal-setup');
           }
+        });
+
+        // Daily Analysis Tab Interactions
+        document.getElementById('btn-analysis-prev').addEventListener('click', function () {
+          state.analysisMonth -= 1;
+          if (state.analysisMonth < 0) {
+            state.analysisMonth = 11;
+            state.analysisYear -= 1;
+          }
+          state.pendingAnalysisDeleteDate = null;
+          renderDailyAnalysis(true);
+        });
+
+        document.getElementById('btn-analysis-next').addEventListener('click', function () {
+          state.analysisMonth += 1;
+          if (state.analysisMonth > 11) {
+            state.analysisMonth = 0;
+            state.analysisYear += 1;
+          }
+          state.pendingAnalysisDeleteDate = null;
+          renderDailyAnalysis(true);
+        });
+
+        document.getElementById('btn-analysis-today').addEventListener('click', function () {
+          const now = new Date();
+          state.analysisYear = now.getFullYear();
+          state.analysisMonth = now.getMonth();
+          state.selectedAnalysisDate = getTodayISO();
+          state.pendingAnalysisDeleteDate = null;
+          renderDailyAnalysis(true);
+        });
+
+        document.getElementById('btn-upload-daily-charts').addEventListener('click', function () {
+          openDailyAnalysisModal(state.selectedAnalysisDate || getTodayISO());
+        });
+
+        document.getElementById('analysis-timeline').addEventListener('click', function (e) {
+          const card = e.target.closest('[data-analysis-day]');
+          if (!card) return;
+          state.selectedAnalysisDate = card.dataset.analysisDay;
+          state.pendingAnalysisDeleteDate = null;
+          renderDailyAnalysis(false);
+        });
+
+        document.getElementById('analysis-comparison').addEventListener('click', function (e) {
+          const openBtn = e.target.closest('[data-da-open]');
+          if (openBtn) {
+            openDailyAnalysisModal(openBtn.dataset.daOpen);
+            return;
+          }
+          const zoomBtn = e.target.closest('[data-da-zoom]');
+          if (zoomBtn) {
+            const kind = zoomBtn.dataset.daZoom;
+            const entry = state.dailyAnalysis[state.selectedAnalysisDate];
+            if (!entry) return;
+            const src = kind === 'forecast'
+              ? resolveChartSource(entry.forecastImg, entry.forecastUrl)
+              : resolveChartSource(entry.actualImg, entry.actualUrl);
+            if (src) openLightboxDirect(src, zoomBtn.dataset.daCaption || '');
+            return;
+          }
+          const armDel = e.target.closest('[data-da-arm-del]');
+          if (armDel) {
+            state.pendingAnalysisDeleteDate = armDel.dataset.daArmDel;
+            renderAnalysisComparison();
+            return;
+          }
+          const cancelDel = e.target.closest('[data-da-cancel-del]');
+          if (cancelDel) {
+            state.pendingAnalysisDeleteDate = null;
+            renderAnalysisComparison();
+            return;
+          }
+          const confirmDel = e.target.closest('[data-da-confirm-del]');
+          if (confirmDel) {
+            delete state.dailyAnalysis[confirmDel.dataset.daConfirmDel];
+            state.pendingAnalysisDeleteDate = null;
+            saveDailyAnalysis();
+            renderDailyAnalysis(false);
+            showToast('Daily analysis entry removed');
+          }
+        });
+
+        // Dual-Chart Uploader Modal handlers
+        document.getElementById('da-date').addEventListener('change', function (e) {
+          if (e.target.value) populateDailyAnalysisModal(e.target.value);
+        });
+
+        document.getElementById('da-forecast-file').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          compressImageToJpeg(file, function (compressed) {
+            state.pendingForecastImg = compressed;
+            syncDaPreview('forecast', compressed, document.getElementById('da-forecast-url').value);
+          });
+        });
+
+        document.getElementById('da-forecast-remove').addEventListener('click', function () {
+          state.pendingForecastImg = null;
+          document.getElementById('da-forecast-file').value = '';
+          document.getElementById('da-forecast-url').value = '';
+          syncDaPreview('forecast', null, '');
+        });
+
+        document.getElementById('da-forecast-url').addEventListener('input', function (e) {
+          if (!state.pendingForecastImg) {
+            syncDaPreview('forecast', null, e.target.value);
+          }
+        });
+
+        document.getElementById('da-actual-file').addEventListener('change', function (e) {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          compressImageToJpeg(file, function (compressed) {
+            state.pendingActualImg = compressed;
+            syncDaPreview('actual', compressed, document.getElementById('da-actual-url').value);
+          });
+        });
+
+        document.getElementById('da-actual-remove').addEventListener('click', function () {
+          state.pendingActualImg = null;
+          document.getElementById('da-actual-file').value = '';
+          document.getElementById('da-actual-url').value = '';
+          syncDaPreview('actual', null, '');
+        });
+
+        document.getElementById('da-actual-url').addEventListener('input', function (e) {
+          if (!state.pendingActualImg) {
+            syncDaPreview('actual', null, e.target.value);
+          }
+        });
+
+        document.getElementById('form-daily-analysis').addEventListener('submit', function (e) {
+          e.preventDefault();
+          const dateVal = document.getElementById('da-date').value || getTodayISO();
+          const accuracy = document.getElementById('da-accuracy').value;
+          const forecastUrl = document.getElementById('da-forecast-url').value.trim();
+          const actualUrl = document.getElementById('da-actual-url').value.trim();
+          const forecastNotes = document.getElementById('da-forecast-notes').value.trim();
+          const actualNotes = document.getElementById('da-actual-notes').value.trim();
+
+          const record = {
+            date: dateVal,
+            forecastImg: state.pendingForecastImg,
+            forecastUrl: forecastUrl,
+            forecastNotes: forecastNotes,
+            actualImg: state.pendingActualImg,
+            actualUrl: actualUrl,
+            actualNotes: actualNotes,
+            accuracy: accuracy,
+            updatedAt: new Date().toISOString()
+          };
+
+          if (hasForecastEntry(record) || hasActualEntry(record)) {
+            state.dailyAnalysis[dateVal] = record;
+          } else {
+            delete state.dailyAnalysis[dateVal];
+          }
+          saveDailyAnalysis();
+
+          const parsed = parseISODate(dateVal);
+          state.analysisYear = parsed.getFullYear();
+          state.analysisMonth = parsed.getMonth();
+          state.selectedAnalysisDate = dateVal;
+
+          closeModal('modal-daily-analysis');
+          renderDailyAnalysis(true);
+          showToast('Daily analysis saved for ' + dateVal);
         });
 
         // Step 1 Setup Modal interactions
@@ -3334,10 +4078,13 @@
         initZoomLock();
         initPWA();
         state.trades = loadTrades();
+        state.dailyAnalysis = loadDailyAnalysis();
+        state.selectedAnalysisDate = getTodayISO();
         initNavigation();
         initEvents();
         renderOverview();
         renderJournal();
+        renderDailyAnalysis(false);
         renderChecklist();
         renderCalculator();
       }
