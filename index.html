@@ -1225,7 +1225,7 @@
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-lg sm:text-xl font-bold tracking-tight text-obsidian">Settings &amp; Backup</h2>
-              <span class="px-2 py-0.5 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-mono text-[10px] font-semibold">v2.6.0</span>
+              <button type="button" id="btn-settings-version-pill" title="View full changelogs" class="px-2.5 py-0.5 rounded-full bg-zinc-950 hover:bg-zinc-800 text-white dark:bg-white dark:hover:bg-zinc-200 dark:text-zinc-950 font-mono text-[10px] font-semibold transition-colors cursor-pointer">v2.6.0</button>
             </div>
             <p class="text-xs text-muted mt-1">Firebase cloud backup, offline JSON sync between PC &amp; Android, appearance, and PWA controls.</p>
           </div>
@@ -1450,28 +1450,25 @@
             </div>
 
             <!-- Version & Changelogs Card -->
-            <div class="glass-card rounded-3xl p-5 sm:p-6">
-              <div class="flex items-center justify-between mb-3">
-                <h3 class="text-base font-bold text-obsidian">Version &amp; Changelogs</h3>
-                <span class="font-mono text-xs font-bold text-obsidian">v2.6.0</span>
-              </div>
-              <div class="space-y-3 text-xs">
-                <div class="pb-3 border-b border-zinc-900/8 dark:border-white/10">
-                  <div class="font-mono font-bold text-obsidian">v2.6.0 — Current Release</div>
-                  <ul class="mt-1.5 space-y-1 text-muted list-disc list-inside">
-                    <li>Added Firebase Cloud Backup with Google Sign-In, private per-user Firestore storage, one-tap Cloud Save &amp; Restore, and optional Auto-Backup on Save.</li>
-                    <li>Automatic chart image re-compression keeps screenshots safely under cloud document size limits.</li>
-                  </ul>
-                </div>
-                <div class="pb-3 border-b border-zinc-900/8 dark:border-white/10">
-                  <div class="font-mono font-semibold text-ink">v2.5.0</div>
-                  <p class="text-muted mt-1">Monochromatic Glassmorphic Night Theme, dark Equity Curve, adaptive Bullish/Bearish SVGs, and Daily Analysis monthly chart timeline.</p>
-                </div>
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-2">
                 <div>
-                  <div class="font-mono font-semibold text-ink">v2.4.0</div>
-                  <p class="text-muted mt-1">iOS Liquid Glass dock with spring pill physics, 5-step A+ CISD checklist SVGs, two-step Journal with JPEG compression, and offline PWA support.</p>
+                  <h3 class="text-base font-bold text-obsidian">Version &amp; Changelogs</h3>
+                  <p class="text-xs text-muted mt-0.5">Release history &amp; platform updates</p>
                 </div>
+                <span class="px-2.5 py-1 rounded-full bg-zinc-900/8 dark:bg-white/10 font-mono text-[11px] font-bold text-obsidian shrink-0">v2.6.0</span>
               </div>
+
+              <!-- Compact Preview of Recent Releases (Rendered dynamically) -->
+              <div id="settings-changelog-preview" class="space-y-3 text-xs"></div>
+
+              <button type="button" id="btn-open-changelogs" class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-white/75 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-white dark:border-white/15 text-obsidian text-xs sm:text-sm font-semibold flex items-center justify-between transition-all cursor-pointer">
+                <span class="flex items-center gap-2">
+                  <i class="fa-solid fa-clock-rotate-left text-xs text-muted" aria-hidden="true"></i>
+                  <span>View Full Changelogs</span>
+                </span>
+                <span id="settings-changelog-count" class="text-[11px] font-mono text-muted">7 releases</span>
+              </button>
             </div>
           </div>
         </div>
@@ -1823,6 +1820,37 @@
     </div>
   </div>
 
+  <!-- =================================================================== -->
+  <!-- MODAL 5: FULL CHANGELOGS TIMELINE                                   -->
+  <!-- =================================================================== -->
+  <div id="modal-changelogs" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-changelogs-title">
+    <div class="modal-surface w-full sm:max-w-2xl rounded-t-3xl sm:rounded-3xl max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-zinc-900/10 dark:border-white/10 shrink-0">
+        <div>
+          <div class="flex items-center gap-2">
+            <h3 id="modal-changelogs-title" class="text-base font-bold text-obsidian">Changelogs</h3>
+            <span class="px-2 py-0.5 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-mono text-[10px] font-semibold">v2.6.0</span>
+          </div>
+          <p class="text-xs text-muted mt-0.5">Complete FundedSquad 10K Instant Flex release history</p>
+        </div>
+        <button type="button" data-close-modal="modal-changelogs" class="w-9 h-9 rounded-full bg-zinc-900/5 hover:bg-zinc-900/10 dark:bg-white/10 dark:hover:bg-white/15 flex items-center justify-center text-obsidian cursor-pointer" aria-label="Close changelogs">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <!-- Category Filter Bar -->
+      <div class="px-5 sm:px-6 py-3 border-b border-zinc-900/8 dark:border-white/10 flex items-center gap-1.5 overflow-x-auto shrink-0">
+        <button type="button" data-cl-filter="ALL" class="cl-filter-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 transition-colors cursor-pointer">All Changes</button>
+        <button type="button" data-cl-filter="Added" class="cl-filter-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-white/60 dark:bg-white/8 text-muted hover:text-obsidian transition-colors cursor-pointer">Added</button>
+        <button type="button" data-cl-filter="Improved" class="cl-filter-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-white/60 dark:bg-white/8 text-muted hover:text-obsidian transition-colors cursor-pointer">Improved</button>
+        <button type="button" data-cl-filter="Fixed" class="cl-filter-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap bg-white/60 dark:bg-white/8 text-muted hover:text-obsidian transition-colors cursor-pointer">Fixed</button>
+      </div>
+
+      <!-- Scrollable Release Timeline -->
+      <div id="changelogs-modal-body" class="overflow-y-auto px-5 sm:px-6 py-5 space-y-5"></div>
+    </div>
+  </div>
+
   <!-- Offline Connectivity Indicator -->
   <div id="offline-banner" class="hidden fixed top-3 left-1/2 -translate-x-1/2 z-50 px-3.5 py-1.5 rounded-full bg-zinc-950 dark:bg-zinc-900 dark:border dark:border-white/20 text-white text-xs font-semibold shadow-lg items-center gap-2 whitespace-nowrap">
     <i class="fa-solid fa-wifi text-amber-400 text-[11px]" aria-hidden="true"></i>
@@ -1902,8 +1930,85 @@
         lastJournalTapTime: 0,
         cloudAutoSync: false,
         cloudBusy: false,
-        cloudAutoSyncTimer: null
+        cloudAutoSyncTimer: null,
+        changelogFilter: 'ALL'
       };
+
+      const CHANGELOG_RELEASES = [
+        {
+          version: '2.6.0',
+          date: 'Dec 01, 2026',
+          title: 'Firebase Cloud Backup & Full Changelogs',
+          current: true,
+          items: [
+            { type: 'Added', text: 'Firebase Cloud Backup with Google Sign-In and private per-user Cloud Firestore sync inside Settings & Backup.' },
+            { type: 'Added', text: 'One-tap Cloud Save & Restore syncing trades, chart screenshots, Daily Analysis entries, and theme across Windows PC and Android.' },
+            { type: 'Added', text: 'Optional Auto-Backup on Save toggle for quiet background cloud sync after trade or daily chart updates.' },
+            { type: 'Added', text: 'Interactive Full Changelogs viewer with category filters (All, Added, Improved, Fixed).' },
+            { type: 'Improved', text: 'Automatic chart image re-compression before upload keeps screenshots safely below Firestore document size limits.' },
+            { type: 'Improved', text: 'Updated Service Worker (v2.6.0) to bypass Firebase Auth and Firestore endpoints cleanly.' }
+          ]
+        },
+        {
+          version: '2.5.0',
+          date: 'Nov 30, 2026',
+          title: 'Monochromatic Glassmorphic Night Theme',
+          items: [
+            { type: 'Added', text: 'Full Night Theme featuring animated obsidian monochrome gradients, floating silver ambient orbs, and zero-FOUC startup persistence.' },
+            { type: 'Added', text: 'Quick Moon/Sun theme toggle in the header plus Day/Night selector in Settings & Backup.' },
+            { type: 'Improved', text: 'Adaptive Chart.js Equity Curve gridlines, gradients, tooltips, and Bullish/Bearish inline SVG diagrams across both themes.' }
+          ]
+        },
+        {
+          version: '2.4.2',
+          date: 'Nov 29, 2026',
+          title: 'Daily Analysis Forecast vs. Actual Workspace',
+          items: [
+            { type: 'Added', text: 'Daily Analysis tab with monthly switcher, Days Mapped counter, and horizontal day-wise chart thumbnail strip.' },
+            { type: 'Added', text: 'Glowing Forecast & Actual indicators, side-by-side chart comparison, and fullscreen lightbox zoom.' },
+            { type: 'Added', text: 'Dual-chart uploader supporting browser JPEG compression and smart TradingView snapshot link resolution.' }
+          ]
+        },
+        {
+          version: '2.4.1',
+          date: 'Nov 28, 2026',
+          title: 'Mobile Scrolling & Deployment Hardening',
+          items: [
+            { type: 'Fixed', text: 'Resolved vertical scrolling lock on touch and desktop viewports while preserving multi-touch pinch zoom lock.' },
+            { type: 'Fixed', text: 'Removed conflicting unused esbuild devDependency so Vercel production builds resolve cleanly.' }
+          ]
+        },
+        {
+          version: '2.4.0',
+          date: 'Nov 27, 2026',
+          title: 'iOS Liquid Glass Dock & Offline PWA Shell',
+          items: [
+            { type: 'Added', text: 'Floating iOS Liquid Glass navigation dock with spring-animated sliding pill physics and periodic specular shimmer sweep.' },
+            { type: 'Added', text: 'Hidden Settings & Backup shortcut via double-clicking (PC) or double-tapping (Android) the Journal tab.' },
+            { type: 'Added', text: 'PWA Web App Manifest, Service Worker offline caching, custom monochrome icons, and in-app Install button.' }
+          ]
+        },
+        {
+          version: '2.0.0',
+          date: 'Nov 26, 2026',
+          title: 'A+ Checklist SVGs, XAUUSD Lot Calc & Two-Step Journal',
+          items: [
+            { type: 'Added', text: 'Interactive 5-Step A+ Setup Checklist with toggleable Bullish and Bearish monochrome inline SVG diagrams and 5/5 readiness lock.' },
+            { type: 'Added', text: 'Locked $10,000 / 0.5% ($50) XAUUSD Lot Calculator with 20p/30p/40p presets, custom SL pips, quick cheatsheet, and one-tap copy.' },
+            { type: 'Added', text: 'Two-step Trade Journal (Setup Entry -> Outcome & Chart Review) with automatic JPEG screenshot compression and lightbox viewer.' }
+          ]
+        },
+        {
+          version: '1.0.0',
+          date: 'Nov 25, 2026',
+          title: 'FundedSquad 10K Instant Flex Core Launch',
+          items: [
+            { type: 'Added', text: 'Overview dashboard with Account Balance, $1,430 Monthly Gross Target (70/30 split), 4 Qualifying Days (>=0.5%), and $209 Fees ROI tracker.' },
+            { type: 'Added', text: 'Instant Flex Guardrails tracking 3% ($300) Daily Loss Limit, 5% ($500 / $9,500 static floor) Max Drawdown, and Chart.js Equity Curve.' },
+            { type: 'Added', text: 'Local JSON Export & Restore for offline PC <-> Android ledger transfers with two-step wipe confirmation.' }
+          ]
+        }
+      ];
 
       /* =================================================================
          2B. THEME ENGINE (MONOCHROMATIC DAY / NIGHT GLASSMORPHISM)
@@ -3858,6 +3963,119 @@
         }
         updatePWAInstallUI();
         renderCloudBackupUI();
+        renderChangelogPreview();
+      }
+
+      /* =================================================================
+         13A. CHANGELOGS RENDERER & MODAL CONTROLLER
+         ================================================================= */
+      function getChangelogTagClasses(type) {
+        if (type === 'Added') {
+          return 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950';
+        }
+        if (type === 'Improved') {
+          return 'bg-zinc-900/10 text-obsidian dark:bg-white/15 dark:text-white';
+        }
+        return 'bg-white/80 text-ink border border-zinc-900/15 dark:bg-white/5 dark:text-zinc-200 dark:border-white/15';
+      }
+
+      function renderChangelogPreview() {
+        const container = document.getElementById('settings-changelog-preview');
+        const countEl = document.getElementById('settings-changelog-count');
+        if (countEl) {
+          countEl.textContent = CHANGELOG_RELEASES.length + ' releases';
+        }
+        if (!container) return;
+
+        const latest = CHANGELOG_RELEASES[0];
+        const recent = CHANGELOG_RELEASES.slice(1, 3);
+
+        let html = '';
+        if (latest) {
+          html += '<div class="pb-3 border-b border-zinc-900/8 dark:border-white/10">';
+          html += '<div class="flex items-center justify-between gap-2">';
+          html += '<span class="font-mono font-bold text-obsidian">v' + escapeHtml(latest.version) + ' — ' + escapeHtml(latest.title) + '</span>';
+          html += '<span class="font-mono text-[10px] text-muted shrink-0">' + escapeHtml(latest.date) + '</span>';
+          html += '</div>';
+          html += '<ul class="mt-2 space-y-1.5">';
+          latest.items.slice(0, 3).forEach(function (item) {
+            html += '<li class="flex items-start gap-2 text-muted leading-relaxed">';
+            html += '<span class="mt-0.5 px-1.5 py-0.5 rounded-md font-mono text-[9px] font-semibold uppercase tracking-wide shrink-0 ' + getChangelogTagClasses(item.type) + '">' + escapeHtml(item.type) + '</span>';
+            html += '<span>' + escapeHtml(item.text) + '</span>';
+            html += '</li>';
+          });
+          html += '</ul></div>';
+        }
+
+        recent.forEach(function (rel, idx) {
+          const borderCls = idx < recent.length - 1 ? 'pb-2.5 border-b border-zinc-900/8 dark:border-white/10' : '';
+          html += '<div class="' + borderCls + '">';
+          html += '<div class="flex items-center justify-between gap-2">';
+          html += '<span class="font-mono font-semibold text-ink">v' + escapeHtml(rel.version) + ' · ' + escapeHtml(rel.title) + '</span>';
+          html += '<span class="font-mono text-[10px] text-muted shrink-0">' + escapeHtml(rel.date) + '</span>';
+          html += '</div>';
+          html += '</div>';
+        });
+
+        container.innerHTML = html;
+      }
+
+      function renderChangelogsModal() {
+        const body = document.getElementById('changelogs-modal-body');
+        if (!body) return;
+
+        document.querySelectorAll('.cl-filter-btn').forEach(function (btn) {
+          const active = btn.dataset.clFilter === state.changelogFilter;
+          btn.className = 'cl-filter-btn min-h-[34px] px-3.5 py-1 rounded-full text-xs font-semibold whitespace-nowrap transition-colors cursor-pointer ' + (
+            active
+              ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950'
+              : 'bg-white/60 dark:bg-white/8 text-muted hover:text-obsidian'
+          );
+        });
+
+        const filter = state.changelogFilter;
+        const blocks = [];
+
+        CHANGELOG_RELEASES.forEach(function (rel) {
+          const matching = filter === 'ALL'
+            ? rel.items
+            : rel.items.filter(function (i) { return i.type === filter; });
+          if (matching.length === 0) return;
+
+          let card = '<article class="glass-sub rounded-2xl p-4 sm:p-5 space-y-3">';
+          card += '<div class="flex flex-wrap items-center justify-between gap-2">';
+          card += '<div class="flex items-center gap-2 flex-wrap">';
+          card += '<span class="px-2.5 py-0.5 rounded-full font-mono text-xs font-bold ' + (rel.current ? 'bg-zinc-950 text-white dark:bg-white dark:text-zinc-950' : 'bg-zinc-900/10 dark:bg-white/10 text-obsidian') + '">v' + escapeHtml(rel.version) + '</span>';
+          if (rel.current) {
+            card += '<span class="text-[10px] font-mono font-semibold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">Current</span>';
+          }
+          card += '<h4 class="text-sm font-bold text-obsidian">' + escapeHtml(rel.title) + '</h4>';
+          card += '</div>';
+          card += '<span class="font-mono text-[11px] text-muted">' + escapeHtml(rel.date) + '</span>';
+          card += '</div>';
+
+          card += '<ul class="space-y-2">';
+          matching.forEach(function (item) {
+            card += '<li class="flex items-start gap-2.5 text-xs text-ink leading-relaxed">';
+            card += '<span class="mt-0.5 px-2 py-0.5 rounded-md font-mono text-[10px] font-semibold uppercase tracking-wide shrink-0 ' + getChangelogTagClasses(item.type) + '">' + escapeHtml(item.type) + '</span>';
+            card += '<span class="text-muted">' + escapeHtml(item.text) + '</span>';
+            card += '</li>';
+          });
+          card += '</ul></article>';
+          blocks.push(card);
+        });
+
+        if (blocks.length === 0) {
+          body.innerHTML = '<div class="text-center py-8 text-xs text-muted">No entries match this filter.</div>';
+        } else {
+          body.innerHTML = blocks.join('');
+        }
+      }
+
+      function openChangelogsModal() {
+        state.changelogFilter = 'ALL';
+        renderChangelogsModal();
+        openModal('modal-changelogs');
       }
 
       /* =================================================================
@@ -4258,7 +4476,7 @@
           });
         });
 
-        ['modal-setup', 'modal-outcome', 'modal-daily-analysis', 'lightbox-modal'].forEach(function (id) {
+        ['modal-setup', 'modal-outcome', 'modal-daily-analysis', 'modal-changelogs', 'lightbox-modal'].forEach(function (id) {
           const modal = document.getElementById(id);
           if (!modal) return;
           modal.addEventListener('click', function (e) {
@@ -4273,6 +4491,7 @@
         window.addEventListener('keydown', function (e) {
           if (e.key === 'Escape') {
             closeModal('lightbox-modal');
+            closeModal('modal-changelogs');
             closeModal('modal-daily-analysis');
             closeModal('modal-outcome');
             closeModal('modal-setup');
@@ -4823,6 +5042,22 @@
           }
           renderCloudBackupUI();
         });
+
+        // Changelogs modal & category filter interactions
+        const openChangelogsBtn = document.getElementById('btn-open-changelogs');
+        if (openChangelogsBtn) {
+          openChangelogsBtn.addEventListener('click', openChangelogsModal);
+        }
+        const versionPillBtn = document.getElementById('btn-settings-version-pill');
+        if (versionPillBtn) {
+          versionPillBtn.addEventListener('click', openChangelogsModal);
+        }
+        document.querySelectorAll('.cl-filter-btn').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            state.changelogFilter = btn.dataset.clFilter || 'ALL';
+            renderChangelogsModal();
+          });
+        });
       }
 
       function fallbackCopy(text) {
@@ -4860,6 +5095,7 @@
         renderChecklist();
         renderCalculator();
         renderCloudBackupUI();
+        renderChangelogPreview();
       }
 
       if (document.readyState === 'loading') {
