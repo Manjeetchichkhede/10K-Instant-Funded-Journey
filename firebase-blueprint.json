@@ -1,0 +1,291 @@
+{
+  "entities": {
+    "UserBackupProfile": {
+      "title": "User Backup Profile",
+      "description": "Private per-user cloud backup metadata and sync preferences for FundedSquad 10K Instant Flex.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the account owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Owner email address (strictly private PII).",
+          "minLength": 3,
+          "maxLength": 254
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Display name from Google account.",
+          "maxLength": 120
+        },
+        "theme": {
+          "type": "string",
+          "description": "Preferred Glassmorphic theme mode.",
+          "enum": ["light", "dark"]
+        },
+        "autoSync": {
+          "type": "boolean",
+          "description": "Whether local trade and daily analysis saves automatically trigger cloud backup."
+        },
+        "tradesCount": {
+          "type": "number",
+          "description": "Count of backed-up trade records."
+        },
+        "analysisCount": {
+          "type": "number",
+          "description": "Count of backed-up daily analysis days."
+        },
+        "appVersion": {
+          "type": "string",
+          "description": "Application version string at the time of backup.",
+          "maxLength": 32
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the cloud backup profile was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the latest cloud backup."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "theme",
+        "autoSync",
+        "tradesCount",
+        "analysisCount",
+        "appVersion",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TradeBackup": {
+      "title": "Trade Backup",
+      "description": "Individual XAUUSD FundedSquad 10K Instant Flex trade journal entry.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique trade identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning trader.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "date": {
+          "type": "string",
+          "description": "Trade execution date in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "direction": {
+          "type": "string",
+          "description": "XAUUSD trade direction.",
+          "enum": ["BUY", "SELL"]
+        },
+        "session": {
+          "type": "string",
+          "description": "Trading session label.",
+          "enum": ["London", "New York", "NY PM", "Asia"]
+        },
+        "slPips": {
+          "type": "number",
+          "description": "Stop loss distance in pips."
+        },
+        "lotSize": {
+          "type": "number",
+          "description": "Calculated XAUUSD lot size."
+        },
+        "confluences": {
+          "type": "array",
+          "description": "Fixed 5-element boolean array representing the 5-step A+ checklist."
+        },
+        "entryNotes": {
+          "type": "string",
+          "description": "Pre-trade setup notes.",
+          "maxLength": 4000
+        },
+        "status": {
+          "type": "string",
+          "description": "Trade lifecycle status.",
+          "enum": ["OPEN", "WIN", "LOSS", "BE"]
+        },
+        "netPnl": {
+          "type": "number",
+          "description": "Closed net PnL in USD (null when trade status is OPEN)."
+        },
+        "reviewNotes": {
+          "type": "string",
+          "description": "Post-trade outcome and discipline notes.",
+          "maxLength": 4000
+        },
+        "screenshot": {
+          "type": "string",
+          "description": "Optional compressed JPEG data URL or null (bounded under 350KB).",
+          "maxLength": 350000
+        },
+        "tradeCreatedAt": {
+          "type": "string",
+          "description": "Original client ISO timestamp when trade was logged.",
+          "maxLength": 40
+        },
+        "tradeUpdatedAt": {
+          "type": "string",
+          "description": "Original client ISO timestamp when trade was last edited.",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when backed up."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when backup document was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "ownerId",
+        "date",
+        "direction",
+        "session",
+        "slPips",
+        "lotSize",
+        "confluences",
+        "entryNotes",
+        "status",
+        "netPnl",
+        "reviewNotes",
+        "screenshot",
+        "tradeCreatedAt",
+        "tradeUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyAnalysisBackup": {
+      "title": "Daily Analysis Backup",
+      "description": "Day-by-day Starting Forecast vs Ending Actual visual chart analysis record.",
+      "type": "object",
+      "properties": {
+        "date": {
+          "type": "string",
+          "description": "Analysis calendar date in YYYY-MM-DD format matching document ID.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning trader.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "forecastImg": {
+          "type": "string",
+          "description": "Optional compressed JPEG data URL for Starting Forecast or null (bounded under 350KB).",
+          "maxLength": 350000
+        },
+        "forecastUrl": {
+          "type": "string",
+          "description": "Optional TradingView snapshot or image URL for Starting Forecast.",
+          "maxLength": 2048
+        },
+        "forecastNotes": {
+          "type": "string",
+          "description": "Pre-session narrative and HTF bias notes.",
+          "maxLength": 4000
+        },
+        "actualImg": {
+          "type": "string",
+          "description": "Optional compressed JPEG data URL for Ending Actual or null (bounded under 350KB).",
+          "maxLength": 350000
+        },
+        "actualUrl": {
+          "type": "string",
+          "description": "Optional TradingView snapshot or image URL for Ending Actual.",
+          "maxLength": 2048
+        },
+        "actualNotes": {
+          "type": "string",
+          "description": "Post-session delivery review and lessons.",
+          "maxLength": 4000
+        },
+        "accuracy": {
+          "type": "string",
+          "description": "Forecast accuracy outcome classification.",
+          "enum": [
+            "Pending EOD Review",
+            "Forecast Played Out",
+            "Partial Delivery",
+            "Bias Invalidated"
+          ]
+        },
+        "entryUpdatedAt": {
+          "type": "string",
+          "description": "Original client ISO timestamp when entry was saved.",
+          "maxLength": 40
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when backed up."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when backup document was last updated."
+        }
+      },
+      "required": [
+        "date",
+        "ownerId",
+        "forecastImg",
+        "forecastUrl",
+        "forecastNotes",
+        "actualImg",
+        "actualUrl",
+        "actualNotes",
+        "accuracy",
+        "entryUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserBackupProfile" },
+      "description": "Private per-user cloud backup metadata and parent Master Gate document."
+    },
+    "/users/{userId}/trades/{tradeId}": {
+      "schema": { "$ref": "#/entities/TradeBackup" },
+      "description": "User-scoped subcollection storing individual backed-up XAUUSD trade journal records."
+    },
+    "/users/{userId}/dailyAnalysis/{dateKey}": {
+      "schema": { "$ref": "#/entities/DailyAnalysisBackup" },
+      "description": "User-scoped subcollection storing daily Starting Forecast vs Ending Actual analysis records."
+    }
+  }
+}

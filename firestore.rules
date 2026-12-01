@@ -1,0 +1,397 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // =========================================================================
+    // GLOBAL SAFETY NET (DEFAULT DENY)
+    // =========================================================================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // =========================================================================
+    // GLOBAL HARDENED PRIMITIVES
+    // =========================================================================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isValidDateKey(dateKey) {
+      return dateKey is string && dateKey.size() == 10 && dateKey.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$');
+    }
+
+    function parentProfileOwnedByCaller(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId)) &&
+        get(/databases/$(database)/documents/users/$(userId)).data.uid == request.auth.uid;
+    }
+
+    // =========================================================================
+    // ENTITY VALIDATION BLUEPRINTS (ANTI-UPDATE-GAP)
+    // =========================================================================
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'theme',
+          'autoSync',
+          'tradesCount',
+          'analysisCount',
+          'appVersion',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'theme',
+          'autoSync',
+          'tradesCount',
+          'analysisCount',
+          'appVersion',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == request.auth.uid &&
+        data.uid == userId &&
+        isValidId(data.uid) &&
+        data.email is string &&
+        data.email.size() >= 3 &&
+        data.email.size() <= 254 &&
+        data.displayName is string &&
+        data.displayName.size() <= 120 &&
+        data.theme in ['light', 'dark'] &&
+        data.autoSync is bool &&
+        data.tradesCount is int &&
+        data.tradesCount >= 0 &&
+        data.tradesCount <= 5000 &&
+        data.analysisCount is int &&
+        data.analysisCount >= 0 &&
+        data.analysisCount <= 5000 &&
+        data.appVersion is string &&
+        data.appVersion.size() >= 1 &&
+        data.appVersion.size() <= 32 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidConfluences(list) {
+      return list is list &&
+        list.size() == 5 &&
+        list[0] is bool &&
+        list[1] is bool &&
+        list[2] is bool &&
+        list[3] is bool &&
+        list[4] is bool;
+    }
+
+    function isValidOptionalImage(val) {
+      return val == null || (val is string && val.size() <= 350000);
+    }
+
+    function isValidOptionalPnl(val) {
+      return val == null || (val is number && val >= -100000 && val <= 1000000);
+    }
+
+    function isValidTrade(data, tradeId) {
+      return data.keys().hasAll([
+          'id',
+          'ownerId',
+          'date',
+          'direction',
+          'session',
+          'slPips',
+          'lotSize',
+          'confluences',
+          'entryNotes',
+          'status',
+          'netPnl',
+          'reviewNotes',
+          'screenshot',
+          'tradeCreatedAt',
+          'tradeUpdatedAt',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id',
+          'ownerId',
+          'date',
+          'direction',
+          'session',
+          'slPips',
+          'lotSize',
+          'confluences',
+          'entryNotes',
+          'status',
+          'netPnl',
+          'reviewNotes',
+          'screenshot',
+          'tradeCreatedAt',
+          'tradeUpdatedAt',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.id is string &&
+        data.id == tradeId &&
+        isValidId(data.id) &&
+        data.ownerId is string &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.ownerId) &&
+        isValidDateKey(data.date) &&
+        data.direction in ['BUY', 'SELL'] &&
+        data.session in ['London', 'New York', 'NY PM', 'Asia'] &&
+        data.slPips is number &&
+        data.slPips > 0 &&
+        data.slPips <= 1000 &&
+        data.lotSize is number &&
+        data.lotSize >= 0 &&
+        data.lotSize <= 100 &&
+        isValidConfluences(data.confluences) &&
+        data.entryNotes is string &&
+        data.entryNotes.size() <= 4000 &&
+        data.status in ['OPEN', 'WIN', 'LOSS', 'BE'] &&
+        isValidOptionalPnl(data.netPnl) &&
+        data.reviewNotes is string &&
+        data.reviewNotes.size() <= 4000 &&
+        isValidOptionalImage(data.screenshot) &&
+        data.tradeCreatedAt is string &&
+        data.tradeCreatedAt.size() <= 40 &&
+        data.tradeUpdatedAt is string &&
+        data.tradeUpdatedAt.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidDailyAnalysis(data, dateKey) {
+      return data.keys().hasAll([
+          'date',
+          'ownerId',
+          'forecastImg',
+          'forecastUrl',
+          'forecastNotes',
+          'actualImg',
+          'actualUrl',
+          'actualNotes',
+          'accuracy',
+          'entryUpdatedAt',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'date',
+          'ownerId',
+          'forecastImg',
+          'forecastUrl',
+          'forecastNotes',
+          'actualImg',
+          'actualUrl',
+          'actualNotes',
+          'accuracy',
+          'entryUpdatedAt',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        isValidDateKey(data.date) &&
+        data.date == dateKey &&
+        data.ownerId is string &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.ownerId) &&
+        isValidOptionalImage(data.forecastImg) &&
+        data.forecastUrl is string &&
+        data.forecastUrl.size() <= 2048 &&
+        data.forecastNotes is string &&
+        data.forecastNotes.size() <= 4000 &&
+        isValidOptionalImage(data.actualImg) &&
+        data.actualUrl is string &&
+        data.actualUrl.size() <= 2048 &&
+        data.actualNotes is string &&
+        data.actualNotes.size() <= 4000 &&
+        data.accuracy in [
+          'Pending EOD Review',
+          'Forecast Played Out',
+          'Partial Delivery',
+          'Bias Invalidated'
+        ] &&
+        data.entryUpdatedAt is string &&
+        data.entryUpdatedAt.size() <= 40 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // =========================================================================
+    // COLLECTION: /users/{userId} (PRIVATE PII + MASTER GATE PARENT)
+    // =========================================================================
+    match /users/{userId} {
+      allow get: if isVerifiedOwner(userId) && isValidId(userId);
+      allow list: if false;
+
+      allow create: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedOwner(userId) &&
+        isValidId(userId) &&
+        isValidUserProfile(incoming(), userId) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time && (
+          // Action: Sync full backup metadata
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'email',
+            'displayName',
+            'theme',
+            'autoSync',
+            'tradesCount',
+            'analysisCount',
+            'appVersion',
+            'updatedAt'
+          ]) ||
+          // Action: Toggle auto-sync preference
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'autoSync',
+            'updatedAt'
+          ]) ||
+          // Action: Update theme preference
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'theme',
+            'updatedAt'
+          ])
+        );
+
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId);
+
+      // =======================================================================
+      // SUBCOLLECTION: /users/{userId}/trades/{tradeId}
+      // =======================================================================
+      match /trades/{tradeId} {
+        allow get: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(tradeId) &&
+          (resource == null || existing().ownerId == request.auth.uid);
+
+        allow list: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          existing().ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(tradeId) &&
+          isValidTrade(incoming(), tradeId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentProfileOwnedByCaller(userId);
+
+        allow update: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(tradeId) &&
+          isValidTrade(incoming(), tradeId) &&
+          incoming().id == existing().id &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            // Action: Sync / update trade entry & outcome fields
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'date',
+              'direction',
+              'session',
+              'slPips',
+              'lotSize',
+              'confluences',
+              'entryNotes',
+              'status',
+              'netPnl',
+              'reviewNotes',
+              'screenshot',
+              'tradeCreatedAt',
+              'tradeUpdatedAt',
+              'updatedAt'
+            ])
+          ) &&
+          parentProfileOwnedByCaller(userId);
+
+        allow delete: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidId(tradeId) &&
+          existing().ownerId == request.auth.uid &&
+          parentProfileOwnedByCaller(userId);
+      }
+
+      // =======================================================================
+      // SUBCOLLECTION: /users/{userId}/dailyAnalysis/{dateKey}
+      // =======================================================================
+      match /dailyAnalysis/{dateKey} {
+        allow get: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidDateKey(dateKey) &&
+          (resource == null || existing().ownerId == request.auth.uid);
+
+        allow list: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          existing().ownerId == request.auth.uid;
+
+        allow create: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidDateKey(dateKey) &&
+          isValidDailyAnalysis(incoming(), dateKey) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          parentProfileOwnedByCaller(userId);
+
+        allow update: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidDateKey(dateKey) &&
+          isValidDailyAnalysis(incoming(), dateKey) &&
+          incoming().date == existing().date &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time && (
+            // Action: Sync / update forecast and actual chart analysis
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'forecastImg',
+              'forecastUrl',
+              'forecastNotes',
+              'actualImg',
+              'actualUrl',
+              'actualNotes',
+              'accuracy',
+              'entryUpdatedAt',
+              'updatedAt'
+            ])
+          ) &&
+          parentProfileOwnedByCaller(userId);
+
+        allow delete: if isVerifiedOwner(userId) &&
+          isValidId(userId) &&
+          isValidDateKey(dateKey) &&
+          existing().ownerId == request.auth.uid &&
+          parentProfileOwnedByCaller(userId);
+      }
+    }
+  }
+}

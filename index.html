@@ -1225,9 +1225,9 @@
           <div>
             <div class="flex items-center gap-2">
               <h2 class="text-lg sm:text-xl font-bold tracking-tight text-obsidian">Settings &amp; Backup</h2>
-              <span class="px-2 py-0.5 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-mono text-[10px] font-semibold">v2.5.0</span>
+              <span class="px-2 py-0.5 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-mono text-[10px] font-semibold">v2.6.0</span>
             </div>
-            <p class="text-xs text-muted mt-1">Offline backup sync between PC &amp; Android, appearance, PWA install, and storage controls.</p>
+            <p class="text-xs text-muted mt-1">Firebase cloud backup, offline JSON sync between PC &amp; Android, appearance, and PWA controls.</p>
           </div>
           <button type="button" id="btn-back-journal" class="min-h-[42px] px-4 py-2 rounded-2xl bg-white/75 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-white dark:border-white/15 text-xs font-semibold text-obsidian inline-flex items-center justify-center gap-2 transition-colors self-start sm:self-auto cursor-pointer">
             <i class="fa-solid fa-arrow-left text-[11px]" aria-hidden="true"></i>
@@ -1236,63 +1236,168 @@
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <!-- Data Backup & Reset Card -->
-          <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="text-base font-bold text-obsidian">Local Ledger &amp; Sync</h3>
-                <p id="settings-trade-stats" class="text-xs font-mono tabular-nums text-muted mt-0.5">0 saved trades · 0 KB stored</p>
+          <!-- Left Column: Firebase Cloud Backup + Local Ledger & JSON Sync -->
+          <div class="space-y-5">
+            <!-- Firebase Cloud Backup Card -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-4">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <h3 class="text-base font-bold text-obsidian">Firebase Cloud Backup</h3>
+                  <p id="cloud-status-subtitle" class="text-xs text-muted mt-0.5">Sign in with Google to save &amp; restore across devices</p>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-zinc-900/8 dark:bg-white/10 text-obsidian flex items-center justify-center shrink-0">
+                  <i id="cloud-header-icon" class="fa-solid fa-cloud-arrow-up text-sm" aria-hidden="true"></i>
+                </div>
               </div>
-              <div class="w-10 h-10 rounded-2xl bg-zinc-900/8 dark:bg-white/10 text-obsidian flex items-center justify-center">
-                <i class="fa-solid fa-database text-sm" aria-hidden="true"></i>
-              </div>
-            </div>
 
-            <div class="space-y-3">
-              <!-- Export Backup JSON -->
-              <button type="button" id="btn-export-json" class="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 active:scale-[0.99] text-white dark:text-zinc-950 text-sm font-semibold flex items-center justify-between transition-all cursor-pointer">
-                <span class="flex items-center gap-2.5">
-                  <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
-                  <span>Export Backup (JSON)</span>
-                </span>
-                <span class="text-[11px] font-mono text-zinc-400 dark:text-zinc-600">.json</span>
-              </button>
-
-              <!-- Restore from Backup (.json) -->
-              <label for="input-restore-json" class="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-white/75 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-white dark:border-white/15 text-obsidian text-sm font-semibold flex items-center justify-between transition-all cursor-pointer">
-                <span class="flex items-center gap-2.5">
-                  <i class="fa-solid fa-upload text-xs" aria-hidden="true"></i>
-                  <span>Restore from Backup (.json)</span>
-                </span>
-                <span class="text-[11px] font-mono text-muted">PC ↔ Android</span>
-                <input id="input-restore-json" type="file" accept=".json,application/json" class="hidden" />
-              </label>
-            </div>
-
-            <!-- Two-Step Clear All Trades Reset -->
-            <div class="pt-4 border-t border-zinc-900/10 dark:border-white/10">
-              <div class="text-xs font-semibold text-obsidian mb-2">Danger Zone</div>
-              <div id="clear-trades-step1">
-                <button type="button" id="btn-clear-arm" class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/15 dark:hover:bg-rose-500/25 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer">
-                  <i class="fa-solid fa-trash-can text-xs" aria-hidden="true"></i>
-                  <span>Clear All Trades</span>
+              <!-- Signed-Out View -->
+              <div id="cloud-signed-out" class="space-y-3">
+                <div class="glass-sub rounded-2xl p-3.5 text-xs text-muted leading-relaxed">
+                  Back up your <strong class="text-obsidian">XAUUSD trades</strong>, compressed <strong class="text-obsidian">chart screenshots</strong>, <strong class="text-obsidian">Daily Analysis</strong> entries, and theme privately to Cloud Firestore under your Google account.
+                </div>
+                <button type="button" id="btn-cloud-signin" class="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 active:scale-[0.99] text-white dark:text-zinc-950 text-sm font-semibold flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xs">
+                  <i class="fa-brands fa-google text-xs" aria-hidden="true"></i>
+                  <span>Sign in with Google</span>
                 </button>
               </div>
-              <div id="clear-trades-step2" class="hidden space-y-2">
-                <p class="text-xs text-rose-700 dark:text-rose-400 font-medium">This permanently deletes all logged trades and chart screenshots from this device.</p>
-                <div class="grid grid-cols-2 gap-2.5">
-                  <button type="button" id="btn-clear-cancel" class="min-h-[44px] px-4 py-2 rounded-2xl bg-white/80 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-white dark:border-white/15 text-xs font-semibold text-obsidian cursor-pointer">
-                    Cancel
+
+              <!-- Signed-In View -->
+              <div id="cloud-signed-in" class="hidden space-y-3.5">
+                <!-- Account Row -->
+                <div class="glass-sub rounded-2xl p-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <div id="cloud-user-avatar" class="w-9 h-9 rounded-full bg-zinc-950 text-white dark:bg-white dark:text-zinc-950 font-mono text-xs font-bold flex items-center justify-center shrink-0 overflow-hidden border border-white/25">
+                      TR
+                    </div>
+                    <div class="min-w-0">
+                      <div id="cloud-user-name" class="text-xs font-bold text-obsidian truncate">Trader</div>
+                      <div id="cloud-user-email" class="text-[11px] font-mono text-muted truncate">user@example.com</div>
+                    </div>
+                  </div>
+                  <button type="button" id="btn-cloud-signout" class="min-h-[34px] px-3 py-1.5 rounded-xl bg-white/75 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-white dark:border-white/15 text-[11px] font-semibold text-obsidian whitespace-nowrap transition-colors cursor-pointer shrink-0">
+                    Sign Out
                   </button>
-                  <button type="button" id="btn-clear-confirm" class="min-h-[44px] px-4 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">
-                    Confirm Wipe
+                </div>
+
+                <!-- Last Cloud Snapshot Summary -->
+                <div class="glass-sub rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="text-[11px] font-medium text-muted">Latest Cloud Snapshot</div>
+                    <div id="cloud-snapshot-summary" class="text-xs font-mono font-semibold tabular-nums text-obsidian mt-0.5">No cloud backup saved yet</div>
+                    <div id="cloud-snapshot-time" class="text-[11px] font-mono text-muted mt-0.5">—</div>
+                  </div>
+                  <button type="button" id="btn-cloud-refresh" title="Refresh cloud snapshot" aria-label="Refresh cloud snapshot" class="w-9 h-9 rounded-xl bg-white/75 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-white dark:border-white/15 text-muted hover:text-obsidian flex items-center justify-center transition-colors cursor-pointer shrink-0">
+                    <i class="fa-solid fa-arrows-rotate text-xs" aria-hidden="true"></i>
                   </button>
+                </div>
+
+                <!-- Save / Restore Actions -->
+                <div class="space-y-2.5">
+                  <button type="button" id="btn-cloud-save" class="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 active:scale-[0.99] text-white dark:text-zinc-950 text-sm font-semibold flex items-center justify-between transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                    <span class="flex items-center gap-2.5">
+                      <i id="cloud-save-icon" class="fa-solid fa-cloud-arrow-up text-xs" aria-hidden="true"></i>
+                      <span id="cloud-save-label">Save Backup to Cloud</span>
+                    </span>
+                    <span class="text-[11px] font-mono text-zinc-400 dark:text-zinc-600">Firestore</span>
+                  </button>
+
+                  <div id="cloud-restore-step1">
+                    <button type="button" id="btn-cloud-restore-arm" class="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-white/75 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-white dark:border-white/15 text-obsidian text-sm font-semibold flex items-center justify-between transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed">
+                      <span class="flex items-center gap-2.5">
+                        <i class="fa-solid fa-cloud-arrow-down text-xs" aria-hidden="true"></i>
+                        <span>Restore from Cloud</span>
+                      </span>
+                      <span class="text-[11px] font-mono text-muted">Sync Down</span>
+                    </button>
+                  </div>
+
+                  <div id="cloud-restore-step2" class="hidden rounded-2xl bg-white/70 dark:bg-white/8 border border-white dark:border-white/15 p-3 space-y-2.5">
+                    <p class="text-xs text-ink font-medium">Replace this device's local trades &amp; daily charts with your saved Firebase Cloud backup?</p>
+                    <div class="grid grid-cols-2 gap-2">
+                      <button type="button" id="btn-cloud-restore-cancel" class="min-h-[40px] px-3 py-2 rounded-xl bg-white/80 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-white dark:border-white/15 text-xs font-semibold text-obsidian cursor-pointer">
+                        Cancel
+                      </button>
+                      <button type="button" id="btn-cloud-restore-confirm" class="min-h-[40px] px-3 py-2 rounded-xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 text-white dark:text-zinc-950 text-xs font-semibold cursor-pointer">
+                        Confirm Restore
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Auto-Backup on Save Toggle -->
+                <div class="pt-3 border-t border-zinc-900/10 dark:border-white/10 flex items-center justify-between gap-3">
+                  <div>
+                    <div class="text-xs font-semibold text-obsidian">Auto-Backup on Save</div>
+                    <div class="text-[11px] text-muted mt-0.5">Quietly sync to Firebase after trade or chart updates</div>
+                  </div>
+                  <button type="button" id="btn-cloud-autosync" role="switch" aria-checked="false" aria-label="Toggle Auto-Backup on Save" class="relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-zinc-900/15 dark:bg-white/15 transition-colors cursor-pointer">
+                    <span id="cloud-autosync-knob" class="inline-block h-4 w-4 transform rounded-full bg-white shadow-xs transition-transform translate-x-1"></span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Inline Cloud Feedback Banner (Errors / Info) -->
+              <div id="cloud-feedback-box" class="hidden rounded-2xl px-3.5 py-2.5 text-xs font-medium"></div>
+            </div>
+
+            <!-- Data Backup & Reset Card -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 space-y-5">
+              <div class="flex items-center justify-between">
+                <div>
+                  <h3 class="text-base font-bold text-obsidian">Local Ledger &amp; JSON Backup</h3>
+                  <p id="settings-trade-stats" class="text-xs font-mono tabular-nums text-muted mt-0.5">0 saved trades · 0 KB stored</p>
+                </div>
+                <div class="w-10 h-10 rounded-2xl bg-zinc-900/8 dark:bg-white/10 text-obsidian flex items-center justify-center">
+                  <i class="fa-solid fa-database text-sm" aria-hidden="true"></i>
+                </div>
+              </div>
+
+              <div class="space-y-3">
+                <!-- Export Backup JSON -->
+                <button type="button" id="btn-export-json" class="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-200 active:scale-[0.99] text-white dark:text-zinc-950 text-sm font-semibold flex items-center justify-between transition-all cursor-pointer">
+                  <span class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-download text-xs" aria-hidden="true"></i>
+                    <span>Export Backup (JSON)</span>
+                  </span>
+                  <span class="text-[11px] font-mono text-zinc-400 dark:text-zinc-600">.json</span>
+                </button>
+
+                <!-- Restore from Backup (.json) -->
+                <label for="input-restore-json" class="w-full min-h-[48px] px-4 py-3 rounded-2xl bg-white/75 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-white dark:border-white/15 text-obsidian text-sm font-semibold flex items-center justify-between transition-all cursor-pointer">
+                  <span class="flex items-center gap-2.5">
+                    <i class="fa-solid fa-upload text-xs" aria-hidden="true"></i>
+                    <span>Restore from Backup (.json)</span>
+                  </span>
+                  <span class="text-[11px] font-mono text-muted">PC ↔ Android</span>
+                  <input id="input-restore-json" type="file" accept=".json,application/json" class="hidden" />
+                </label>
+              </div>
+
+              <!-- Two-Step Clear All Trades Reset -->
+              <div class="pt-4 border-t border-zinc-900/10 dark:border-white/10">
+                <div class="text-xs font-semibold text-obsidian mb-2">Danger Zone</div>
+                <div id="clear-trades-step1">
+                  <button type="button" id="btn-clear-arm" class="w-full min-h-[44px] px-4 py-2.5 rounded-2xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/15 dark:hover:bg-rose-500/25 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer">
+                    <i class="fa-solid fa-trash-can text-xs" aria-hidden="true"></i>
+                    <span>Clear All Trades</span>
+                  </button>
+                </div>
+                <div id="clear-trades-step2" class="hidden space-y-2">
+                  <p class="text-xs text-rose-700 dark:text-rose-400 font-medium">This permanently deletes all logged trades and chart screenshots from this device.</p>
+                  <div class="grid grid-cols-2 gap-2.5">
+                    <button type="button" id="btn-clear-cancel" class="min-h-[44px] px-4 py-2 rounded-2xl bg-white/80 hover:bg-white dark:bg-white/10 dark:hover:bg-white/15 border border-white dark:border-white/15 text-xs font-semibold text-obsidian cursor-pointer">
+                      Cancel
+                    </button>
+                    <button type="button" id="btn-clear-confirm" class="min-h-[44px] px-4 py-2 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold cursor-pointer">
+                      Confirm Wipe
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          <!-- Appearance, PWA Install & Version / Changelog Card -->
+          <!-- Right Column: Appearance, PWA Install & Version / Changelog Card -->
           <div class="space-y-5">
             <!-- Appearance Mode Selector -->
             <div class="glass-card rounded-3xl p-5 sm:p-6">
@@ -1348,15 +1453,19 @@
             <div class="glass-card rounded-3xl p-5 sm:p-6">
               <div class="flex items-center justify-between mb-3">
                 <h3 class="text-base font-bold text-obsidian">Version &amp; Changelogs</h3>
-                <span class="font-mono text-xs font-bold text-obsidian">v2.5.0</span>
+                <span class="font-mono text-xs font-bold text-obsidian">v2.6.0</span>
               </div>
               <div class="space-y-3 text-xs">
                 <div class="pb-3 border-b border-zinc-900/8 dark:border-white/10">
-                  <div class="font-mono font-bold text-obsidian">v2.5.0 — Current Release</div>
+                  <div class="font-mono font-bold text-obsidian">v2.6.0 — Current Release</div>
                   <ul class="mt-1.5 space-y-1 text-muted list-disc list-inside">
-                    <li>Added Monochromatic Glassmorphic Night Theme with animated obsidian gradient, ambient silver orbs, dark Equity Curve, and adaptive Bullish/Bearish SVG diagrams.</li>
-                    <li>Added Daily Analysis tab with monthly chart timeline, glowing Forecast/Actual indicators, and side-by-side comparison.</li>
+                    <li>Added Firebase Cloud Backup with Google Sign-In, private per-user Firestore storage, one-tap Cloud Save &amp; Restore, and optional Auto-Backup on Save.</li>
+                    <li>Automatic chart image re-compression keeps screenshots safely under cloud document size limits.</li>
                   </ul>
+                </div>
+                <div class="pb-3 border-b border-zinc-900/8 dark:border-white/10">
+                  <div class="font-mono font-semibold text-ink">v2.5.0</div>
+                  <p class="text-muted mt-1">Monochromatic Glassmorphic Night Theme, dark Equity Curve, adaptive Bullish/Bearish SVGs, and Daily Analysis monthly chart timeline.</p>
                 </div>
                 <div>
                   <div class="font-mono font-semibold text-ink">v2.4.0</div>
@@ -1759,7 +1868,8 @@
         STORAGE_KEY: 'fundedsquad_10k_flex_trades_v2',
         DAILY_ANALYSIS_KEY: 'fundedsquad_10k_flex_daily_analysis_v1',
         THEME_KEY: 'fundedsquad_10k_flex_theme_v1',
-        VERSION: '2.5.0'
+        CLOUD_AUTOSYNC_KEY: 'fundedsquad_10k_flex_cloud_autosync_v1',
+        VERSION: '2.6.0'
       };
 
       /* =================================================================
@@ -1789,7 +1899,10 @@
         pendingDeleteId: null,
         equityChart: null,
         deferredInstallPrompt: null,
-        lastJournalTapTime: 0
+        lastJournalTapTime: 0,
+        cloudAutoSync: false,
+        cloudBusy: false,
+        cloudAutoSyncTimer: null
       };
 
       /* =================================================================
@@ -2028,12 +2141,13 @@
         }
       }
 
-      function saveTrades() {
+      function saveTrades(skipCloudSync) {
         try {
           localStorage.setItem(ACCOUNT.STORAGE_KEY, JSON.stringify(state.trades));
         } catch (err) {
           showToast('Storage full — export backup or remove old charts', 'error');
         }
+        if (!skipCloudSync) scheduleAutoCloudBackup();
       }
 
       function loadDailyAnalysis() {
@@ -2047,12 +2161,13 @@
         }
       }
 
-      function saveDailyAnalysis() {
+      function saveDailyAnalysis(skipCloudSync) {
         try {
           localStorage.setItem(ACCOUNT.DAILY_ANALYSIS_KEY, JSON.stringify(state.dailyAnalysis));
         } catch (err) {
           showToast('Storage full — export backup or clear older charts', 'error');
         }
+        if (!skipCloudSync) scheduleAutoCloudBackup();
       }
 
       function resolveChartSource(localDataUrl, remoteUrl) {
@@ -3732,10 +3847,275 @@
           statsEl.textContent = state.trades.length + ' trades (' + closedCount + ' closed · ' + openCount + ' open) · ' + analysisDays + ' daily charts · ' + kb + ' KB stored';
         }
 
-        // Reset two-step wipe confirmation when entering settings
+        // Reset two-step wipe & cloud restore confirmations when entering settings
         document.getElementById('clear-trades-step1').classList.remove('hidden');
         document.getElementById('clear-trades-step2').classList.add('hidden');
+        const restoreStep1 = document.getElementById('cloud-restore-step1');
+        const restoreStep2 = document.getElementById('cloud-restore-step2');
+        if (restoreStep1 && restoreStep2) {
+          restoreStep1.classList.remove('hidden');
+          restoreStep2.classList.add('hidden');
+        }
         updatePWAInstallUI();
+        renderCloudBackupUI();
+      }
+
+      /* =================================================================
+         13B. FIREBASE CLOUD BACKUP CONTROLLER
+         ================================================================= */
+      function loadCloudAutoSyncPref() {
+        try {
+          return localStorage.getItem(ACCOUNT.CLOUD_AUTOSYNC_KEY) === 'true';
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function saveCloudAutoSyncPref(val) {
+        state.cloudAutoSync = Boolean(val);
+        try {
+          localStorage.setItem(ACCOUNT.CLOUD_AUTOSYNC_KEY, state.cloudAutoSync ? 'true' : 'false');
+        } catch (e) {}
+      }
+
+      function formatCloudTimestamp(iso) {
+        if (!iso) return 'Not backed up yet';
+        const d = new Date(iso);
+        if (isNaN(d.getTime())) return 'Saved recently';
+        return d.toLocaleString(undefined, {
+          month: 'short',
+          day: 'numeric',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+
+      function showCloudFeedback(message, tone) {
+        const box = document.getElementById('cloud-feedback-box');
+        if (!box) return;
+        if (!message) {
+          box.classList.add('hidden');
+          box.textContent = '';
+          return;
+        }
+        box.classList.remove('hidden');
+        if (tone === 'error') {
+          box.className = 'rounded-2xl px-3.5 py-2.5 text-xs font-medium bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-700 dark:text-rose-300';
+        } else if (tone === 'success') {
+          box.className = 'rounded-2xl px-3.5 py-2.5 text-xs font-medium bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-800 dark:text-emerald-300';
+        } else {
+          box.className = 'rounded-2xl px-3.5 py-2.5 text-xs font-medium bg-white/70 dark:bg-white/8 border border-white dark:border-white/15 text-ink';
+        }
+        box.textContent = message;
+      }
+
+      function extractCloudErrorMessage(err) {
+        if (!err) return 'Cloud sync failed. Please try again.';
+        const raw = err.message || String(err);
+        if (raw.includes('popup-closed-by-user')) return 'Google sign-in popup was closed before completing.';
+        if (raw.includes('popup-blocked')) return 'Popup was blocked by your browser. Please allow popups and try again.';
+        if (raw.includes('offline') || raw.includes('network-request-failed')) return 'You appear to be offline. Reconnect to sync with Firebase.';
+        try {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.error) {
+            if (parsed.error.includes('permission') || parsed.error.includes('insufficient')) {
+              return 'Permission denied by Firestore security rules. Please sign out and sign in again.';
+            }
+            return parsed.error;
+          }
+        } catch (e) {}
+        return raw.length > 160 ? raw.slice(0, 160) + '…' : raw;
+      }
+
+      function setCloudBusy(busy, labelText) {
+        state.cloudBusy = busy;
+        const saveBtn = document.getElementById('btn-cloud-save');
+        const saveIcon = document.getElementById('cloud-save-icon');
+        const saveLabel = document.getElementById('cloud-save-label');
+        const restoreBtn = document.getElementById('btn-cloud-restore-arm');
+        const signinBtn = document.getElementById('btn-cloud-signin');
+        if (saveBtn) saveBtn.disabled = busy;
+        if (restoreBtn) restoreBtn.disabled = busy;
+        if (signinBtn) signinBtn.disabled = busy;
+        if (saveIcon) {
+          saveIcon.className = busy
+            ? 'fa-solid fa-spinner fa-spin text-xs'
+            : 'fa-solid fa-cloud-arrow-up text-xs';
+        }
+        if (saveLabel) {
+          saveLabel.textContent = busy ? (labelText || 'Syncing to Cloud…') : 'Save Backup to Cloud';
+        }
+      }
+
+      function syncCloudAutoSyncToggleUI() {
+        const btn = document.getElementById('btn-cloud-autosync');
+        const knob = document.getElementById('cloud-autosync-knob');
+        if (!btn || !knob) return;
+        const on = Boolean(state.cloudAutoSync);
+        btn.setAttribute('aria-checked', on ? 'true' : 'false');
+        btn.className = 'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors cursor-pointer ' + (
+          on ? 'bg-zinc-950 dark:bg-white' : 'bg-zinc-900/15 dark:bg-white/15'
+        );
+        knob.className = 'inline-block h-4 w-4 transform rounded-full shadow-xs transition-transform ' + (
+          on
+            ? 'translate-x-6 bg-white dark:bg-zinc-950'
+            : 'translate-x-1 bg-white dark:bg-zinc-300'
+        );
+      }
+
+      function renderCloudBackupUI() {
+        const cloud = window.FundedSquadCloud;
+        const signedOutEl = document.getElementById('cloud-signed-out');
+        const signedInEl = document.getElementById('cloud-signed-in');
+        const subtitleEl = document.getElementById('cloud-status-subtitle');
+        const headerIcon = document.getElementById('cloud-header-icon');
+        if (!signedOutEl || !signedInEl) return;
+
+        const user = cloud ? cloud.getUser() : null;
+        const meta = cloud ? cloud.getMeta() : null;
+
+        if (!user) {
+          signedOutEl.classList.remove('hidden');
+          signedInEl.classList.add('hidden');
+          if (subtitleEl) subtitleEl.textContent = 'Sign in with Google to save & restore across devices';
+          if (headerIcon) headerIcon.className = 'fa-solid fa-cloud-arrow-up text-sm';
+          return;
+        }
+
+        signedOutEl.classList.add('hidden');
+        signedInEl.classList.remove('hidden');
+        if (subtitleEl) {
+          subtitleEl.textContent = meta && meta.exists
+            ? 'Connected · Private Firestore cloud sync active'
+            : 'Connected · Ready for your first cloud backup';
+        }
+        if (headerIcon) headerIcon.className = 'fa-solid fa-cloud text-sm text-emerald-600 dark:text-emerald-400';
+
+        const nameEl = document.getElementById('cloud-user-name');
+        const emailEl = document.getElementById('cloud-user-email');
+        const avatarEl = document.getElementById('cloud-user-avatar');
+        if (nameEl) nameEl.textContent = user.displayName || 'Trader';
+        if (emailEl) emailEl.textContent = user.email || '';
+        if (avatarEl) {
+          if (user.photoURL) {
+            avatarEl.innerHTML = '<img src="' + escapeHtml(user.photoURL) + '" alt="" class="w-full h-full object-cover" referrerpolicy="no-referrer" />';
+          } else {
+            const initials = (user.displayName || user.email || 'TR').slice(0, 2).toUpperCase();
+            avatarEl.textContent = initials;
+          }
+        }
+
+        const summaryEl = document.getElementById('cloud-snapshot-summary');
+        const timeEl = document.getElementById('cloud-snapshot-time');
+        if (summaryEl && timeEl) {
+          if (meta && meta.exists) {
+            summaryEl.textContent = meta.tradesCount + ' trades · ' + meta.analysisCount + ' daily charts';
+            timeEl.textContent = 'Last saved: ' + formatCloudTimestamp(meta.updatedAtIso);
+          } else {
+            summaryEl.textContent = 'No cloud backup saved yet';
+            timeEl.textContent = 'Tap "Save Backup to Cloud" to create your first snapshot';
+          }
+        }
+
+        syncCloudAutoSyncToggleUI();
+      }
+
+      async function handleCloudSave(silent) {
+        const cloud = window.FundedSquadCloud;
+        if (!cloud || !cloud.getUser()) {
+          if (!silent) showToast('Sign in with Google first', 'error');
+          return;
+        }
+        if (state.cloudBusy) return;
+        if (!silent) showCloudFeedback('', 'info');
+        setCloudBusy(true, silent ? 'Auto-syncing…' : 'Saving to Firebase…');
+        try {
+          const result = await cloud.saveBackup({
+            trades: state.trades,
+            dailyAnalysis: state.dailyAnalysis,
+            theme: state.theme,
+            autoSync: state.cloudAutoSync,
+            appVersion: ACCOUNT.VERSION
+          });
+          renderCloudBackupUI();
+          const warnNote = result.omittedImages > 0
+            ? ' (' + result.omittedImages + ' oversized image skipped)'
+            : '';
+          if (!silent) {
+            showCloudFeedback('Backed up ' + result.tradesCount + ' trades & ' + result.analysisCount + ' daily charts to Firebase.' + warnNote, 'success');
+            showToast('Cloud backup saved to Firebase');
+          }
+        } catch (err) {
+          const msg = extractCloudErrorMessage(err);
+          if (!silent) {
+            showCloudFeedback(msg, 'error');
+            showToast('Cloud backup failed', 'error');
+          }
+        } finally {
+          setCloudBusy(false);
+        }
+      }
+
+      async function handleCloudRestore() {
+        const cloud = window.FundedSquadCloud;
+        if (!cloud || !cloud.getUser()) {
+          showToast('Sign in with Google first', 'error');
+          return;
+        }
+        if (state.cloudBusy) return;
+        showCloudFeedback('', 'info');
+        setCloudBusy(true, 'Restoring from Firebase…');
+        try {
+          const result = await cloud.restoreBackup();
+          document.getElementById('cloud-restore-step2').classList.add('hidden');
+          document.getElementById('cloud-restore-step1').classList.remove('hidden');
+
+          if (!result.exists) {
+            showCloudFeedback('No cloud backup was found for this Google account yet.', 'info');
+            showToast('No cloud backup found', 'error');
+            return;
+          }
+
+          state.trades = Array.isArray(result.trades) ? result.trades : [];
+          state.dailyAnalysis = result.dailyAnalysis && typeof result.dailyAnalysis === 'object' ? result.dailyAnalysis : {};
+          saveTrades(true);
+          saveDailyAnalysis(true);
+
+          if (typeof result.autoSync === 'boolean') {
+            saveCloudAutoSyncPref(result.autoSync);
+          }
+          if (result.theme === 'dark' || result.theme === 'light') {
+            applyTheme(result.theme, true, false);
+          }
+
+          renderSettings();
+          renderOverview();
+          renderJournal();
+          renderDailyAnalysis(false);
+          renderChecklist();
+          renderCalculator();
+
+          const analysisDays = Object.keys(state.dailyAnalysis).length;
+          showCloudFeedback('Restored ' + state.trades.length + ' trades & ' + analysisDays + ' daily charts from Firebase.', 'success');
+          showToast('Restored ' + state.trades.length + ' trades from cloud');
+        } catch (err) {
+          const msg = extractCloudErrorMessage(err);
+          showCloudFeedback(msg, 'error');
+          showToast('Cloud restore failed', 'error');
+        } finally {
+          setCloudBusy(false);
+        }
+      }
+
+      function scheduleAutoCloudBackup() {
+        if (!state.cloudAutoSync) return;
+        const cloud = window.FundedSquadCloud;
+        if (!cloud || !cloud.getUser()) return;
+        clearTimeout(state.cloudAutoSyncTimer);
+        state.cloudAutoSyncTimer = setTimeout(function () {
+          handleCloudSave(true);
+        }, 1800);
       }
 
       function exportBackupJSON() {
@@ -4323,6 +4703,126 @@
           renderJournal();
           showToast('All trades cleared — balance reset to $10,000');
         });
+
+        // Firebase Cloud Backup interactions
+        const cloudSignInBtn = document.getElementById('btn-cloud-signin');
+        if (cloudSignInBtn) {
+          cloudSignInBtn.addEventListener('click', async function () {
+            const cloud = window.FundedSquadCloud;
+            if (!cloud) {
+              showCloudFeedback('Firebase module is still loading. Please try again in a moment.', 'error');
+              return;
+            }
+            showCloudFeedback('', 'info');
+            setCloudBusy(true, 'Signing in…');
+            try {
+              const user = await cloud.signInWithGoogle();
+              renderCloudBackupUI();
+              showToast('Signed in as ' + (user.displayName || user.email));
+            } catch (err) {
+              const msg = extractCloudErrorMessage(err);
+              showCloudFeedback(msg, 'error');
+              showToast('Google sign-in failed', 'error');
+            } finally {
+              setCloudBusy(false);
+            }
+          });
+        }
+
+        const cloudSignOutBtn = document.getElementById('btn-cloud-signout');
+        if (cloudSignOutBtn) {
+          cloudSignOutBtn.addEventListener('click', async function () {
+            const cloud = window.FundedSquadCloud;
+            if (!cloud) return;
+            try {
+              await cloud.signOut();
+              showCloudFeedback('', 'info');
+              renderCloudBackupUI();
+              showToast('Signed out of Firebase Cloud');
+            } catch (err) {
+              showToast('Sign-out failed', 'error');
+            }
+          });
+        }
+
+        const cloudRefreshBtn = document.getElementById('btn-cloud-refresh');
+        if (cloudRefreshBtn) {
+          cloudRefreshBtn.addEventListener('click', async function () {
+            const cloud = window.FundedSquadCloud;
+            if (!cloud || !cloud.getUser()) return;
+            const icon = cloudRefreshBtn.querySelector('i');
+            if (icon) icon.classList.add('fa-spin');
+            try {
+              await cloud.refreshMeta();
+              renderCloudBackupUI();
+              showToast('Cloud status refreshed');
+            } catch (err) {
+              showCloudFeedback(extractCloudErrorMessage(err), 'error');
+            } finally {
+              if (icon) icon.classList.remove('fa-spin');
+            }
+          });
+        }
+
+        const cloudSaveBtn = document.getElementById('btn-cloud-save');
+        if (cloudSaveBtn) {
+          cloudSaveBtn.addEventListener('click', function () {
+            handleCloudSave(false);
+          });
+        }
+
+        const cloudRestoreArm = document.getElementById('btn-cloud-restore-arm');
+        if (cloudRestoreArm) {
+          cloudRestoreArm.addEventListener('click', function () {
+            const hasLocalData = state.trades.length > 0 || Object.keys(state.dailyAnalysis).length > 0;
+            if (!hasLocalData) {
+              handleCloudRestore();
+              return;
+            }
+            document.getElementById('cloud-restore-step1').classList.add('hidden');
+            document.getElementById('cloud-restore-step2').classList.remove('hidden');
+          });
+        }
+
+        const cloudRestoreCancel = document.getElementById('btn-cloud-restore-cancel');
+        if (cloudRestoreCancel) {
+          cloudRestoreCancel.addEventListener('click', function () {
+            document.getElementById('cloud-restore-step2').classList.add('hidden');
+            document.getElementById('cloud-restore-step1').classList.remove('hidden');
+          });
+        }
+
+        const cloudRestoreConfirm = document.getElementById('btn-cloud-restore-confirm');
+        if (cloudRestoreConfirm) {
+          cloudRestoreConfirm.addEventListener('click', function () {
+            handleCloudRestore();
+          });
+        }
+
+        const cloudAutoSyncBtn = document.getElementById('btn-cloud-autosync');
+        if (cloudAutoSyncBtn) {
+          cloudAutoSyncBtn.addEventListener('click', async function () {
+            const next = !state.cloudAutoSync;
+            saveCloudAutoSyncPref(next);
+            syncCloudAutoSyncToggleUI();
+            showToast(next ? 'Auto-Backup on Save enabled' : 'Auto-Backup on Save disabled');
+            const cloud = window.FundedSquadCloud;
+            if (cloud && cloud.getUser()) {
+              try {
+                await cloud.setAutoSyncPreference(next);
+              } catch (err) {}
+            }
+          });
+        }
+
+        window.addEventListener('fs-cloud-state', function (e) {
+          if (e && e.detail && e.detail.meta && e.detail.meta.exists && typeof e.detail.meta.autoSync === 'boolean') {
+            if (localStorage.getItem(ACCOUNT.CLOUD_AUTOSYNC_KEY) === null) {
+              saveCloudAutoSyncPref(e.detail.meta.autoSync);
+            }
+          }
+          renderCloudBackupUI();
+        });
       }
 
       function fallbackCopy(text) {
@@ -4348,6 +4848,7 @@
         syncThemeControls();
         initZoomLock();
         initPWA();
+        state.cloudAutoSync = loadCloudAutoSyncPref();
         state.trades = loadTrades();
         state.dailyAnalysis = loadDailyAnalysis();
         state.selectedAnalysisDate = getTodayISO();
@@ -4358,6 +4859,7 @@
         renderDailyAnalysis(false);
         renderChecklist();
         renderCalculator();
+        renderCloudBackupUI();
       }
 
       if (document.readyState === 'loading') {
@@ -4367,5 +4869,6 @@
       }
     })();
   </script>
+  <script type="module" src="/src/firebaseBackup.ts"></script>
 </body>
 </html>

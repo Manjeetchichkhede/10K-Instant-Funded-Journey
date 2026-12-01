@@ -1,4 +1,4 @@
-const CACHE_NAME = 'fundedsquad-10k-flex-v2-4-0';
+const CACHE_NAME = 'fundedsquad-10k-flex-v2-6-0';
 const APP_SHELL = [
   '/',
   '/index.html',
@@ -29,6 +29,20 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const url = new URL(event.request.url);
+
+  // Never intercept Firebase Auth, Firestore, or Google identity endpoints
+  if (
+    url.hostname.includes('firestore.googleapis.com') ||
+    url.hostname.includes('identitytoolkit.googleapis.com') ||
+    url.hostname.includes('securetoken.googleapis.com') ||
+    url.hostname.includes('firebaseapp.com') ||
+    url.hostname.includes('firebaseio.com') ||
+    url.hostname.includes('apis.google.com') ||
+    url.hostname.includes('accounts.google.com') ||
+    url.pathname.startsWith('/__/auth')
+  ) {
+    return;
+  }
 
   // Cache-first for CDN assets (fonts, Tailwind CDN, FontAwesome, Chart.js)
   const isCdnAsset =
